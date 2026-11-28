@@ -8,7 +8,8 @@
    window too small for the deck) is about 720, in two columns. There a
    unit never falls below 9px nor grows past 12px, so text stays readable.
    Motion: only transforms and opacity move, on curves with long, soft
-   landings, and nothing is ever locked while it moves.
+   landings, and nothing is ever locked while it moves. Every arrival
+   and every change of page happens behind one black sheet, the veil.
 ================================================================== */
 :root {
   --paper: #dadada; --ink: #0d0d0e; --text: #f5f5f7; --t2: #a1a1a6; --t3: #86868b; --grey: #6e6e73; --mute: #8e8e93;
@@ -58,7 +59,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .btn--sm { height: 3.8rem; padding: 0 1.6rem; font-size: 1.3rem; }
 
 /* ---------- the tabs: a pill of frosted glass, light over the paper and dark over the black sections ---------- */
-.nav { position: fixed; z-index: 60; left: max(5.7rem, calc(50vw - 66.3rem)); top: 4rem; height: 4.8rem; padding: 0.4rem; display: flex; border-radius: 99px; view-transition-name: nav;
+.nav { position: fixed; z-index: 60; left: max(5.7rem, calc(50vw - 66.3rem)); top: 4rem; height: 4.8rem; padding: 0.4rem; display: flex; border-radius: 99px;
   background: rgba(250, 250, 252, 0.62); -webkit-backdrop-filter: blur(2rem) saturate(1.8); backdrop-filter: blur(2rem) saturate(1.8);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1.4rem 3.6rem -1.8rem rgba(0, 0, 0, 0.4);
   transition: background-color 0.6s var(--soft), box-shadow 0.6s var(--soft); }
@@ -66,21 +67,47 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .nav a.is-on { color: #f5f5f7; }
 .nav__pill { position: absolute; top: 0.4rem; bottom: 0.4rem; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); background: #1d1d1f; border-radius: 99px; box-shadow: 0 0.4rem 1.2rem -0.4rem rgba(0, 0, 0, 0.35);
   transition: transform 0.6s var(--spring), width 0.6s var(--spring), background-color 0.6s var(--soft); }
-.nav.is-dark { background: rgba(38, 38, 40, 0.58); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1.4rem 3.6rem -1.8rem rgba(0, 0, 0, 0.7); }
-.nav.is-dark a { color: #f5f5f7; } .nav.is-dark a.is-on { color: #1d1d1f; } .nav.is-dark .nav__pill { background: #f5f5f7; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav { background: rgba(250, 250, 252, 0.94); } .nav.is-dark { background: rgba(38, 38, 40, 0.94); } }
+/* (.cloak: the veil is behind the tabs, so they are dark whatever the page underneath is) */
+.nav.is-dark, .cloak .nav { background: rgba(38, 38, 40, 0.58); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1.4rem 3.6rem -1.8rem rgba(0, 0, 0, 0.7); }
+.nav.is-dark a, .cloak .nav a { color: #f5f5f7; } .nav.is-dark a.is-on, .cloak .nav a.is-on { color: #1d1d1f; } .nav.is-dark .nav__pill, .cloak .nav .nav__pill { background: #f5f5f7; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav { background: rgba(250, 250, 252, 0.94); } .nav.is-dark, .cloak .nav { background: rgba(38, 38, 40, 0.94); } }
+.loading .nav { visibility: hidden; }   /* (the loading screen has the screen to itself: the tabs arrive as it lifts) */
 .hdate { position: absolute; left: 103.8rem; top: 4.8rem; font-size: 1.3rem; line-height: 1.3; }
 .hcta { position: absolute; left: 123.7rem; top: 4.1rem; width: 14.4rem; padding: 0; }
 
-/* ---------- between pages: the old page settles back and fades as the new one comes forward (the tabs stay put) ---------- */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 0.45s var(--io) both vt-out; }
-::view-transition-new(root) { animation: 0.75s var(--ease) both vt-in; }
-::view-transition-group(nav) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
-@keyframes vt-out { to { opacity: 0; transform: scale(0.975); } }
-@keyframes vt-in { from { opacity: 0; transform: scale(1.025); } }
-/* (browsers without page transitions: the page fades out, then the next one loads) */
-.is-leaving body { opacity: 0; transition: opacity 0.3s var(--soft); }
+/* ---------- the veil: one black sheet carries every arrival and every change of page. On a first visit (and a reload) it
+   is the loading screen: a counter on three turning drums, an odometer that runs to 100 as the page gets ready. Between
+   pages it rises over the page being left while that page sinks back, the next page opens behind it with its name passing
+   across, and it lifts away as the page comes forward. Its leading and trailing edges bulge like the front of a wave
+   while it moves and lie flat when it rests. The tabs stay above it, so they never move from one page to the next.
+   It is only shown once the script in the page's head has said so (.veiled): without scripts, or with reduced motion,
+   the page is simply there. ---------- */
+.veil { display: none; position: fixed; inset: 0; z-index: 55; overflow: hidden; overflow: clip; color: var(--text); touch-action: none; }
+.veiled .veil { display: block; }
+.veil__sheet { position: absolute; left: 0; right: 0; top: -6vh; bottom: -6vh; background: #000; will-change: transform; }
+.veil__cap { position: absolute; left: -8%; right: -8%; height: min(26vh, 36vw); background: #000; transform: scaleY(0); will-change: transform; }
+.veil__cap--a { bottom: calc(100% - 2px); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.2), 0 -3rem 9rem rgba(0, 0, 0, 0.45); }
+.veil__cap--b { top: calc(100% - 2px); border-radius: 0 0 50% 50% / 0 0 100% 100%; transform-origin: 50% 0; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 3rem 9rem rgba(0, 0, 0, 0.45); }
+.veil__in { position: absolute; inset: 0; display: grid; place-items: center; }
+/* (nothing written on it yet, and the page is slow to come: a hairline breathes in the middle) */
+.veil__in:empty::after { content: ""; width: 7rem; height: 1px; background: rgba(255, 255, 255, 0.55); transform-origin: 0 50%; animation: wait 1.5s var(--io) 0.9s infinite both; }
+@keyframes wait { 0% { transform: scaleX(0); opacity: 0; } 50% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.veiled .dots, .veiled .prog { opacity: 0; pointer-events: none; } .veiled .peek { display: none; }
+/* the name of the page that is opening: its letters stand up out of the line as it passes */
+.vname { display: grid; justify-items: center; gap: 2.4rem; text-align: center; }
+.vname small { font: 500 1.5rem/1 var(--ui); color: var(--t2); }
+.vname b { display: block; overflow: clip; padding: 0.08em 0.08em 0.02em; perspective: 60rem; font: 640 min(17rem, 19vw)/0.86 var(--disp); font-stretch: 104%; letter-spacing: -0.06em; text-transform: uppercase; }
+/* the loading counter: three drums of ten faces each, seen through a window one digit high (the digits above and below
+   show faintly, curving away), with a hairline beneath that fills as the page gets ready */
+.vload { display: grid; justify-items: center; gap: 2.4rem; }
+.vload__n { position: relative; display: flex; justify-content: center; height: 2.5em; padding-top: 0.75em; overflow: hidden; overflow: clip; perspective: 7em; font: 640 min(21rem, 27vw)/1 var(--disp); font-stretch: 104%; }
+.vload__n::before, .vload__n::after { content: ""; position: absolute; left: 0; right: 0; height: 0.98em; z-index: 2; pointer-events: none; }
+.vload__n::before { top: 0; background: linear-gradient(180deg, #000 22%, rgba(0, 0, 0, 0.86) 68%, rgba(0, 0, 0, 0)); }
+.vload__n::after { bottom: 0; background: linear-gradient(0deg, #000 22%, rgba(0, 0, 0, 0.86) 68%, rgba(0, 0, 0, 0)); }
+.odo { position: relative; flex: none; width: 0.68em; height: 1em; transform-style: preserve-3d; transform: translateZ(-1.54em); will-change: transform; }
+.odo i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: rotateX(calc(var(--n) * -36deg)) translateZ(1.54em); }
+.vload__f { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6rem; width: min(40rem, 80vw); font: 500 1.15rem/1 var(--disp); font-stretch: 125%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t2); }
+.vload__f i { display: block; height: 1px; background: rgba(255, 255, 255, 0.18); } .vload__f i i { background: #f5f5f7; transform-origin: 0 50%; transform: scaleX(0); }
 /* the load animation's starting point, until the script has set it going (without the script nothing is hidden) */
 .js.intro .mask > span, .js.intro [data-rise], .js.intro .hero__photo, .js.intro .phero__img, .js.intro .bar .art > *, .js.intro .hdate, .js.intro .hcta { opacity: 0; }
 
@@ -100,7 +127,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .hero__photo { position: absolute; left: 42rem; top: 0; width: 60rem; height: 100%; object-fit: cover; object-position: 50% 0; }
 .hero__title { position: absolute; left: 5.7rem; top: 14.6rem; font: 640 9rem/0.86 var(--disp); font-stretch: 104%; letter-spacing: -0.06em; text-transform: uppercase; }
 .mask { display: block; overflow: clip; padding: 0.08em 0.06em 0.02em; margin: -0.08em -0.06em -0.02em; }   /* (each line hides its letters until they rise into it) */
-.mask > span { display: block; }
+.mask > span { display: block; perspective: 70rem; }
 .ch { display: inline-block; transform-origin: 50% 100%; }
 .hero__yr { position: absolute; left: 33.9rem; top: 17.2rem; font-size: 1.5rem; }
 .hero__about { position: absolute; left: 5.7rem; top: 32.4rem; width: 30rem; font-size: 1.4rem; line-height: 1.42; }
@@ -168,7 +195,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .trust h2 { font-size: 5.5rem; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; }
 .trust__l p { margin-top: 2.6rem; width: 31rem; font-size: 1.45rem; color: var(--t2); }
 /* (only the row of cards is cut, to a plain rectangle, where it runs off the right edge) */
-.trust__cards { position: absolute; left: 50.3rem; right: 0; top: 3.9rem; padding: 1.2rem 0 1.2rem 1.2rem; display: flex; gap: 1.4rem; height: 35rem; overflow: hidden; perspective: 180rem; }
+.trust__cards { position: absolute; left: 50.3rem; right: 0; top: 3.9rem; padding: 1.2rem 0 1.2rem 1.2rem; display: flex; gap: 1.4rem; height: 35rem; overflow: hidden; perspective: 120rem; }
 .tcard { position: relative; flex: none; border-radius: var(--r); padding: 2.2rem; display: flex; flex-direction: column; }
 .tcard__n { font-size: 4.3rem; font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin-top: auto; }
 .tcard__l { font-size: 1.3rem; margin-top: 0.5rem; }
@@ -195,7 +222,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .head { display: grid; grid-template-columns: 22rem 1fr auto; align-items: end; gap: 3rem; margin-bottom: 4rem; }
 .head small { font-size: 1.3rem; color: var(--mute); padding-bottom: 1rem; }
 .head h2 { font-size: 5.5rem; line-height: 1.04; font-weight: 600; letter-spacing: -0.04em; max-width: 80rem; text-wrap: balance; }
-.wd { display: inline-block; vertical-align: top; perspective: 36rem; } .wd > span { display: inline-block; transform-origin: 50% 100%; }
+.wd { display: inline-block; vertical-align: top; perspective: 28rem; } .wd > span { display: inline-block; transform-origin: 50% 100%; }
 
 /* index rows: a numbered list of big links; a soft white card rises behind the one under the pointer */
 .rows { border-top: 1px solid var(--line2); }
@@ -226,7 +253,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 
 /* cards */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
-.grid3, .grid4, .stats, .info { perspective: 180rem; }
+.grid3, .grid4, .stats, .info, .tt__day { perspective: 120rem; }
 .card { position: relative; border-radius: var(--r); padding: 2.8rem; min-height: 32.6rem; display: flex; flex-direction: column; background: var(--tile); box-shadow: inset 0 0 0 1px var(--line); }
 .card--light { background: var(--light); color: var(--ink); box-shadow: none; } .card--mid { background: var(--tile2); box-shadow: none; }
 .card small { font-size: 1.2rem; color: var(--mute); letter-spacing: 0.01em; } .card--light small { color: #6e6e73; }
@@ -236,17 +263,19 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .card__big { margin-top: auto; font-size: 4.3rem; font-weight: 600; letter-spacing: -0.05em; line-height: 1; } .card__big small { font-size: 1.3rem; font-weight: 500; letter-spacing: 0; margin-left: 0.6rem; }
 .card .btn { align-self: flex-start; margin-top: 2rem; }
 /* under the pointer a card leans a few degrees toward it and carries a soft light (the script eases rotate, scale and --gx / --gy) */
-.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--soft); background: radial-gradient(34rem circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.09), transparent 62%); }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--soft); background: radial-gradient(34rem circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), transparent 62%); }
 .tilt.is-hot::after { opacity: 1; }
 .card--light.tilt::after, .tcard--faces.tilt::after { background: radial-gradient(34rem circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.65), transparent 62%); }
 .tilt { transition: box-shadow 0.6s var(--ease); }
-.tilt.is-hot { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 3rem 6rem -3rem rgba(0, 0, 0, 0.8); }
-.card--light.tilt.is-hot, .card--mid.tilt.is-hot, .tcard.tilt.is-hot { box-shadow: 0 3rem 6rem -3rem rgba(0, 0, 0, 0.8); }
+.tilt.is-hot { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4.4rem 8rem -3rem rgba(0, 0, 0, 0.9); }
+.card--light.tilt.is-hot, .card--mid.tilt.is-hot, .tcard.tilt.is-hot { box-shadow: 0 4.4rem 8rem -3rem rgba(0, 0, 0, 0.9); }
 /* a leaning card has depth: what is written on it floats a little above its surface, and its headline figure floats highest */
 .tilt { transform-style: preserve-3d; }
 .tilt > :not(.btn) { transition: translate 0.7s var(--ease); }
-.tilt.is-hot > * { translate: 0 0 2rem; }
-.tilt.is-hot > .card__big, .tilt.is-hot > .tcard__n, .tilt.is-hot > .shift, .tilt.is-hot > .laurel { translate: 0 0 4.4rem; }
+.tilt.is-hot > * { translate: 0 0 2.8rem; }
+.tilt.is-hot > .card__big, .tilt.is-hot > .tcard__n, .tilt.is-hot > .shift, .tilt.is-hot > .laurel, .slot.tilt.is-hot > b { translate: 0 0 5rem; }
+.slot { position: relative; } .slot.tilt.is-hot { box-shadow: 0 3rem 5rem -2.4rem rgba(0, 0, 0, 0.95); }
+.slot.tilt > span { transition: color 0.4s var(--soft), translate 0.7s var(--ease); } .slot.tilt > em { transition: box-shadow 0.4s var(--soft), translate 0.7s var(--ease); }
 .frame.tilt::after { background: radial-gradient(30rem circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.5), transparent 62%); }
 .frame.tilt.is-hot { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 3.4rem 6rem -3rem rgba(0, 0, 0, 0.5); }
 
@@ -333,28 +362,29 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
    columns lie back a little and stand up as they come (only once the script has started: without it nothing is hidden) ---------- */
 .js .rv { opacity: 0; transform: translateY(3.2rem); transition: opacity 1s var(--soft), transform 1.4s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .js .rv.is-in { opacity: 1; transform: none; }
-.js .grid3 > .rv, .js .grid4 > .rv, .js .stats > .rv, .js .tl > .rv, .js .tt > .rv, .js .info > .rv, .js .form.rv, .js .chart.rv, .js .trust.rv { transform: perspective(110rem) translateY(5rem) rotateX(14deg) scale(0.95); }
+.js .grid3 > .rv, .js .grid4 > .rv, .js .stats > .rv, .js .tl > .rv, .js .tt > .rv, .js .info > .rv { transform: perspective(90rem) translateY(7rem) rotateX(36deg) scale(0.88); }
+.js .form.rv, .js .chart.rv, .js .trust.rv { transform: perspective(150rem) translateY(6rem) rotateX(20deg) scale(0.93); }
 .js .grid3 > .rv.is-in, .js .grid4 > .rv.is-in, .js .stats > .rv.is-in, .js .tl > .rv.is-in, .js .tt > .rv.is-in, .js .info > .rv.is-in, .js .form.rv.is-in, .js .chart.rv.is-in, .js .trust.rv.is-in { transform: none; }
 /* headings: each word swings up from the line it stands on and comes into focus */
 .js h2.rv { opacity: 1; transform: none; } .js .foot h2.rv { transition: none; }   /* (the closing line is sized by the scroll itself) */
-.js h2.rv .wd > span { opacity: 0; transform: translateY(0.35em) rotateX(62deg); filter: blur(0.8rem); transition: opacity 0.9s var(--soft), transform 1.3s var(--ease), filter 1s var(--soft); transition-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 45ms); }
+.js h2.rv .wd > span { opacity: 0; transform: translateY(0.5em) rotateX(84deg); filter: blur(0.8rem); transition: opacity 0.9s var(--soft), transform 1.3s var(--ease), filter 1s var(--soft); transition-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 45ms); }
 .js h2.rv.is-in .wd > span { opacity: 1; transform: none; filter: none; }
-/* index rows slide in from the left, one after another */
-.js .rows > .row.rv { transform: translateX(-3rem); transition: opacity 0.9s var(--soft), transform 1.3s var(--ease), color 0.45s var(--soft); transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s; }
+/* index rows flip up from lying flat, one after another */
+.js .rows > .row.rv { transform: perspective(110rem) translateY(2.6rem) rotateX(62deg); transition: opacity 0.9s var(--soft), transform 1.3s var(--ease), color 0.45s var(--soft); transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s; }
 .js .rows > .row.rv.is-in { transform: none; }
 .js .rows > .row.rv.is-in:hover { transition-delay: 0s; }
-/* the trust cards arrive one after another from the right; the faces pop in */
-.js .trust .tcard { opacity: 0; transform: translateX(8rem); transition: opacity 0.9s var(--soft), transform 1.4s var(--ease); }
+/* the trust cards swing in one after another from the right, like doors; the faces pop in */
+.js .trust .tcard { opacity: 0; transform: perspective(110rem) translateX(9rem) rotateY(-40deg); transition: opacity 0.9s var(--soft), transform 1.4s var(--ease); }
 .js .trust .tcard:nth-child(2) { transition-delay: 0.1s; } .js .trust .tcard:nth-child(3) { transition-delay: 0.2s; }
 .js .trust.is-in .tcard { opacity: 1; transform: none; }
 .js .faces span { transform: scale(0.5); opacity: 0; transition: transform 0.8s var(--spring), opacity 0.5s var(--soft); transition-delay: calc(var(--i, 0) * 55ms); } .js .is-in .faces span { transform: none; opacity: 1; }
 /* the statement comes forward as it arrives */
-.js .say { opacity: 0; transform: translateY(3rem) scale(0.97); transition: opacity 1s var(--soft), transform 1.6s var(--ease); } .js .say.is-in { opacity: 1; transform: none; }
+.js .say { opacity: 0; transform: perspective(120rem) translateY(4.4rem) rotateX(22deg) scale(0.92); transition: opacity 1s var(--soft), transform 1.6s var(--ease); } .js .say.is-in { opacity: 1; transform: none; }
 
 /* ---------- a picture that follows the pointer over the index, and the section dots ---------- */
 .peek { position: fixed; z-index: 70; left: 0; top: 0; width: 27rem; height: 34rem; margin: -17rem 0 0 2.4rem; pointer-events: none; opacity: 0; scale: 0.7; transition: opacity 0.45s var(--soft), scale 0.8s var(--ease); will-change: transform; }
 .peek.is-on { opacity: 1; scale: 1; } .peek img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); border-radius: 1.8rem; box-shadow: 0 3rem 6rem -2rem rgba(0, 0, 0, 0.7); }
-.dots { position: fixed; z-index: 60; right: 2.6rem; top: 50%; translate: 0 -50%; display: none; flex-direction: column; gap: 1rem; mix-blend-mode: difference; }
+.dots { position: fixed; z-index: 60; right: 2.6rem; top: 50%; translate: 0 -50%; display: none; flex-direction: column; gap: 1rem; mix-blend-mode: difference; transition: opacity 0.6s var(--soft); }
 .dots button { position: relative; width: 0.7rem; height: 0.7rem; border-radius: 99px; background: #fff; opacity: 0.35; transition: height 0.7s var(--spring), opacity 0.4s var(--soft); }
 .dots button::after { content: ""; position: absolute; inset: -0.7rem; } .dots button:hover { opacity: 0.7; } .dots button[aria-current="true"] { height: 2.6rem; opacity: 1; }
 
@@ -380,24 +410,28 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
   .stepper { scroll-behavior: auto; }
   /* the portrait's layers share one box the size of the hero, which gives them a point of view to turn in */
   .hero__pic { position: absolute; inset: 0; pointer-events: none; perspective: 150rem; }
-  .hero > .panel__in > .art { perspective: 180rem; }
+  .hero > .panel__in > .art, .phero > .panel__in > .art { perspective: 170rem; }
 }
 
-/* ---------- depth (the deck): the heroes are sets of layers. Each drifts a little with the pointer (--mx / --my run −1 … 1
-   from the middle of the screen), the portrait turns a few degrees toward it, and, as the next section covers the hero,
-   each layer sinks at its own speed (--c: 0 … 1) ---------- */
+/* ---------- depth (the deck): the heroes are sets of layers. Each drifts with the pointer (--mx / --my run −1 … 1 from the
+   middle of the screen), the portrait and the title turn several degrees toward it (about the axis that lies across
+   the pointer's direction), and, as the next section covers the hero, each layer sinks at its own speed (--c: 0 … 1).
+   The glass plates only shift: glass that turns has to be re-blurred on every frame. ---------- */
 @media (min-width: 1024px) and (min-height: 540px) and (min-aspect-ratio: 1/1) {
-  .hero__photo { translate: calc(var(--mx, 0) * -1.2rem) calc(var(--my, 0) * -0.8rem + var(--c, 0) * 9vh); scale: calc(1 + var(--c, 0) * 0.05); rotate: y calc(var(--mx, 0) * 3.5deg); }
-  .hero__title, .phero h1 { translate: calc(var(--mx, 0) * 0.8rem) calc(var(--my, 0) * 0.5rem + var(--c, 0) * -6vh); }
-  .hero__yr, .hero__about, .hero__book { translate: 0 calc(var(--c, 0) * -8vh); }
-  .plate { translate: calc(var(--mx, 0) * 1.8rem) calc(var(--my, 0) * 1.1rem + var(--c, 0) * -12vh); }
-  .frame { translate: calc(var(--mx, 0) * 1.2rem) calc(var(--my, 0) * 0.7rem + var(--c, 0) * -9vh); }
-  .out { translate: calc(var(--mx, 0) * 1.4rem) calc(var(--my, 0) * 0.9rem + var(--c, 0) * -11vh); }
-  .true { translate: calc(var(--mx, 0) * 2.2rem) calc(var(--my, 0) * 1.3rem + var(--c, 0) * -14vh); }
-  .avail { translate: calc(var(--mx, 0) * 1.3rem) calc(var(--my, 0) * 0.8rem + var(--c, 0) * -10vh); }
-  .logos { translate: calc(var(--mx, 0) * 0.9rem) calc(var(--my, 0) * 0.5rem + var(--c, 0) * -5vh); }
-  .phero__img { translate: calc(var(--mx, 0) * -1.4rem) calc(var(--my, 0) * -0.8rem + var(--c, 0) * 7vh); }
-  .phero__r { translate: 0 calc(var(--c, 0) * -10vh); }
+  .hero__photo { translate: calc(var(--mx, 0) * -2rem) calc(var(--my, 0) * -1.3rem + var(--c, 0) * 9vh); scale: calc(1 + var(--c, 0) * 0.05); rotate: calc(var(--my, 0) * -1) var(--mx, 0) 0 calc(hypot(var(--mx, 0), var(--my, 0)) * 7deg); }
+  .hero__title, .phero h1 { translate: calc(var(--mx, 0) * 1.4rem) calc(var(--my, 0) * 0.9rem + var(--c, 0) * -6vh); rotate: calc(var(--my, 0) * -1) var(--mx, 0) 0 calc(hypot(var(--mx, 0), var(--my, 0)) * 5deg); }
+  .hero__yr, .hero__about, .hero__book { translate: calc(var(--mx, 0) * 0.9rem) calc(var(--my, 0) * 0.6rem + var(--c, 0) * -8vh); }
+  .plate { translate: calc(var(--mx, 0) * 3rem) calc(var(--my, 0) * 1.8rem + var(--c, 0) * -12vh); }
+  .frame { translate: calc(var(--mx, 0) * 2rem) calc(var(--my, 0) * 1.2rem + var(--c, 0) * -9vh); }
+  .out { translate: calc(var(--mx, 0) * 2.4rem) calc(var(--my, 0) * 1.5rem + var(--c, 0) * -11vh); }
+  .true { translate: calc(var(--mx, 0) * 3.6rem) calc(var(--my, 0) * 2.1rem + var(--c, 0) * -14vh); }
+  .avail { translate: calc(var(--mx, 0) * 2.2rem) calc(var(--my, 0) * 1.3rem + var(--c, 0) * -10vh); }
+  .logos { translate: calc(var(--mx, 0) * 1.5rem) calc(var(--my, 0) * 0.8rem + var(--c, 0) * -5vh); }
+  .phero__img { translate: calc(var(--mx, 0) * -2.4rem) calc(var(--my, 0) * -1.4rem + var(--c, 0) * 7vh); }
+  .phero__r { translate: calc(var(--mx, 0) * 0.9rem) calc(var(--my, 0) * 0.6rem + var(--c, 0) * -10vh); }
+  /* (.flat: a machine that draws without a graphics card keeps the large layers out of perspective; they still shift) */
+  .flat .hero__photo, .flat .hero__title, .flat .phero h1 { rotate: none; }
+  .flat .hero__pic, .flat .hero > .panel__in > .art, .flat .phero > .panel__in > .art { perspective: none; }
 }
 
 /* ---------- the flow (phones, tablets held upright, and any window too small for the deck): one column, free scrolling,
@@ -419,6 +453,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
   .true { order: 6; align-self: flex-start; margin-top: 1rem; } .avail { order: 7; text-align: left; margin: 1.6rem 0 2.4rem; }
   .frame { order: 8; width: 100%; height: 23rem; } .fcard__n { font-size: 3.4rem; } .fcard__l { font-size: 1.15rem; } .marks { font-size: 0.95rem; } .fcard__bar { height: 4rem; font-size: 1.2rem; }
   .out { order: 9; width: 100%; margin-top: 3rem; } .out__card { height: 21rem; }
+  .out__go { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(46, 46, 50, 0.72); }   /* (this card rolls with the page here, and glass is never turned in 3D) */
   .bar .art { height: 7rem; padding: 0 1.6rem; font-size: 1rem; white-space: nowrap; } .bar__mid { display: none; }   /* (here you have already scrolled to reach it) */
   .sec > .panel__in { padding: 7rem 0; } .panel + .panel > .panel__in { border-top: 1px solid var(--line); }
   .wrap { max-width: calc(100% - 3.2rem); }
@@ -447,13 +482,15 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
   .foot > .panel__in { padding: 6rem 0 11rem; } .foot__top { grid-template-columns: 1fr; padding-bottom: 5rem; } .foot h2 { font-size: 5.4rem; } .foot__cols { grid-template-columns: 1fr 1fr; gap: 3.6rem 2rem; padding: 4rem 0 5rem; } .foot__cols > :first-child { grid-column: 1 / -1; }
   .foot__cols a, .foot__cols span { padding: 1rem 0; }   /* (rows a finger can tell apart) */
   /* Depth that follows the scroll (the script drives all of it from the scroll position, so it plays both ways and rests
-     wherever the page rests). The portrait hangs back and grows a little as the page moves on, and turns a few degrees
-     as the phone is tilted in the hand; cards roll in over the bottom edge of the screen and away over the top, as if
-     the page were wrapped round a drum; and a hairline along the top edge shows how far down the page you are. */
-  .hero__photo { translate: 0 calc(var(--c, 0) * 7rem); scale: calc(1 + var(--c, 0) * 0.1); rotate: y calc(var(--mx, 0) * 5deg); }
-  .phero__img { translate: 0 calc(var(--c, 0) * 9rem); scale: calc(1 + var(--c, 0) * 0.08); }
-  .js .drum, .js .trust .tcard.drum { transition-property: opacity, box-shadow; will-change: transform; }   /* (their tilt follows the finger exactly: it is never eased) */
-  .prog { display: block; position: fixed; z-index: 61; left: 0; top: 0; width: 100%; height: 2px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; transition: background-color 0.5s var(--soft); }
+     wherever the page rests). The portrait hangs back and grows as the page moves on, and turns with the phone as it is
+     tilted in the hand, its plate and labels shifting across it; everything on the page (cards, rows, columns, headings)
+     rolls in over the bottom edge of the screen and away over the top, as if the page were wrapped round a drum; and a
+     hairline along the top edge shows how far down the page you are. */
+  .hero__photo { translate: 0 calc(var(--c, 0) * 12rem); scale: calc(1 + var(--c, 0) * 0.16); rotate: calc(var(--my, 0) * -1) var(--mx, 0) 0 calc(hypot(var(--mx, 0), var(--my, 0)) * 9deg); }
+  .plate { translate: calc(var(--mx, 0) * 1.6rem) calc(var(--my, 0) * 1rem + var(--c, 0) * -3rem); } .logos { translate: calc(var(--mx, 0) * 0.8rem) calc(var(--my, 0) * 0.5rem + var(--c, 0) * -1.4rem); }
+  .phero__img { translate: 0 calc(var(--c, 0) * 12rem); scale: calc(1 + var(--c, 0) * 0.12); }
+  .js .drum { transition-property: opacity, color, background-color, box-shadow !important; will-change: transform; }   /* (their tilt follows the finger exactly: it is never eased) */
+  .prog { display: block; position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 2px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; transition: background-color 0.5s var(--soft), opacity 0.6s var(--soft); }
   .top-dark .prog { background: #f5f5f7; }
 }
 
@@ -492,7 +529,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .rv, .js .faces span, .js h2.rv .wd > span, .js .say, .js .trust .tcard, .js .rows > .row.rv { opacity: 1 !important; transform: none !important; filter: none !important; }
   .say__big .w { color: var(--text); } .bars span i { transform: none; } .slot.is-dim { transform: none; }
-  .peek, .prog { display: none; }
+  .peek, .prog, .veil { display: none !important; }
   html:not(.stack) { scroll-snap-type: none; }                       /* (the page stays where it is put: no snapping glide) */
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
