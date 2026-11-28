@@ -1,8 +1,9 @@
 /* ==================================================================
    Kavish Maths — "Pure" edition. One script for all five pages, no
    libraries. In order: set-up, changing pages, the tabs, the load
-   animation, the stack of sections with its smooth scrolling, what
-   arrives on scroll, the pointer, and each page's own parts.
+   animation, the stack of sections with its smooth scrolling (and, on
+   phones, the depth that follows the scroll), what arrives on scroll,
+   the pointer, a phone's tilt, and each page's own parts.
    Everything that moves is eased by time (not by frame), so it runs
    at the same pace at 60, 120 or 144 frames a second.
 ================================================================== */
@@ -12,12 +13,13 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const deckMQ = matchMedia("(min-width: 761px) and (min-height: 480px)");
+  const deckMQ = matchMedia("(min-width: 1024px) and (min-height: 540px) and (min-aspect-ratio: 1/1)");   // (the same test as the stylesheet's deck)
   const WHATSAPP = "23059238436";
   const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   root.classList.add("js");
+  document.addEventListener("touchstart", () => {}, { passive: true });   // (lets an iPhone show a control as pressed under the finger)
 
   // A page the browser got ready in advance (when the pointer rests on a link to it) waits until it is actually opened.
   const shown = document.prerendering ? new Promise((r) => document.addEventListener("prerenderingchange", r, { once: true })) : Promise.resolve();
@@ -84,7 +86,7 @@
     requestAnimationFrame(step);
   };
 
-  /* ---- load: the title's letters rise into their lines, the photo comes forward, and everything else follows ---- */
+  /* ---- load: the title's letters rise into their lines, standing up as they come; the photo comes forward, and everything else follows ---- */
   const intro = () => {
     if (!reduce) {
       const t = 60;
@@ -97,7 +99,7 @@
           const ch = document.createElement("span");
           ch.className = "ch"; ch.textContent = c; ch.setAttribute("aria-hidden", "true");
           line.append(ch);
-          ch.animate([{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 1300, delay: t + 140 + i * 120 + k * 34, easing: EASE, fill: "backwards" });
+          ch.animate([{ transform: "translateY(110%) rotateX(74deg)" }, { transform: "none" }], { duration: 1300, delay: t + 140 + i * 120 + k * 34, easing: EASE, fill: "backwards" });
         });
       });
       $(".hero__photo")?.animate([{ opacity: 0, transform: "scale(1.1)" }, { opacity: 1, transform: "none" }], { duration: 2200, delay: t, easing: EASE, fill: "backwards" });
@@ -184,35 +186,89 @@
   const theme = $('meta[name="theme-color"]');
   let H = innerHeight, cur = 0, marked = -1, dots = [], navY = 0, navDark = null, tone = null, poke = () => {};
   let x = scrollY, v = 0, to = x, mode = "rest", w = 7, raf = 0, last = 0;   // the smooth scroll: position, speed, target
-  const measure = () => { H = innerHeight; if (nav) { const r = nav.getBoundingClientRect(); navY = r.top + r.height / 2; } };
+
+  /* The flow (phones, upright tablets, small windows): nothing is stacked and the page scrolls freely, so the depth comes
+     from the scroll position instead. Cards roll in over the bottom edge of the screen and away over the top as if the
+     page were wrapped round a drum, the hero's picture hangs back, the footer's closing line grows into place, and a
+     hairline along the top shows how far down the page you are. Where each thing sits on the page is measured ahead
+     (and again whenever the page changes height), so nothing is read from the layout while the page is moving. */
+  const drums = reduce ? [] : $$(".card, .tcard, .chart, .form").map((el) => { el.classList.add("drum"); return { el, top: 0, h: 0, k: null }; });
+  const footH2 = reduce ? null : $(".foot h2");
+  const prog = reduce ? null : document.body.appendChild(Object.assign(document.createElement("i"), { className: "prog" }));
+  prog?.setAttribute("aria-hidden", "true");
+  let heroH = 1, footAt = 0, footRun = 1, pageMax = 1, unit = 10, wasOn = null, footE = -1, progP = -1;
+  const pageTop = (el) => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };
+  const measure = () => {
+    H = innerHeight;
+    if (nav) { const r = nav.getBoundingClientRect(); navY = r.top + r.height / 2; }
+    if (reduce || deck()) return;
+    unit = parseFloat(getComputedStyle(root).fontSize) || 10;
+    for (const d of drums) { d.top = pageTop(d.el); d.h = d.el.offsetHeight; d.k = null; }
+    heroH = Math.max(1, panels[0]?.offsetHeight || 1);
+    pageMax = Math.max(1, root.scrollHeight - innerHeight);
+    if (footH2) { const f = footH2.closest(".panel"); footAt = pageTop(footH2); footRun = Math.max(1, Math.min(0.6 * H, 0.6 * (f ? f.offsetHeight : H))); }
+  };
+  const setFoot = (e) => {                                           // the closing line: 0 = still small and faint, 1 = full size
+    e = Math.round(e * 250) / 250;
+    if (!footH2 || e === footE) return;
+    footE = e;
+    footH2.style.scale = e < 1 ? (0.8 + 0.2 * e).toFixed(4) : "";
+    footH2.style.opacity = e < 1 ? (0.25 + 0.75 * e).toFixed(3) : "";
+  };
+  const flow = (y) => {
+    const per = (90 * unit).toFixed(0);
+    for (const d of drums) {
+      const top = d.top - y;
+      if (top > H * 1.4 || top + d.h < -H * 0.4) continue;           // (far off screen: left as it was)
+      const m = Math.min(d.h, H * 0.9);
+      let k = 1 - clamp((H - top) / m) - clamp(1 - (top + d.h) / m);  // 1 = just coming over the bottom edge, 0 = in view, −1 = gone over the top
+      k = Math.round(k * 250) / 250;
+      if (k === d.k) continue;
+      d.k = k;
+      const q = Math.sign(k) * Math.pow(Math.abs(k), 1.35);           // (it lands softly)
+      d.el.style.transform = k ? `perspective(${per}px) rotateX(${(-20 * q).toFixed(2)}deg) scale(${(1 - 0.08 * Math.abs(q)).toFixed(4)})` : "";
+    }
+    setFoot(1 - Math.pow(1 - clamp((y + H - footAt) / footRun), 2));
+    const p = Math.round(clamp(y / pageMax) * 1000) / 1000;
+    if (prog && p !== progP) { progP = p; prog.style.transform = `scaleX(${p})`; }
+  };
   measure();
   const mark = (i) => { cur = i; if (i === marked) return; marked = i; dots.forEach((d, k) => d.setAttribute("aria-current", k === i)); poke(); };
   const which = (y) => { let k = 0; for (let i = 0; i < n; i++) if (panels[i].getBoundingClientRect().top <= y) k = i; return k; };
   const render = (y) => {
     const on = stack && deck();
+    if (on !== wasOn) {                                                // (the window has changed between the deck and the flow)
+      wasOn = on;
+      panels.forEach((p) => (p._k = -1));
+      if (on) { drums.forEach((d) => { d.el.style.transform = ""; d.k = null; }); footE = -1; }
+    }
     for (let i = 0; i < n; i++) {
       const e = on && i ? clamp(1 - (i * H - y) / H) : 1;             // 0 = still a screen below, 1 = in place
-      const c = on && i < n - 1 ? clamp((y - i * H) / H) : 0;         // 0 = uncovered, 1 = fully covered by the next one
+      const c = on ? (i < n - 1 ? clamp((y - i * H) / H) : 0)          // 0 = uncovered, 1 = fully covered by the next one
+        : heroes[i] && !reduce ? clamp(y / heroH) : 0;                 // (in the flow: how far the hero has scrolled away)
       const key = e * 8192 + c;
       if (key === panels[i]._k) continue;
       panels[i]._k = key;
       const moving = on && e > 0 && e < 1;                             // (a sheet on its way in has rounded top corners and a lit edge)
       if (moving !== panels[i]._m) { panels[i]._m = moving; panels[i].classList.toggle("is-moving", moving); }
       const st = inners[i].style;
-      if (e < 1 || c > 0) {
-        st.transform = `translate3d(0,${(-(1 - e) * 0.24 * H - c * 0.04 * H).toFixed(2)}px,0) scale(${(1 - c * 0.07).toFixed(4)})`;
-        st.opacity = e < 1 ? (0.25 + 0.75 * clamp(e / 0.7)).toFixed(3) : "";
+      if (on && (e < 1 || c > 0)) {                                    // (a sheet's content comes forward as it lands, and sinks back as it is covered)
+        st.transform = `translate3d(0,${(-(1 - e) * 0.24 * H - c * 0.04 * H).toFixed(2)}px,0) scale(${((1 - c * 0.07) * (0.95 + 0.05 * e)).toFixed(4)})`;
+        st.opacity = e < 1 ? ((0.25 + 0.75 * clamp(e / 0.7)) * clamp(e / 0.06)).toFixed(3) : "";   // (nothing of a sheet shows before it has begun to rise)
       } else st.transform = st.opacity = "";
-      if (shades[i]) shades[i].style.opacity = c > 0 ? Math.pow(c, 1.5).toFixed(3) : "0";
-      panels[i].style.visibility = c >= 1 ? "hidden" : "";             // (fully covered: not drawn at all)
+      st.pointerEvents = on && e < 0.5 ? "none" : "";                  // (nor does a sheet that has barely risen catch the clicks meant for the section it is about to cover)
+      if (shades[i]) shades[i].style.opacity = on && c > 0 ? Math.pow(c, 1.5).toFixed(3) : "0";
+      panels[i].style.visibility = on && c >= 1 ? "hidden" : "";       // (fully covered: not drawn at all)
       if (heroes[i]) panels[i].style.setProperty("--c", c.toFixed(4));
+      if (on && i === n - 1 && i) setFoot(e);                          // (the closing line grows as the last sheet lands)
     }
+    if (!on && !reduce) flow(y);
     // the tabs turn dark over the black sections, and a phone's browser bar takes the colour of the section at the top
     const under = on ? clamp(Math.floor((y + navY) / H), 0, n - 1) : which(navY);
     const dark = !panels[under]?.classList.contains("panel--paper");
     if (nav && dark !== navDark) { navDark = dark; nav.classList.toggle("is-dark", dark); }
     const t = panels[on ? clamp(Math.floor(y / H + 0.02), 0, n - 1) : which(1)]?.classList.contains("panel--paper") ? "#dadada" : "#000000";
-    if (theme && t !== tone) { tone = t; theme.content = t; }
+    if (t !== tone) { tone = t; if (theme) theme.content = t; root.classList.toggle("top-dark", t !== "#dadada"); }
     if (mode !== "spring") mark(on ? clamp(Math.round(y / H), 0, n - 1) : which(H / 2));
     if (!on && words.length) { const r = say.getBoundingClientRect(); fillTo(clamp((H * 0.86 - r.top) / (r.height + H * 0.4))); }
   };
@@ -307,6 +363,11 @@
     if (stepper && deck()) { halt(); x = to = Math.min(cur * H, maxY()); scrollTo(0, x); }
     render(stepper && deck() ? x : scrollY);
   });
+  // The page changes height when an answer opens, a filter hides rows, a picture or the typeface arrives: measure again.
+  if (!reduce && "ResizeObserver" in window) {
+    let again = 0;
+    new ResizeObserver(() => { if (deck() || again) return; again = requestAnimationFrame(() => { again = 0; measure(); if (!raf) render(scrollY); }); }).observe($("main") || document.body);
+  }
   $$('a[href="#start"]').forEach((a) => a.addEventListener("click", (e) => {
     if (stepper && deck()) { e.preventDefault(); go(1); }
     else if (!reduce) { e.preventDefault(); $("#start")?.scrollIntoView({ behavior: "smooth" }); }
@@ -368,8 +429,8 @@
       });
       row.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
     });
-    // cards: at most a few degrees, eased, with a soft light where the pointer is
-    $$(".card, .tcard").forEach((c) => {
+    // cards (and the hero's frame of two): they lean up to nine degrees, eased, with a soft light where the pointer is
+    $$(".card, .tcard, .frame").forEach((c) => {
       c.classList.add("tilt");
       const s = { ax: 0, ay: 0, h: 0, bx: 0, by: 0, bh: 0, raf: 0, t: 0 };
       const step = (now) => {
@@ -385,15 +446,41 @@
       };
       const go = () => { if (!s.raf) s.raf = requestAnimationFrame(step); };
       c.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        s.bx = (0.5 - py) * 7; s.by = (px - 0.5) * 7; s.bh = 1;
+        if (e.pointerType !== "mouse" || !deck()) return;              // (in the flow the cards belong to the scroll)
+        const r = c.getBoundingClientRect(), px = clamp((e.clientX - r.left) / r.width), py = clamp((e.clientY - r.top) / r.height);
+        s.bx = (0.5 - py) * 9; s.by = (px - 0.5) * 9; s.bh = 1;
         c.style.setProperty("--gx", (px * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
         c.classList.add("is-hot");
         go();
       });
       c.addEventListener("pointerleave", () => { s.bx = s.by = s.bh = 0; c.classList.remove("is-hot"); go(); });
     });
+  }
+
+  /* ---- a phone in the hand: the portrait turns a few degrees as the phone is tilted. It only listens: where a browser
+     keeps the phone's motion behind a permission (an iPhone), nothing is asked for and the portrait simply stays still.
+     However the phone is being held slowly becomes "straight", so the portrait answers a movement and then settles. ---- */
+  if (!fine && !reduce && "DeviceOrientationEvent" in window && $(".hero__photo")) {
+    const stage = panels[0], G = { base: null, to: 0, at: 0, raf: 0, t: 0, et: 0, shown: "" };
+    const step = (now) => {
+      const dt = G.t ? clamp((now - G.t) / 1000, 0.001, 0.05) : 1 / 60;
+      G.t = now;
+      G.at += (G.to - G.at) * (1 - Math.exp(-dt * 6));
+      const sx = G.at.toFixed(3);
+      if (sx !== G.shown) { G.shown = sx; stage.style.setProperty("--mx", sx); }
+      if (Math.abs(G.to - G.at) > 0.002) G.raf = requestAnimationFrame(step);
+      else { G.raf = 0; G.t = 0; }
+    };
+    addEventListener("deviceorientation", (e) => {
+      if (e.gamma == null) return;
+      const upright = innerHeight >= innerWidth && !deck() && scrollY < heroH;
+      const now = performance.now(), dt = G.et ? clamp((now - G.et) / 1000, 0, 0.2) : 0;
+      G.et = now;
+      if (G.base === null) G.base = e.gamma;
+      G.base += (e.gamma - G.base) * (1 - Math.exp(-dt / 2.4));
+      G.to = upright ? clamp((e.gamma - G.base) / 16, -1, 1) : 0;
+      if (!G.raf && Math.abs(G.to - G.at) > 0.002) G.raf = requestAnimationFrame(step);
+    }, { passive: true });
   }
 
   /* ---- chips: a segmented control, whose white pill slides to the choice ---- */
