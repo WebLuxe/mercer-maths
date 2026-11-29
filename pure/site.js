@@ -16,7 +16,7 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const deckMQ = matchMedia("(min-width: 1024px) and (min-height: 540px) and (min-aspect-ratio: 1/1)");   // (the same test as the stylesheet's deck)
+  const deckMQ = matchMedia("(min-width: 1224px) and (min-height: 646px) and (min-aspect-ratio: 1/1)");   // (the same test as the stylesheet's deck)
   const WHATSAPP = "23059238436";
   const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   const EASE = "cubic-bezier(0.22, 1, 0.36, 1)", INOUT = "cubic-bezier(0.66, 0, 0.18, 1)";
@@ -72,7 +72,7 @@
 
   /* ---- pictures are decoded ahead, so none of them stalls a frame the first time it slides into view ---- */
   $$("img").forEach((im) => im.decode?.().catch(() => {}));
-  ["img/chalk.jpg", "img/board.jpg", "img/feed.jpg", "img/student.jpg"].forEach((src) => { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); });
+  ["img/chalk.webp", "img/board.webp", "img/feed.webp", "img/student.webp"].forEach((src) => { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); });
 
   /* ---- tabs: the dark pill sits under the current page and springs to whichever link the pointer is on ---- */
   const nav = $(".nav");
@@ -246,22 +246,25 @@
   };
 
   /* ---- the title card (a first visit, and every reload). The name is drawn on a canvas, so that it can be flown through.
-     It plays as one camera move in four beats.
-     The draft: the camera starts close on the K and tracks along the name. Each letter draws itself as an outline over
-     the lines it is set on: the baseline, the cap height, the edges of each letter and a ruler marked in ems.
+     It plays as one camera move, a little over five seconds long, in five beats.
+     The lines: on a black screen the baseline runs across from the left with a bright tip, the marks of a ruler
+     appearing behind it; the cap line comes back from the right; the edges of the letters stand up.
+     The draft: the camera, close on the K, tracks along the name. Each letter draws itself as an outline on those lines,
+     a beat after the one before.
      The strike: the camera pulls back hard to the whole name and stops dead. In that instant a bar of light crosses the
      letters and fills them, a streak of light runs across the screen, and the picture jolts.
-     The hold: the name stands, lit, the camera easing in and a glint passing over it now and then, until the page is
-     ready. A rule under the name fills as the typeface, the first picture and the page arrive, and a count in the
-     corner runs to 100 (if the page was ready all along, the hold is one short breath).
-     The dive: the letters turn into windows onto the page and the camera goes in through the stem of the I, which opens
-     until it is the whole screen, while the page comes forward behind it.
-     A key, a click, a tap or the wheel hurries it along. A machine that draws without a graphics card, or one that
-     cannot keep the pace, gets the same card without the glow. ---- */
-  const WORD = "KAVISH", T_DRAFT = 1.3, T_HOLD = 0.6, T_DIVE = 0.95;
+     The hold: the name stands, lit, the camera easing in and a glint passing over it. A rule under the name fills, three
+     small lines of capitals rise beneath it, and the count in the corner completes. The count keeps time with the card
+     as well as with the page: a page that was ready all along still counts up to here, and a slow one holds the name
+     until it has arrived. At 100 everything brightens for a beat.
+     The dive: the camera draws back a breath, the letters turn into windows onto the page, and it goes in through the
+     stem of the I, which opens until it is the whole screen, while the page comes forward behind it.
+     A key, a click, a tap or the wheel hurries it along (the corner says so). A machine that draws without a graphics
+     card, or one that cannot keep the pace, gets the same card without the glow. ---- */
+  const WORD = "KAVISH", T_LEAD = 0.45, T_DRAFT = 2.75, T_HOLD = 1.3, T_DIVE = 1.2;   // seconds: the lines are laid, the strike falls, the name is held, the dive lasts
   const titleCard = () => new Promise((done, fail) => {
     // what is being waited for: the typeface, the first picture, the whole page
-    let goal = 12, val = 0, said = -1, tags = [], over = false;
+    let goal = 12, val = 0, shown = 0, said = -1, told = "", fullAt = -1, tags = [], over = false;   // (val: what has really arrived; shown: the count on the screen, which also keeps time with the card)
     const here = [false, false, false];
     const got = (i, by) => { here[i] = true; goal = Math.min(100, goal + by); tags[i]?.classList.add("is-ok"); };
     (document.fonts?.ready ?? Promise.resolve()).then(() => got(0, 30));
@@ -277,6 +280,7 @@
       + `<span class="vt__tag vt__tag--tr">Pure (’27)<br>Est 2016</span>`
       + `<ol class="vt__tag vt__tag--bl"><li>Typeface</li><li>${pic?.matches(".hero__photo") ? "Portrait" : "Pictures"}</li><li>Page</li></ol>`
       + `<span class="vt__tag vt__tag--br"><b>000</b><i>(Loading)</i></span>`;
+    const HINT = fine ? "(Click to skip)" : "(Tap to skip)";
     const canvas = box.firstChild, ctx = canvas.getContext("2d");
     if (!ctx) return fail();                                          // (nothing to draw on: the sheet simply lifts)
     veilIn.replaceChildren(box);
@@ -332,20 +336,20 @@
     };
 
     const aim = () => {                                                // where the camera is
-      const u = clamp(a / T_DRAFT), s = a - T_DRAFT;
+      const u = clamp((a - T_LEAD) / (T_DRAFT - T_LEAD)), s = a - T_DRAFT;   // u: how far through the draft
       sx = sy = 0;
       if (d >= 0) {
-        const e = clamp(d / T_DIVE), q = e < 0.16 ? -0.025 * Math.sin((Math.PI * e) / 0.16) : Math.pow((e - 0.16) / 0.84, 2.2);   // a breath back, then in, faster and faster
+        const e = clamp(d / T_DIVE), q = e < 0.18 ? -0.028 * Math.sin((Math.PI * e) / 0.18) : Math.pow((e - 0.18) / 0.82, 2.3);   // a breath back, then in, faster and faster
         z = zD * Math.exp(Math.log(zCover / zD) * q);
         cx = iX - ((iX - cD) * zD * (1 - ss(e / 0.62))) / z;         // (the I comes to the middle of the screen as the camera goes into it)
       } else {
-        const pull = Math.pow(clamp((u - 0.56) / 0.44), 2.4);         // the pull back comes late and arrives at full speed
+        const pull = Math.pow(clamp((u - 0.62) / 0.38), 2.4);         // the pull back comes late and arrives at full speed
         z = Math.exp(Math.log(Z0) * (1 - pull)) * (1 - 0.05 * pull);
         if (s >= 0) {                                                  // it stops dead and recoils, and the picture jolts
-          z = (1 - 0.05 * Math.exp(-s / 0.085) * Math.cos(s * 30)) * (1 + 0.045 * (1 - Math.exp(-s / 1.6)));
+          z = (1 - 0.05 * Math.exp(-s / 0.085) * Math.cos(s * 30)) * (1 + 0.05 * (1 - Math.exp(-s / 1.8)));
           sx = 7 * Math.exp(-s / 0.1) * Math.sin(s * 74); sy = 5 * Math.exp(-s / 0.1) * Math.cos(s * 61 + 1);
         }
-        cx = (kX + (hX - kX) * ss((u - 0.05) / 0.62)) * Math.pow(clamp((z - 1) / (Z0 - 1)), 0.85);   // along the name from the K to the H, and back to its middle as it pulls away
+        cx = (kX + (hX - kX) * ss((u - 0.03) / 0.64)) * Math.pow(clamp((z - 1) / (Z0 - 1)), 0.85);   // along the name from the K to the H, and back to its middle as it pulls away
       }
     };
 
@@ -354,32 +358,40 @@
       const cw = canvas.width, ch = canvas.height;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.setLineDash([]);
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cw, ch);
-      if (a < 0) return;
+      if (a < 0) {                                                     // (the typeface is slow to come: a hairline breathes in the middle)
+        const w = (last / 1500) % 1;
+        ctx.setTransform(k, 0, 0, k, 0, 0); ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.55 * (w < 0.5 ? 1 : 2 - 2 * w); ctx.fillRect(W / 2 - 35, Math.floor(H / 2), 70 * Math.min(1, 2 * w), 1);
+        return;
+      }
       const s = a - T_DRAFT, struck = s >= 0, base = (cap * em) / 2;
       const X = (wx) => W / 2 + (wx - cx) * em * z + sx, Y = (wy) => H / 2 + wy * em * z + sy, px = (v) => Math.floor(v) + 0.5;
 
       // the lines the name is set on: baseline, cap height, each letter's edges, and a ruler in ems along the baseline
-      const ga = clamp(a / 0.3) * (struck ? 0.14 + 1.3 * Math.exp(-s / 0.3) : 1) * (d < 0 ? 1 : clamp(1 - d / 0.4));
+      // They are laid before anything is drawn on them: the baseline runs across from the left with a bright tip, its marks
+      // appearing behind it, the cap line comes back from the right, and then the letters' edges stand up.
+      const ga = (struck ? 0.14 + 1.3 * Math.exp(-s / 0.3) : 1) * (d < 0 ? 1 : clamp(1 - d / 0.4));
       if (ga > 0.004) {
-        const yb = px(Y(cap / 2)), yc = px(Y(-cap / 2));
+        const yb = px(Y(cap / 2)), yc = px(Y(-cap / 2)), run = W * ss(a / 0.42), back = W * (1 - ss((a - 0.14) / 0.42)), up = clamp((a - 0.26) / 0.3) * ga;
         ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineWidth = 1; ctx.strokeStyle = ctx.fillStyle = "#fff";
         const line = (xa, ya, xb, yz, al) => { ctx.globalAlpha = Math.min(1, al); ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yz); ctx.stroke(); };
-        line(0, yb, W, yb, 0.36 * ga);
-        ctx.setLineDash([2, 5]); line(0, yc, W, yc, 0.24 * ga); ctx.setLineDash([]);
+        line(0, yb, run, yb, 0.36 * ga);
+        if (run < W) { ctx.globalAlpha = 0.95; ctx.fillRect(run - 3, yb - 1.5, 5, 3); ctx.globalAlpha = 0.25; ctx.fillRect(run - 22, yb - 0.5, 22, 1); }
+        if (back < W) { ctx.setLineDash([2, 5]); line(W, yc, back, yc, 0.24 * ga); ctx.setLineDash([]); }
         ctx.font = fontS; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-        for (const g of glyphs) {
+        if (up > 0.004) for (const g of glyphs) {
           for (const wx of [g.l, g.r]) {
             const x = px(X(wx));
             if (x < -4 || x > W + 4) continue;
-            line(x, 0, x, H, 0.13 * ga);
-            ctx.globalAlpha = Math.min(1, 0.8 * ga); ctx.fillRect(x - 2, yb - 2, 4, 4); ctx.fillRect(x - 2, yc - 2, 4, 4);   // (a small square where the lines cross)
+            line(x, 0, x, H, 0.13 * up);
+            ctx.globalAlpha = Math.min(1, 0.8 * up); ctx.fillRect(x - 2, yb - 2, 4, 4); ctx.fillRect(x - 2, yc - 2, 4, 4);   // (a small square where the lines cross)
           }
           const x = X(g.l);
-          if (x > -90 && x < W) { ctx.globalAlpha = Math.min(1, 0.55 * ga); ctx.fillText(`${g.c}  ${(g.l - x0).toFixed(2)}`, x + 6, yc - 8); }
+          if (x > -90 && x < W) { ctx.globalAlpha = Math.min(1, 0.55 * up); ctx.fillText(`${g.c}  ${(g.l - x0).toFixed(2)}`, x + 6, yc - 8); }
         }
         const unit = [1, 2, 5, 10].find((n) => n * 0.05 * em * z >= 7) || 20, span = W / 2 / (em * z);   // (the ruler's marks never crowd)
         for (let i = Math.ceil((cx - span - x0) / 0.05 / unit) * unit, to = (cx + span - x0) / 0.05; i <= to; i += unit) {
           const x = px(X(x0 + i * 0.05)), big = i % 10 === 0;
+          if (x > run) break;
           line(x, yb, x, yb + (big ? 9 : i % 5 === 0 ? 6 : 3), 0.5 * ga);
           if (big) { ctx.globalAlpha = Math.min(1, 0.5 * ga); ctx.fillText((i * 0.05).toFixed(1).replace("-", "−"), x + 4, yb + 19); }
         }
@@ -392,10 +404,23 @@
         for (const g of glyphs) if (g.p > 0) { ctx.setLineDash(g.p < 1 ? [g.p * 8 * em, 9 * em] : []); ctx.strokeText(g.c, g.x * em, base); }
         ctx.setLineDash([]);
       }
-      if (!struck) return;
+      if (!struck) {
+        // (while the outlines draw, the layer and its glow are run empty for a second: if this machine cannot carry them at
+        // pace, it shows now, before there is any glow to lose)
+        if (rich && frames < 24) {
+          lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, cw, ch);
+          let from = lx.canvas;
+          for (const b of bx) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = "copy"; b.drawImage(from, 0, 0, b.canvas.width, b.canvas.height); from = b.canvas; }
+          for (let i = bx.length - 1; i > 0; i--) { const b = bx[i - 1]; b.globalCompositeOperation = "lighter"; b.globalAlpha = 0.86; b.drawImage(bx[i].canvas, 0, 0, b.canvas.width, b.canvas.height); }
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "lighter"; ctx.drawImage(bx[0].canvas, 0, 0, cw, ch);
+          ctx.globalCompositeOperation = "source-over"; ctx.drawImage(lx.canvas, 0, 0);
+        }
+        return;
+      }
 
       // the strike and after: the letters, filled
-      const wipe = clamp(s / 0.16), hot = Math.exp(-s / 0.22), keep = d < 0 ? 1 : clamp(1 - d / 0.22);   // keep: how solid the letters still are
+      const wipe = clamp(s / 0.2), hot = Math.exp(-s / 0.26), keep = d < 0 ? 1 : clamp(1 - d / 0.26);   // keep: how solid the letters still are
+      const full = fullAt < 0 ? 0 : Math.exp(-(a - fullAt) / 0.16);   // (the moment the count is complete: everything brightens for a beat)
       const xw = (x0 - 0.1 + (x1 - x0 + 0.2) * wipe) * em;             // the edge of the light, crossing the name
       const letters = (c, fill) => { c.fillStyle = fill; glyphs.forEach((g) => c.fillText(g.c, g.x * em, base)); };
       const shut = (c) => { c.beginPath(); c.rect((x0 - 1) * em, -cap * em, xw - (x0 - 1) * em, 2 * cap * em); c.clip(); };   // (only what the light has reached)
@@ -406,8 +431,8 @@
         lx.save(); shut(lx); letters(lx, gradL); lx.restore();
         lx.globalCompositeOperation = "source-atop";                   // light on the letters: white-hot as they fill, and afterwards a glint passes over them now and then
         if (hot > 0.01) { lx.fillStyle = `rgba(255,255,255,${hot.toFixed(3)})`; lx.fillRect((x0 - 1) * em, -cap * em, (x1 - x0 + 2) * em, 2 * cap * em); }
-        const gl = ((s - 0.34) % 2.2) / 0.9;
-        if (s > 0.34 && gl < 1) {
+        const gl = ((s - 0.42) % 2.4) / 0.85;
+        if (s > 0.42 && gl < 1) {
           const xs = (x0 - 0.9 + (x1 - x0 + 1.8) * gl) * em, wv = 0.4 * em, band = lx.createLinearGradient(xs - wv, 0, xs + wv, 0);
           band.addColorStop(0, "rgba(255,255,255,0)"); band.addColorStop(0.5, "rgba(255,255,255,0.92)"); band.addColorStop(1, "rgba(255,255,255,0)");
           lx.transform(1, 0, -0.5, 1, 0, 0); lx.fillStyle = band; lx.fillRect(xs - wv, -cap * em, 2 * wv, 2 * cap * em);
@@ -419,7 +444,7 @@
         for (const b of bx) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = "copy"; b.drawImage(from, 0, 0, b.canvas.width, b.canvas.height); from = b.canvas; }
         for (let i = bx.length - 1; i > 0; i--) { const b = bx[i - 1]; b.globalCompositeOperation = "lighter"; b.globalAlpha = 0.86; b.drawImage(bx[i].canvas, 0, 0, b.canvas.width, b.canvas.height); }
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = Math.min(1, keep * (0.34 + 0.66 * hot)); ctx.drawImage(bx[0].canvas, 0, 0, cw, ch);
+        ctx.globalAlpha = Math.min(1, keep * (0.34 + 0.66 * hot + 0.4 * full)); ctx.drawImage(bx[0].canvas, 0, 0, cw, ch);
         ctx.globalCompositeOperation = "source-over";
       }
       if (d >= 0) { world(ctx); ctx.font = fontL; ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out"; letters(ctx, "#000"); ctx.globalCompositeOperation = "source-over"; }   // the dive: the letters are windows now
@@ -430,10 +455,10 @@
         ctx.restore();
       }
       if (d >= 0) {                                                    // (what is seen through them starts over-bright, like stepping out into daylight)
-        const haze = 0.3 * clamp(d / 0.1) * clamp(1 - d / 0.7);
+        const haze = 0.3 * clamp(d / 0.12) * clamp(1 - d / 0.85);
         if (haze > 0.004) { world(ctx); ctx.font = fontL; ctx.globalAlpha = haze; letters(ctx, "#fff"); }
       }
-      if (d < 0 && s < 1.6) {
+      if (d < 0 && s < 2.2) {
         ctx.setTransform(k, 0, 0, k, 0, 0); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = "#fff";
         if (wipe < 1) {                                                // the bar of light that fills them
           const x = X(xw / em), h = cap * em * z, halo = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
@@ -443,7 +468,7 @@
         }
         const flash = 0.1 * Math.exp(-s / 0.07);                     // a breath of light over the whole picture
         if (flash > 0.004) { ctx.globalAlpha = flash; ctx.fillRect(0, 0, W, H); }
-        const p = Math.exp(-s / 0.32), reach = W * (0.2 + 0.9 * clamp(s / 0.14)), xm = X(0), y = Y(0), streak = ctx.createLinearGradient(xm - reach, 0, xm + reach, 0);   // the streak of light across the screen
+        const p = Math.exp(-s / 0.4), reach = W * (0.2 + 0.9 * clamp(s / 0.16)), xm = X(0), y = Y(0), streak = ctx.createLinearGradient(xm - reach, 0, xm + reach, 0);   // the streak of light across the screen
         streak.addColorStop(0, "rgba(255,255,255,0)"); streak.addColorStop(0.5, `rgba(255,255,255,${p.toFixed(3)})`); streak.addColorStop(1, "rgba(255,255,255,0)");
         ctx.fillStyle = streak;
         [[2, 1], [5, 0.3], [11, 0.13], [22, 0.06]].forEach(([h, al]) => { ctx.globalAlpha = al; ctx.fillRect(xm - reach, y - h / 2, 2 * reach, h); });
@@ -453,12 +478,12 @@
       const ra = clamp((s - 0.04) / 0.3) * (d < 0 ? 1 : clamp(1 - d / 0.16));
       if (ra < 0.004) return;
       world(ctx); ctx.globalAlpha = 1; ctx.fillStyle = "#fff";
-      const yr = base + 0.16 * em, th = Math.max(1.5 / z, 0.007 * em), full = (x1 - x0) * em;
-      ctx.globalAlpha = 0.22 * ra; ctx.fillRect(x0 * em, yr, full, th);
-      ctx.globalAlpha = ra; ctx.fillRect(x0 * em, yr, (full * val) / 100, th);
+      const yr = base + 0.16 * em, th = Math.max(1.5 / z, 0.007 * em) * (1 + 1.4 * full), wide = (x1 - x0) * em;
+      ctx.globalAlpha = 0.22 * ra; ctx.fillRect(x0 * em, yr, wide, th);
+      ctx.globalAlpha = ra; ctx.fillRect(x0 * em, yr, (wide * shown) / 100, th);
       ctx.font = fontT; ctx.textBaseline = "top";
       subs.forEach((t, i) => {
-        const on = t ? ss((s - 0.1 - i * 0.07) / 0.5) : 0;
+        const on = t ? ss((s - 0.16 - i * 0.11) / 0.6) : 0;
         if (!on) return;
         let x = i === 0 ? x0 * em : i === 1 ? ((x0 + x1) * em - t.w) / 2 : x1 * em - t.w;
         const y = yr + th + (0.07 + (1 - on) * 0.05) * em;
@@ -479,36 +504,38 @@
       d = 0; zD = z; cD = cx;
       down = false; diving = true;
       const mine = ++turn;
-      status.textContent = "(Ready)";
       box.classList.add("is-diving");                                 // (the labels in the corners let go)
       sheet.style.visibility = "hidden";                               // from this frame on the canvas is the sheet, with the letters cut out of it
       if (main) {
         main.getAnimations().forEach((an) => an.cancel());
         main.style.transformOrigin = viewOrigin();
-        main.animate([{ transform: pose(0, 0.88, 0) }, { transform: pose(0, 1, 0) }], { duration: 1500, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {});
+        main.animate([{ transform: pose(0, 0.88, 0) }, { transform: pose(0, 1, 0) }], { duration: 1700, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {});
       }
-      setTimeout(() => { if (mine === turn) uncloak(); }, T_DIVE * 620);
-      intro(600, 0);                                                   // (the picture starts coming forward at once, as it is the first thing seen through the I; the rest waits for the black to clear)
+      setTimeout(() => { if (mine === turn) uncloak(); }, (T_DIVE * 620) / (hurry ? 1.6 : 1));
+      intro(hurry ? 460 : 780, 0);                                                   // (the picture starts coming forward at once, as it is the first thing seen through the I; the rest waits for the black to clear)
     };
     const frame = (now) => {
       raf = 0;
       if (!box.isConnected) return;                                    // (the sheet was lifted away with the card on it)
-      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60, rate = hurry ? 3.2 : 1;
+      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60, rate = hurry ? 5 : 1;   // (hurried, the card runs five times as fast up to the dive)
       if (last && rich && a >= 0 && d < 0 && frames < 24) { frames++; if (now - last > 30) late++; if (frames === 24 && late > 9) { rich = false; [lx.canvas, ...bx.map((b) => b.canvas)].forEach((c) => (c.width = c.height = 0)); fit(); } }   // (a machine that cannot keep the pace gets the card without the glow)
       last = now;
       const need = goal - val;
       val = Math.min(goal, val + Math.min(need, Math.min(120, Math.max(need * 3.6, 14)) * dt * rate));
-      const n = Math.floor(val);
+      if (d >= 0) d += dt * (hurry ? 1.6 : 1);
+      else if (face) a = a < 0 ? 0 : a + dt * rate;
+      // The count keeps time with the card as well as with the page: it never runs ahead of the picture (so a page that was
+      // ready all along still counts up through the draft and completes as the name is held), and never ahead of the page.
+      shown = Math.min(val, a < 0 ? 12 : a < T_DRAFT ? 12 + 50 * Math.pow(a / T_DRAFT, 0.9) : 62 + 38 * ss((a - T_DRAFT) / (T_HOLD - 0.16)));
+      if (shown >= 100 && fullAt < 0) fullAt = a;
+      const n = Math.floor(shown + 1e-6), say = d >= 0 || shown >= 100 ? "(Ready)" : a > 1.1 ? HINT : "(Loading)";
       if (n !== said) { said = n; num.textContent = String(n).padStart(3, "0"); }
-      if (d >= 0) d += dt;
-      else if (face) {
-        a = a < 0 ? 0 : a + dt * rate;
-        if (val >= 100 && a >= T_DRAFT + (hurry ? 0.14 : T_HOLD)) dive();
-      }
+      if (say !== told) { told = say; status.textContent = say; }
+      if (d < 0 && shown >= 100 && a >= T_DRAFT + (hurry ? 0.14 : T_HOLD)) dive();
       aim();
       if (a >= 0) {                                                    // each letter draws itself once the camera has reached it, a beat after the one before
         const span = W / 2 / (em * z), struck = a >= T_DRAFT;
-        glyphs.forEach((g, i) => { if (g.p < 1 && (struck || (a > 0.04 && g.l < cx + span * 0.95 && (!i || glyphs[i - 1].p > 0.3)))) g.p = struck ? 1 : Math.min(1, g.p + (dt * rate) / 0.5); });
+        glyphs.forEach((g, i) => { if (g.p < 1 && (struck || (a > T_LEAD && g.l < cx + span * 0.95 && (!i || glyphs[i - 1].p > 0.42)))) g.p = struck ? 1 : Math.min(1, g.p + (dt * rate) / 0.62); });
       }
       paint();
       if (d >= 0 && (d >= T_DIVE || z >= zCover * 0.999)) return finish();

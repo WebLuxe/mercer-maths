@@ -38,9 +38,11 @@ The Resources page lists every chapter for Grades 7–13: Grade 7, Grade 8, Grad
 
 A second, monochrome site lives in `pure/`: five pages, one stylesheet and one script, no libraries. **Live:** https://webluxe.github.io/mercer-maths/pure/
 
-- **Title card.** A first visit opens on the name. KAVISH is drawn as outlines over the lines it is set on, filled by a bar of light, and then flown through: the camera goes in through the stem of the I and the page comes forward behind it. It is drawn on a canvas. A key, a click or a tap hurries it along, and with reduced motion there is no card at all.
+- **Title card.** A first visit opens on the name, in a little over five seconds. The lines it is set on are laid first (baseline, cap height, a ruler); KAVISH is drawn on them as outlines while the camera tracks along it; the camera pulls back and a bar of light fills the letters; the name is held, lit, while a rule under it fills and the count in the corner completes; then it is flown through, in by the stem of the I, with the page coming forward behind it. It is drawn on a canvas. A key, a click or a tap hurries it along (the corner says so), and with reduced motion there is no card at all.
 - **Notes.** `pure/notes.html` lists the same chapters as the Resources page (it reads `assets/data/chapters.json`), by course. A chapter opens in a reader on the page: Kavish's own PDFs are drawn page by page (PDF.js, fetched only when one is opened) and written notes are set as a sheet of text. `pure/notes.html#add-maths/10` links straight to a chapter.
 - **Adding Kavish's notes** works as above: put the PDF in `assets/notes/<course>/`, run `npm run build`, and both sites show it.
+- **One screen per section, where it can be read.** On a window of 1224 by 646 or more every section is exactly one screen. Anything smaller (a small laptop window, a tablet, a phone) gets a page that scrolls freely, in one or two columns, and the smallest type never drops below about 10px.
+- **Nothing is fetched from elsewhere.** The two typefaces (Archivo and Inter Tight, Open Font License) are in `pure/fonts/`, the pictures are WebP, and `pure/img/og.jpg` is the picture shown when a link is shared.
 
 ## Adding videos
 
