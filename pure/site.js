@@ -1,10 +1,12 @@
 /* ==================================================================
    Kavish Maths — "Pure" edition. One script for all five pages, no
-   libraries. In order: set-up, the tabs, the veil (the loading screen
-   and the change from page to page), the load animation, the stack of
-   sections with its smooth scrolling (and, on phones, the depth that
-   follows the scroll), what arrives on scroll, the pointer, a phone's
-   tilt, and each page's own parts.
+   libraries (the notes page fetches a PDF reader, but only when a PDF
+   is opened). In order: set-up, the tabs, the veil (the change from
+   page to page, and the title card that opens a first visit), the load
+   animation, the stack of sections with its smooth scrolling (and, on
+   phones, the depth that follows the scroll), what arrives on scroll,
+   the pointer, a phone's tilt, and each page's own parts: the
+   timetable, the notes with their reader, the booking form.
    Everything that moves is eased by time (not by frame), so it runs
    at the same pace at 60, 120 or 144 frames a second.
 ================================================================== */
@@ -29,7 +31,7 @@
      and come forward, they just do not lean. It is found in two ways. By asking, once, what draws 3D here (the answer
      is remembered). And by watching: if a change of section, or the sheet rising over a page, loses a third of its
      frames, the large movements are flat from then on (a page's first moments are not watched: it is busy arriving).
-     Small things (cards, letters, the counter) always turn: they cost next to nothing.
+     Small things (cards, letters) always turn: they cost next to nothing.
      Either answer can be forced, to compare: localStorage "pure-depth" = "full" or "flat". ---- */
   let depth = "auto", flat = false;
   try { depth = localStorage.getItem("pure-depth") || "auto"; } catch {}
@@ -118,7 +120,7 @@
 
   /* ---- the veil. One black sheet carries every arrival and every change of page (the styles say what it looks like).
      A page's head has already decided, before anything was drawn, whether this page opens behind it and as what: the
-     loading screen (a first visit or a reload) or a change of page (another page of this site sent us here).
+     title card (a first visit or a reload) or a change of page (another page of this site sent us here).
      Leaving: the sheet rises over the page while the page sinks back, and only then does the browser go. The next page
      opens with the sheet already down, so the change itself happens between two identical black frames, with the tabs
      in the same place on both. Arriving: the page's name passes across the sheet, and the sheet lifts as the page comes
@@ -128,16 +130,12 @@
   const edge = (k) => { const c = document.createElement("i"); c.className = "veil__cap veil__cap--" + k; sheet.append(c); return c; };
   const capA = veil && edge("a"), capB = veil && edge("b");            // the bulging edges: A leads the sheet up, B trails it away
   let cloaked = !!veil && root.classList.contains("veiled");          // the sheet is behind the tabs (they are dark, and so is a phone's browser bar)
-  let down = cloaked, leaving = false, parting = false, turn = 0, uncloak = () => {}, intro = () => {};   // (turn: counts the sheet's moves, so a timer left over from one never acts on the next)
-  const setHalf = () => {                                            // where the screen's middle is, in whole pixels (the loading screen is cut there)
-    const full = veil.clientHeight || innerHeight, half = Math.round(full / 2);
-    veil.style.setProperty("--full", full + "px"); veil.style.setProperty("--half", half + "px");
-    return half;
-  };
-  const unsplit = () => {                                            // puts the veil back in one piece
-    $$(".vsplit, .vcut", veil).forEach((el) => el.remove());
-    sheet.style.visibility = veilIn.style.visibility = "";
-    parting = false;
+  let down = cloaked, leaving = false, diving = false, turn = 0, uncloak = () => {}, intro = () => {};   // (turn: counts the sheet's moves, so a timer left over from one never acts on the next)
+  let titleOff = null;                                               // (while the title card is up: what stops it)
+  const endTitle = () => {                                           // takes the title card off the screen, wherever it has got to
+    titleOff?.(); titleOff = null;
+    if (sheet) sheet.style.visibility = "";
+    diving = false;
   };
   const arriving = cloaked && root.classList.contains("arriving");
   if (!cloaked) root.classList.remove("veiled", "cloak", "arriving", "loading");
@@ -171,39 +169,6 @@
     }).catch(() => {});
   };
 
-  // The loading screen opens instead of lifting: it parts along the line drawn across its middle. The top half goes up and
-  // the bottom half goes down, each a sheet with its own bulging edge, and each carries its half of what was on the
-  // screen (the counter is copied into two windows, one showing its upper half and one its lower).
-  const part = () => {
-    const live = veilIn.firstElementChild;
-    if (!down || !live) return lift();
-    down = false; parting = true;
-    const D = 980, wide = deckMQ.matches, mine = ++turn, half = setHalf();
-    const far = Math.round((half + innerHeight * 0.06) * 1.56);       // far enough to carry a half, its overshoot and its edge off the screen
-    const make = (cls, to = veil) => { const el = document.createElement("i"); el.className = cls; to.append(el); return el; };
-    const top = make("vsplit vsplit--a"), bottom = make("vsplit vsplit--b");
-    const caps = [make("veil__cap veil__cap--b", top), make("veil__cap veil__cap--a", bottom)];
-    const cuts = ["a", "b"].map((k) => { const cut = make("vcut vcut--" + k); make("vcut__in", cut).append(live.cloneNode(true)); return cut; });
-    sheet.style.visibility = veilIn.style.visibility = "hidden";      // (the same frame: the two halves take the single sheet's place)
-    const go = (el, y) => el.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(0,${y}px,0)` }], { duration: D, easing: INOUT, fill: "forwards" });
-    caps.forEach((c) => c.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: 0.5 }, { transform: "scaleY(0.8)" }], { duration: D, easing: "ease-in-out", fill: "forwards" }));
-    go(cuts[0], -far); go(cuts[1], far); go(bottom, far);
-    const away = go(top, -far);
-    if (main) {
-      main.getAnimations().forEach((a) => a.cancel());
-      main.style.transformOrigin = viewOrigin();
-      main.animate([{ transform: pose(0, 0.82, 0) }, { transform: pose(0, 1, 0) }], { duration: 1500, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {});
-    }
-    setTimeout(() => { if (mine === turn) uncloak(); }, D * 0.36);
-    away.finished.then(() => {
-      if (mine !== turn) return;
-      root.classList.remove("veiled", "cloak", "arriving", "loading");
-      veil.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-      unsplit();
-      veilIn.textContent = "";
-    }).catch(() => {});
-  };
-
   // leaving for another page: the sheet rises, its leading edge bulging and then lying flat as it lands
   const warm = (url) => {                                            // (browsers that cannot get a page ready in advance at least fetch it while the sheet rises)
     if (HTMLScriptElement.supports?.("speculationrules") || navigator.connection?.saveData) return;
@@ -217,7 +182,7 @@
     if (down) return go();                                            // (the sheet is already down: straight on)
     warm(url);
     const wide = deckMQ.matches, mine = ++turn;
-    if (parting) { veil.getAnimations({ subtree: true }).forEach((a) => a.cancel()); unsplit(); root.classList.remove("veiled", "cloak", "arriving", "loading"); }   // (a tab pressed while the loading screen is still parting: the halves are simply gone)
+    if (diving) { veil.getAnimations({ subtree: true }).forEach((a) => a.cancel()); endTitle(); root.classList.remove("veiled", "cloak", "arriving", "loading"); }   // (a tab pressed while the title card is still being flown through: it is simply gone)
     // (a tab pressed while the sheet is still lifting: the sheet turns round from wherever it has got to)
     const back = root.classList.contains("veiled") ? new DOMMatrix(getComputedStyle(sheet).transform).m42 : null;
     const D = back === null ? 580 : 420;
@@ -254,7 +219,7 @@
       if (!e.persisted) return;
       leaving = down = false;
       [...veil.getAnimations({ subtree: true }), ...(main ? main.getAnimations() : [])].forEach((a) => a.cancel());
-      unsplit();
+      endTitle();
       if (main) main.style.transformOrigin = "";
       root.classList.remove("veiled", "cloak", "arriving", "loading");
       veilIn.textContent = "";
@@ -280,77 +245,303 @@
     await wait(300);                                                  // (the sheet begins to lift while the last letters are still landing)
   };
 
-  // a first visit: the counter runs to 100 as the typeface, the first picture and the rest of the page arrive
-  const loader = async () => {
-    let goal = 12, tags = [];
-    const here = [false, false, false];                               // what has arrived: the typeface, the first picture, the whole page
-    const got = (k, by) => { here[k] = true; goal = Math.min(100, goal + by); tags[k]?.classList.add("is-ok"); };
+  /* ---- the title card (a first visit, and every reload). The name is drawn on a canvas, so that it can be flown through.
+     It plays as one camera move in four beats.
+     The draft: the camera starts close on the K and tracks along the name. Each letter draws itself as an outline over
+     the lines it is set on: the baseline, the cap height, the edges of each letter and a ruler marked in ems.
+     The strike: the camera pulls back hard to the whole name and stops dead. In that instant a bar of light crosses the
+     letters and fills them, a streak of light runs across the screen, and the picture jolts.
+     The hold: the name stands, lit, the camera easing in and a glint passing over it now and then, until the page is
+     ready. A rule under the name fills as the typeface, the first picture and the page arrive, and a count in the
+     corner runs to 100 (if the page was ready all along, the hold is one short breath).
+     The dive: the letters turn into windows onto the page and the camera goes in through the stem of the I, which opens
+     until it is the whole screen, while the page comes forward behind it.
+     A key, a click, a tap or the wheel hurries it along. A machine that draws without a graphics card, or one that
+     cannot keep the pace, gets the same card without the glow. ---- */
+  const WORD = "KAVISH", T_DRAFT = 1.3, T_HOLD = 0.6, T_DIVE = 0.95;
+  const titleCard = () => new Promise((done, fail) => {
+    // what is being waited for: the typeface, the first picture, the whole page
+    let goal = 12, val = 0, said = -1, tags = [], over = false;
+    const here = [false, false, false];
+    const got = (i, by) => { here[i] = true; goal = Math.min(100, goal + by); tags[i]?.classList.add("is-ok"); };
     (document.fonts?.ready ?? Promise.resolve()).then(() => got(0, 30));
     const pic = $(".hero__photo, .phero__img");
     (pic?.decode ? pic.decode().catch(() => {}) : Promise.resolve()).then(() => got(1, 30));
     if (document.readyState === "complete") got(2, 28); else addEventListener("load", () => got(2, 28), { once: true });
     setTimeout(() => (goal = 100), 4200);                             // (whatever is still on its way, the page opens)
-    await Promise.race([document.fonts?.load?.('640 20px "Archivo"') ?? null, wait(700)]).catch(() => {});
-    setHalf();
+
     const box = document.createElement("div");
-    box.className = "vload";
-    const faces = Array.from({ length: 10 }, (_, d) => `<i style="--n:${d}">${d}</i>`).join("");
-    box.innerHTML = `<i class="vload__line"><i></i></i><div class="vload__n"><div class="vload__reel">${`<span class="odo">${faces}</span>`.repeat(3)}</div></div>`
-      + `<span class="vload__tag vload__tag--tl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 12 3l4.2 7.6L10.4 21z"/><path d="M13.6 21l3.9-7 3.9 7z" opacity=".6"/></svg>Kavish Maths</span>`
-      + `<span class="vload__tag vload__tag--tr">Pure (’27)<br>Grades 7–13</span>`
-      + `<ol class="vload__tag vload__tag--bl"><li>Typeface</li><li>${pic?.matches(".hero__photo") ? "Portrait" : "Pictures"}</li><li>Page</li></ol>`
-      + `<span class="vload__tag vload__tag--br">(Loading)</span>`;
+    box.className = "vt";
+    box.innerHTML = `<canvas></canvas>`
+      + `<span class="vt__tag vt__tag--tl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 12 3l4.2 7.6L10.4 21z"/><path d="M13.6 21l3.9-7 3.9 7z" opacity=".6"/></svg>Kavish Maths</span>`
+      + `<span class="vt__tag vt__tag--tr">Pure (’27)<br>Est 2016</span>`
+      + `<ol class="vt__tag vt__tag--bl"><li>Typeface</li><li>${pic?.matches(".hero__photo") ? "Portrait" : "Pictures"}</li><li>Page</li></ol>`
+      + `<span class="vt__tag vt__tag--br"><b>000</b><i>(Loading)</i></span>`;
+    const canvas = box.firstChild, ctx = canvas.getContext("2d");
+    if (!ctx) return fail();                                          // (nothing to draw on: the sheet simply lifts)
     veilIn.replaceChildren(box);
-    const reel = $(".vload__reel", box), reels = $$(".odo", box).reverse(), line = $(".vload__line i", box), status = $(".vload__tag--br", box);   // reels[0] counts the units
-    tags = $$(".vload__tag--bl li", box);
-    here.forEach((ok, k) => ok && tags[k].classList.add("is-ok"));
+    tags = $$(".vt__tag--bl li", box);
+    here.forEach((ok, i) => ok && tags[i].classList.add("is-ok"));
+    const num = $(".vt__tag--br b", box), status = $(".vt__tag--br i", box);
     box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out", fill: "backwards" });
-    // Each drum turns a tenth of a turn per digit. The tens turn the way an odometer's do: only while the count passes
-    // from one ten to the next. The units would have to spin too fast to follow, so while the count runs they simply
-    // roll at a steady pace (and settle on the true digit if the count has to wait for something). The last stretch,
-    // from the eighties on, is played out in full: from there every drum is read off the units drum itself, which rolls
-    // on through the nineties and slows to a stop on 0, the tens and the hundreds rolling over with it: ...098, 099, 100.
-    // All the while the counter is seen from further round to one side and further off the less of the page has
-    // arrived: it swings to face the screen and comes up close as the count runs out.
-    const carry = (xv, w) => { const b = Math.floor(xv), u = clamp((xv - b - (1 - w)) / w); return b + u * u * (3 - 2 * u); };
-    await new Promise((done) => {
-      let val = 0, units = 0, last = 0, end = -1;                     // end: the angle at which the units will stop
-      const step = (now) => {
-        const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
-        last = now;
-        const need = goal - val, was = val;
-        val = Math.min(goal, val + Math.min(need, Math.min(120, Math.max(need * 3.6, 14)) * dt));
-        let tens = carry(val / 10, 0.1), hundreds = 0;
-        const turned = units % 360;
-        if (end < 0 && goal >= 100 && val >= 86 && turned < 320) end = units - turned + 360 * (10 - Math.floor(val / 10));   // (the turn it is on ends the eighties; one more ends the nineties)
-        if (end >= 0) {
-          const r = end - units;
-          units += Math.min(r, clamp(r * 4.4, 85, 620) * dt);
-          const shown = 100 - (end - units) / 36;                      // the number the units drum is on
-          tens = carry(shown / 10, 0.1); hundreds = carry(shown / 100, 0.01);
-        } else if ((val - was) / dt > 6) units += 620 * dt;            // counting
-        else { const r = (((Math.floor(val) % 10) * 36 - units) % 360 + 360) % 360; units += Math.min(r, Math.max(r * 7, 70) * dt); }   // waiting
-        reels[0].style.transform = `translateZ(-1.54em) rotateX(${units.toFixed(2)}deg)`;
-        reels[1].style.transform = `translateZ(-1.54em) rotateX(${(tens * 36).toFixed(2)}deg)`;
-        reels[2].style.transform = `translateZ(-1.54em) rotateX(${(hundreds * 36).toFixed(2)}deg)`;
-        line.style.transform = `scaleX(${(val / 100).toFixed(4)})`;
-        const near = 1 - Math.pow(1 - val / 100, 2.2);                 // how far the counter has come round, and come up
-        reel.style.transform = flat ? `scale(${(0.8 + 0.2 * near).toFixed(4)})` : `rotateY(${(-30 * (1 - near)).toFixed(2)}deg) rotateX(${(7 * (1 - near)).toFixed(2)}deg) scale(${(0.66 + 0.34 * near).toFixed(4)})`;
-        if (end >= 0 && end - units < 0.3) return done();
-        requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+
+    // The letters are measured from the typeface itself: where each stands, its edges, the cap height. Lengths are in ems
+    // from the middle of the name. The camera is the point of the name at the middle of the screen (cx) and a zoom (z).
+    const TRACK = 0.02, SUB = ["Maths Tuition", "Mauritius", "Grades 7–13"];
+    let rich = !flat, lx = null, bx = [];                             // rich: the letters also have a layer of their own, which carries the light on them and gives their glow
+    let face = "", fontL = "", fontS = "", fontT = "", grad = null, gradL = null, glyphs = [], subs = [];
+    let W = 1, H = 1, k = 1, em = 100, cap = 0.69, x0 = -2, x1 = 2, kX = -2, hX = 2, iX = 0, Z0 = 3, zCover = 30;
+    let a = -1, d = -1, z = 1, cx = 0, sx = 0, sy = 0, zD = 1, cD = 0, hurry = false, raf = 0, last = 0, frames = 0, late = 0;   // a: seconds into the card, d: seconds into the dive
+    const ss = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+    const lit = (c) => { const g = c.createLinearGradient(0, (-cap * em) / 2, 0, (cap * em) / 2); g.addColorStop(0, "#fff"); g.addColorStop(0.4, "#f5f5f7"); g.addColorStop(1, "#9f9fa5"); return g; };   // lit from above
+    const fit = () => {
+      W = veil.clientWidth || innerWidth; H = veil.clientHeight || innerHeight;
+      k = Math.min(devicePixelRatio || 1, rich ? 2 : 1, Math.sqrt((rich ? 5e6 : 2.2e6) / (W * H)));   // (a very large screen is drawn a little soft rather than slowly)
+      const cw = (canvas.width = Math.max(1, Math.round(W * k))), ch = (canvas.height = Math.max(1, Math.round(H * k)));
+      if (rich) {
+        lx ||= document.createElement("canvas").getContext("2d");
+        if (!bx.length) bx = [1, 2, 3, 4, 5, 6].map(() => document.createElement("canvas").getContext("2d"));
+        lx.canvas.width = cw; lx.canvas.height = ch;
+        bx.forEach((b, i) => { b.canvas.width = Math.max(1, cw >> (i + 1)); b.canvas.height = Math.max(1, ch >> (i + 1)); });   // a half, a quarter, an eighth… of the layer
+      }
+      if (!face) return;
+      ctx.font = face.replace("%", 1000);
+      const wide = (t) => ctx.measureText(t).width / 1000;
+      let pen = 0;
+      glyphs = [...WORD].map((c, i) => {
+        const m = ctx.measureText(c);
+        if (i) pen += wide(WORD[i - 1] + c) - wide(WORD[i - 1]) - wide(c) + TRACK;   // (the pair's own kerning, and a little air)
+        const g = { c, x: pen, l: pen - m.actualBoundingBoxLeft / 1000, r: pen + m.actualBoundingBoxRight / 1000, p: glyphs[i] ? glyphs[i].p : 0 };   // p: how much of its outline is drawn
+        pen += m.width / 1000;
+        return g;
+      });
+      cap = ctx.measureText("I").actualBoundingBoxAscent / 1000 || 0.7;
+      const first = glyphs[0], end = glyphs[glyphs.length - 1], mid = (first.l + end.r) / 2, I = glyphs[WORD.indexOf("I")];
+      glyphs.forEach((g) => { g.x -= mid; g.l -= mid; g.r -= mid; });
+      x0 = first.l; x1 = end.r; kX = (first.l + first.r) / 2; hX = (end.l + end.r) / 2; iX = (I.l + I.r) / 2;
+      em = Math.min((0.86 * W) / (x1 - x0), (0.5 * H) / cap);         // the whole name fits the width (and, in a low window, half the height)
+      Z0 = clamp(Math.min((0.62 * H) / (cap * em), W / (0.95 * em)), 1.5, 7);   // how close the draft begins: a letter fills most of the screen
+      zCover = 1.1 * Math.max(W / ((I.r - I.l) * em), H / (cap * em));   // and how close the dive ends: the stem of the I covers it
+      const fs = Math.max(0.04 * em, 9.5);
+      fontL = face.replace("%", em.toFixed(2)); fontS = face.replace("700", "500").replace("%", 9); fontT = face.replace("700", "500").replace("%", fs.toFixed(2));
+      ctx.font = fontT;
+      subs = SUB.map((t) => { const cs = [...t.toUpperCase()].map((c) => ({ c, w: ctx.measureText(c).width + 0.14 * fs })); return { cs, w: cs.reduce((n, q) => n + q.w, 0) - 0.14 * fs }; });
+      if (subs.reduce((n, t) => n + t.w, 0) > 0.86 * (x1 - x0) * em) subs[1] = null;   // (a narrow phone has room for two of the three)
+      if (H < 480) subs = [];                                         // (and a phone on its side has no room under the name at all)
+      grad = lit(ctx); gradL = rich ? lit(lx) : null;
+    };
+
+    const aim = () => {                                                // where the camera is
+      const u = clamp(a / T_DRAFT), s = a - T_DRAFT;
+      sx = sy = 0;
+      if (d >= 0) {
+        const e = clamp(d / T_DIVE), q = e < 0.16 ? -0.025 * Math.sin((Math.PI * e) / 0.16) : Math.pow((e - 0.16) / 0.84, 2.2);   // a breath back, then in, faster and faster
+        z = zD * Math.exp(Math.log(zCover / zD) * q);
+        cx = iX - ((iX - cD) * zD * (1 - ss(e / 0.62))) / z;         // (the I comes to the middle of the screen as the camera goes into it)
+      } else {
+        const pull = Math.pow(clamp((u - 0.56) / 0.44), 2.4);         // the pull back comes late and arrives at full speed
+        z = Math.exp(Math.log(Z0) * (1 - pull)) * (1 - 0.05 * pull);
+        if (s >= 0) {                                                  // it stops dead and recoils, and the picture jolts
+          z = (1 - 0.05 * Math.exp(-s / 0.085) * Math.cos(s * 30)) * (1 + 0.045 * (1 - Math.exp(-s / 1.6)));
+          sx = 7 * Math.exp(-s / 0.1) * Math.sin(s * 74); sy = 5 * Math.exp(-s / 0.1) * Math.cos(s * 61 + 1);
+        }
+        cx = (kX + (hX - kX) * ss((u - 0.05) / 0.62)) * Math.pow(clamp((z - 1) / (Z0 - 1)), 0.85);   // along the name from the K to the H, and back to its middle as it pulls away
+      }
+    };
+
+    const world = (c) => c.setTransform(k * z, 0, 0, k * z, k * (W / 2 - cx * em * z + sx), k * (H / 2 + sy));   // (draws in the name's own space: a unit is a pixel at zoom 1, from the middle of the name)
+    const paint = () => {
+      const cw = canvas.width, ch = canvas.height;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.setLineDash([]);
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cw, ch);
+      if (a < 0) return;
+      const s = a - T_DRAFT, struck = s >= 0, base = (cap * em) / 2;
+      const X = (wx) => W / 2 + (wx - cx) * em * z + sx, Y = (wy) => H / 2 + wy * em * z + sy, px = (v) => Math.floor(v) + 0.5;
+
+      // the lines the name is set on: baseline, cap height, each letter's edges, and a ruler in ems along the baseline
+      const ga = clamp(a / 0.3) * (struck ? 0.14 + 1.3 * Math.exp(-s / 0.3) : 1) * (d < 0 ? 1 : clamp(1 - d / 0.4));
+      if (ga > 0.004) {
+        const yb = px(Y(cap / 2)), yc = px(Y(-cap / 2));
+        ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineWidth = 1; ctx.strokeStyle = ctx.fillStyle = "#fff";
+        const line = (xa, ya, xb, yz, al) => { ctx.globalAlpha = Math.min(1, al); ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yz); ctx.stroke(); };
+        line(0, yb, W, yb, 0.36 * ga);
+        ctx.setLineDash([2, 5]); line(0, yc, W, yc, 0.24 * ga); ctx.setLineDash([]);
+        ctx.font = fontS; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+        for (const g of glyphs) {
+          for (const wx of [g.l, g.r]) {
+            const x = px(X(wx));
+            if (x < -4 || x > W + 4) continue;
+            line(x, 0, x, H, 0.13 * ga);
+            ctx.globalAlpha = Math.min(1, 0.8 * ga); ctx.fillRect(x - 2, yb - 2, 4, 4); ctx.fillRect(x - 2, yc - 2, 4, 4);   // (a small square where the lines cross)
+          }
+          const x = X(g.l);
+          if (x > -90 && x < W) { ctx.globalAlpha = Math.min(1, 0.55 * ga); ctx.fillText(`${g.c}  ${(g.l - x0).toFixed(2)}`, x + 6, yc - 8); }
+        }
+        const unit = [1, 2, 5, 10].find((n) => n * 0.05 * em * z >= 7) || 20, span = W / 2 / (em * z);   // (the ruler's marks never crowd)
+        for (let i = Math.ceil((cx - span - x0) / 0.05 / unit) * unit, to = (cx + span - x0) / 0.05; i <= to; i += unit) {
+          const x = px(X(x0 + i * 0.05)), big = i % 10 === 0;
+          line(x, yb, x, yb + (big ? 9 : i % 5 === 0 ? 6 : 3), 0.5 * ga);
+          if (big) { ctx.globalAlpha = Math.min(1, 0.5 * ga); ctx.fillText((i * 0.05).toFixed(1).replace("-", "−"), x + 4, yb + 19); }
+        }
+      }
+
+      // the outlines, drawing themselves
+      const oa = d < 0 ? 1 : clamp(1 - d / 0.25);
+      if (oa > 0) {
+        world(ctx); ctx.font = fontL; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.lineJoin = "round"; ctx.lineWidth = 1.3 / z; ctx.strokeStyle = "#fff"; ctx.globalAlpha = oa;
+        for (const g of glyphs) if (g.p > 0) { ctx.setLineDash(g.p < 1 ? [g.p * 8 * em, 9 * em] : []); ctx.strokeText(g.c, g.x * em, base); }
+        ctx.setLineDash([]);
+      }
+      if (!struck) return;
+
+      // the strike and after: the letters, filled
+      const wipe = clamp(s / 0.16), hot = Math.exp(-s / 0.22), keep = d < 0 ? 1 : clamp(1 - d / 0.22);   // keep: how solid the letters still are
+      const xw = (x0 - 0.1 + (x1 - x0 + 0.2) * wipe) * em;             // the edge of the light, crossing the name
+      const letters = (c, fill) => { c.fillStyle = fill; glyphs.forEach((g) => c.fillText(g.c, g.x * em, base)); };
+      const shut = (c) => { c.beginPath(); c.rect((x0 - 1) * em, -cap * em, xw - (x0 - 1) * em, 2 * cap * em); c.clip(); };   // (only what the light has reached)
+      const layer = rich && keep > 0;
+      if (layer) {
+        lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalAlpha = 1; lx.globalCompositeOperation = "source-over"; lx.clearRect(0, 0, cw, ch);
+        world(lx); lx.font = fontL; lx.textBaseline = "alphabetic"; lx.textAlign = "left";
+        lx.save(); shut(lx); letters(lx, gradL); lx.restore();
+        lx.globalCompositeOperation = "source-atop";                   // light on the letters: white-hot as they fill, and afterwards a glint passes over them now and then
+        if (hot > 0.01) { lx.fillStyle = `rgba(255,255,255,${hot.toFixed(3)})`; lx.fillRect((x0 - 1) * em, -cap * em, (x1 - x0 + 2) * em, 2 * cap * em); }
+        const gl = ((s - 0.34) % 2.2) / 0.9;
+        if (s > 0.34 && gl < 1) {
+          const xs = (x0 - 0.9 + (x1 - x0 + 1.8) * gl) * em, wv = 0.4 * em, band = lx.createLinearGradient(xs - wv, 0, xs + wv, 0);
+          band.addColorStop(0, "rgba(255,255,255,0)"); band.addColorStop(0.5, "rgba(255,255,255,0.92)"); band.addColorStop(1, "rgba(255,255,255,0)");
+          lx.transform(1, 0, -0.5, 1, 0, 0); lx.fillStyle = band; lx.fillRect(xs - wv, -cap * em, 2 * wv, 2 * cap * em);
+        }
+        // The glow. The layer is halved again and again, each copy softer than the last; then the copies are laid back
+        // up over one another, smallest first, and the sum over the black: a tight glow near the letters and a wide,
+        // faint one beyond it.
+        let from = lx.canvas;
+        for (const b of bx) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = "copy"; b.drawImage(from, 0, 0, b.canvas.width, b.canvas.height); from = b.canvas; }
+        for (let i = bx.length - 1; i > 0; i--) { const b = bx[i - 1]; b.globalCompositeOperation = "lighter"; b.globalAlpha = 0.86; b.drawImage(bx[i].canvas, 0, 0, b.canvas.width, b.canvas.height); }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = Math.min(1, keep * (0.34 + 0.66 * hot)); ctx.drawImage(bx[0].canvas, 0, 0, cw, ch);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      if (d >= 0) { world(ctx); ctx.font = fontL; ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out"; letters(ctx, "#000"); ctx.globalCompositeOperation = "source-over"; }   // the dive: the letters are windows now
+      if (layer) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = keep; ctx.drawImage(lx.canvas, 0, 0); }
+      else if (keep > 0) {
+        world(ctx); ctx.font = fontL; ctx.globalAlpha = keep; ctx.save(); shut(ctx); letters(ctx, grad);
+        if (hot > 0.01) { ctx.globalAlpha = keep * hot; letters(ctx, "#fff"); }
+        ctx.restore();
+      }
+      if (d >= 0) {                                                    // (what is seen through them starts over-bright, like stepping out into daylight)
+        const haze = 0.3 * clamp(d / 0.1) * clamp(1 - d / 0.7);
+        if (haze > 0.004) { world(ctx); ctx.font = fontL; ctx.globalAlpha = haze; letters(ctx, "#fff"); }
+      }
+      if (d < 0 && s < 1.6) {
+        ctx.setTransform(k, 0, 0, k, 0, 0); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = "#fff";
+        if (wipe < 1) {                                                // the bar of light that fills them
+          const x = X(xw / em), h = cap * em * z, halo = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
+          halo.addColorStop(0, "rgba(255,255,255,0)"); halo.addColorStop(0.5, "rgba(255,255,255,0.3)"); halo.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.globalAlpha = 1; ctx.fillStyle = halo; ctx.fillRect(x - 26, Y(0) - h * 0.86, 52, h * 1.72);
+          ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.95; ctx.fillRect(x - 1.5, Y(0) - h * 0.92, 3, h * 1.84);
+        }
+        const flash = 0.1 * Math.exp(-s / 0.07);                     // a breath of light over the whole picture
+        if (flash > 0.004) { ctx.globalAlpha = flash; ctx.fillRect(0, 0, W, H); }
+        const p = Math.exp(-s / 0.32), reach = W * (0.2 + 0.9 * clamp(s / 0.14)), xm = X(0), y = Y(0), streak = ctx.createLinearGradient(xm - reach, 0, xm + reach, 0);   // the streak of light across the screen
+        streak.addColorStop(0, "rgba(255,255,255,0)"); streak.addColorStop(0.5, `rgba(255,255,255,${p.toFixed(3)})`); streak.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = streak;
+        [[2, 1], [5, 0.3], [11, 0.13], [22, 0.06]].forEach(([h, al]) => { ctx.globalAlpha = al; ctx.fillRect(xm - reach, y - h / 2, 2 * reach, h); });
+        ctx.globalCompositeOperation = "source-over";
+      }
+      // the rule under the name fills as the page arrives, and three small lines of capitals rise under it
+      const ra = clamp((s - 0.04) / 0.3) * (d < 0 ? 1 : clamp(1 - d / 0.16));
+      if (ra < 0.004) return;
+      world(ctx); ctx.globalAlpha = 1; ctx.fillStyle = "#fff";
+      const yr = base + 0.16 * em, th = Math.max(1.5 / z, 0.007 * em), full = (x1 - x0) * em;
+      ctx.globalAlpha = 0.22 * ra; ctx.fillRect(x0 * em, yr, full, th);
+      ctx.globalAlpha = ra; ctx.fillRect(x0 * em, yr, (full * val) / 100, th);
+      ctx.font = fontT; ctx.textBaseline = "top";
+      subs.forEach((t, i) => {
+        const on = t ? ss((s - 0.1 - i * 0.07) / 0.5) : 0;
+        if (!on) return;
+        let x = i === 0 ? x0 * em : i === 1 ? ((x0 + x1) * em - t.w) / 2 : x1 * em - t.w;
+        const y = yr + th + (0.07 + (1 - on) * 0.05) * em;
+        ctx.globalAlpha = 0.72 * on * ra;
+        for (const q of t.cs) { ctx.fillText(q.c, x, y); x += q.w; }
+      });
+      ctx.textBaseline = "alphabetic";
+    };
+
+    const finish = () => {
+      root.classList.remove("veiled", "cloak", "arriving", "loading");
+      veil.getAnimations({ subtree: true }).forEach((an) => an.cancel());
+      endTitle();
+      veilIn.textContent = "";
+      done();
+    };
+    const dive = () => {
+      d = 0; zD = z; cD = cx;
+      down = false; diving = true;
+      const mine = ++turn;
+      status.textContent = "(Ready)";
+      box.classList.add("is-diving");                                 // (the labels in the corners let go)
+      sheet.style.visibility = "hidden";                               // from this frame on the canvas is the sheet, with the letters cut out of it
+      if (main) {
+        main.getAnimations().forEach((an) => an.cancel());
+        main.style.transformOrigin = viewOrigin();
+        main.animate([{ transform: pose(0, 0.88, 0) }, { transform: pose(0, 1, 0) }], { duration: 1500, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {});
+      }
+      setTimeout(() => { if (mine === turn) uncloak(); }, T_DIVE * 620);
+      intro(600, 0);                                                   // (the picture starts coming forward at once, as it is the first thing seen through the I; the rest waits for the black to clear)
+    };
+    const frame = (now) => {
+      raf = 0;
+      if (!box.isConnected) return;                                    // (the sheet was lifted away with the card on it)
+      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60, rate = hurry ? 3.2 : 1;
+      if (last && rich && a >= 0 && d < 0 && frames < 24) { frames++; if (now - last > 30) late++; if (frames === 24 && late > 9) { rich = false; [lx.canvas, ...bx.map((b) => b.canvas)].forEach((c) => (c.width = c.height = 0)); fit(); } }   // (a machine that cannot keep the pace gets the card without the glow)
+      last = now;
+      const need = goal - val;
+      val = Math.min(goal, val + Math.min(need, Math.min(120, Math.max(need * 3.6, 14)) * dt * rate));
+      const n = Math.floor(val);
+      if (n !== said) { said = n; num.textContent = String(n).padStart(3, "0"); }
+      if (d >= 0) d += dt;
+      else if (face) {
+        a = a < 0 ? 0 : a + dt * rate;
+        if (val >= 100 && a >= T_DRAFT + (hurry ? 0.14 : T_HOLD)) dive();
+      }
+      aim();
+      if (a >= 0) {                                                    // each letter draws itself once the camera has reached it, a beat after the one before
+        const span = W / 2 / (em * z), struck = a >= T_DRAFT;
+        glyphs.forEach((g, i) => { if (g.p < 1 && (struck || (a > 0.04 && g.l < cx + span * 0.95 && (!i || glyphs[i - 1].p > 0.3)))) g.p = struck ? 1 : Math.min(1, g.p + (dt * rate) / 0.5); });
+      }
+      paint();
+      if (d >= 0 && (d >= T_DIVE || z >= zCover * 0.999)) return finish();
+      raf = requestAnimationFrame(frame);
+    };
+
+    const refit = () => { fit(); aim(); paint(); };
+    const rush = () => { hurry = true; };
+    const RUSH = ["pointerdown", "keydown", "wheel", "touchstart"];
+    addEventListener("resize", refit);
+    RUSH.forEach((t) => addEventListener(t, rush, { passive: true }));
+    titleOff = () => {
+      over = true;
+      cancelAnimationFrame(raf); raf = 0;
+      removeEventListener("resize", refit); RUSH.forEach((t) => removeEventListener(t, rush));
+      [canvas, lx?.canvas, ...bx.map((b) => b.canvas)].forEach((c) => c && (c.width = c.height = 0));   // (their memory is given back at once)
+    };
+    // The name is set in the site's display face, wide and bold. The card waits a moment for it; if it has not come, the
+    // name is set in whatever the machine has, and stays in that to the end.
+    const FACE = '700 expanded 100px "Archivo"';
+    Promise.race([document.fonts?.load?.(FACE, WORD) ?? null, wait(1100)]).catch(() => {}).then(() => {
+      if (over) return;
+      let ok = true;
+      try { ok = document.fonts.check(FACE, WORD); } catch {}
+      face = ok ? '700 expanded %px "Archivo", "Arial Narrow", sans-serif' : '700 %px "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+      fit();
     });
-    // 100: the counter kicks forward and settles, the line across the screen flares, and the screen is ready to part
-    status.textContent = "(Ready)";
-    reel.style.transform = "";
-    $(".vload__n", box).animate([{ transform: "scale(1)" }, { transform: "scale(1.085)", offset: 0.3 }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
-    $(".vload__line", box).animate([{ transform: "scaleY(1)", opacity: 1 }, { transform: "scaleY(5)", opacity: 1, offset: 0.35 }, { transform: "scaleY(1)", opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });   // (it burns out: the two halves' own edges take over from it)
-    await wait(250);
-  };
+    fit();
+    raf = requestAnimationFrame(frame);
+  });
 
   /* ---- load: the title's letters stand up into their lines, the photo comes forward out of the depth, and everything else follows ---- */
-  intro = (t = 60) => {
+  intro = (t = 60, tp = t) => {                                     // (tp: when the picture sets off, if not with the rest)
     if (!reduce) {
       $$(".mask > span").forEach((line, i) => {
         const h1 = line.closest("h1");
@@ -364,8 +555,8 @@
           ch.animate([{ transform: "translateY(112%) rotateX(88deg)" }, { transform: "none" }], { duration: 1300, delay: t + 140 + i * 120 + k * 36, easing: EASE, fill: "backwards" });
         });
       });
-      $(".hero__photo")?.animate(flat ? [{ opacity: 0, transform: "scale(1.12)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0, transform: "perspective(140rem) translate3d(0,5rem,-26rem) rotateY(-18deg)" }, { opacity: 1, transform: "perspective(140rem) translate3d(0,0,0) rotateY(0deg)" }], { duration: 2200, delay: t, easing: EASE, fill: "backwards" });
-      $(".phero__img")?.animate([{ opacity: 0, transform: "scale(1.1)" }, { opacity: 0.16, transform: "none" }], { duration: 2200, delay: t, easing: EASE, fill: "backwards" });
+      $(".hero__photo")?.animate(flat ? [{ opacity: 0, transform: "scale(1.12)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0, transform: "perspective(140rem) translate3d(0,5rem,-26rem) rotateY(-18deg)" }, { opacity: 1, transform: "perspective(140rem) translate3d(0,0,0) rotateY(0deg)" }], { duration: 2200, delay: tp, easing: EASE, fill: "backwards" });
+      $(".phero__img")?.animate([{ opacity: 0, transform: "scale(1.1)" }, { opacity: 0.16, transform: "none" }], { duration: 2200, delay: tp, easing: EASE, fill: "backwards" });
       $$(arriving ? ".hdate, .hcta" : ".nav, .hdate, .hcta").forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(-1.2rem)" }, { opacity: 1, transform: "none" }], { duration: 1100, delay: t + 200 + i * 80, easing: EASE, fill: "backwards" }));
       $$("[data-rise]").forEach((el, i) => el.animate([{ opacity: 0, transform: el.matches(".plate, .true") ? "translateY(2.6rem) scale(0.96)" : "perspective(100rem) translateY(3.6rem) rotateX(32deg) scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 1500, delay: t + 420 + i * 60, easing: EASE, fill: "backwards" }));   // (glass only rises: glass that turns has to be re-blurred on every frame)
       $(".out__line i")?.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 1600, delay: t + 1000, easing: EASE, fill: "backwards" });
@@ -375,17 +566,16 @@
     $$(".hero [data-count], .phero [data-count]").forEach((el) => setTimeout(() => count(el), reduce ? 0 : t + 500));
     setTimeout(() => { introDone = true; if (!raf) render(scrollY); }, reduce ? 0 : t + 2600);
   };
-  // What opens the page: behind the veil, the loading counter or the page's name, then the lift with the load animation
-  // timed to be seen as the sheet's edge passes; with no veil, the load animation alone (the title waits a moment for
-  // its typeface, so its letters never jump).
+  // What opens the page. Behind the veil: the title card, which opens the page itself by being flown through; or, coming
+  // from another page, that page's name and then the lift, with the load animation timed to be seen as the sheet's edge
+  // passes. With no veil: the load animation alone (the title waits a moment for its typeface, so its letters never jump).
   shown.then(async () => {
     if (!down) { await Promise.race([document.fonts?.ready, wait(500)]); return intro(); }
-    const guard = setTimeout(() => { lift(); intro(); }, 8000);     // (whatever happens, the sheet lifts)
-    try { await (arriving ? namePass() : loader()); } catch {}
+    const guard = setTimeout(() => { if (down) { endTitle(); lift(); intro(); } }, 8000);   // (whatever happens, the sheet lifts)
+    try { await (arriving ? namePass() : titleCard()); } catch {}
     clearTimeout(guard);
-    if (!down) return;
-    if (arriving) lift(); else part();
-    intro(320);
+    if (!down) return;                                                // (the title card has opened the page)
+    endTitle(); lift(); intro(320);
   });
 
   /* ---- words: headings are cut into words that rise one by one; the statement into words that fill grey → white ---- */
@@ -856,34 +1046,284 @@
     }));
   }
 
-  /* ---- notes: every chapter, filtered by stage; a row asks for that chapter's notes on WhatsApp ---- */
+  /* ---- notes: every chapter of every course, from the list the main site also uses (../assets/data/chapters.json, made by
+     tools/notes.cjs). A course is chosen from the menu and its chapters fill the index beside it: one, two or three
+     columns, by how many there are. A chapter opens in the reader, a sheet that rises over the page while the page
+     sinks back. What the reader shows depends on what the chapter has. Kavish's own class notes are PDFs: they are
+     drawn page by page, and the PDF reader is only fetched when one is opened. Written notes are set as a sheet of
+     paper, in the page's own type. A chapter with both has a tab for each.
+     The address remembers the chapter (notes.html#add-maths/10), so a chapter can be linked to, and Back closes the
+     reader. ---- */
   const notes = $("#notes");
   function popRows() {                                               // the rows that are showing arrive one after another
     if (!notes) return;
-    $$(".row:not(.is-hid)", notes).forEach((r, k) => { r.classList.remove("is-pop"); r.style.setProperty("--k", k); void r.offsetWidth; r.classList.add("is-pop"); });
+    $$(".row", notes).forEach((r, k) => { r.classList.remove("is-pop"); r.style.setProperty("--k", k); void r.offsetWidth; r.classList.add("is-pop"); });
   }
   if (notes) {
-    const COURSES = [
-      ["7-9", "Grade 7", ["Integers and fractions", "Ratio and percentages", "Algebraic expressions", "Angles and triangles", "Area and perimeter"]],
-      ["7-9", "Grade 8", ["Linear equations", "Indices", "Pythagoras' theorem", "Coordinates and graphs", "Data handling"]],
-      ["7-9", "Grade 9 · NCE", ["Simultaneous equations", "Quadratic expressions", "Mensuration", "Trigonometry basics", "Probability"]],
-      ["10-11", "O Level · 4024", ["Variation", "Functions", "Circle theorems", "Vectors", "Matrices", "Statistics"]],
-      ["10-11", "Add Maths · 4037", ["Quadratics", "Logarithms", "Differentiation", "Integration", "Trigonometric identities", "Binomial theorem"]],
-      ["12-13", "A Level · 9709", ["P1: Series", "P1: Circular measure", "P3: Complex numbers", "P3: Differential equations", "M1: Forces and equilibrium", "S1: The normal distribution"]],
-    ];
-    let k = 0;
-    notes.innerHTML = COURSES.map(([band, course, chapters]) => chapters.map((c) =>
-      `<a class="row" data-band="${band}" target="_blank" rel="noopener" href="${wa(`Hello, could I get the notes for ${course}: ${c}?`)}"><span class="row__n">${String(++k).padStart(2, "0")}</span><span class="row__t">${c}</span><span class="row__d">${course}</span><span class="row__go">↗</span></a>`).join("")).join("");
-    const box = $("#noteChips"), chips = $$("button", box), slide = segment(box), total = $("#noteCount");
-    const show = (band, animate) => {
-      let shown = 0;
-      $$(".row", notes).forEach((r) => { const hid = band !== "all" && r.dataset.band !== band; r.classList.toggle("is-hid", hid); if (!hid) shown++; });
-      if (total) total.textContent = shown;
-      if (animate) popRows();
+    const UP = "../";                                                 // (the notes are shared with the main site, one folder up)
+    const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // the small notation the notes are written in: **bold**, x^{2}, a_{n}; the limits of an integral, written _{a}^{b}, are stacked
+    const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_\{([^}]*)\}\^\{([^}]*)\}/g, '<span class="lim"><sup>$2</sup><sub>$1</sub></span>').replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>");
+    const two = (v) => String(v).padStart(2, "0");
+    const menu = $("#noteCourses"), total = $("#noteCount"), named = $("#noteCourse");
+    const chaptersOf = (c) => c.parts.flatMap((p) => p.ch), coded = (c) => (c.code && c.code !== "NCE" ? c.code : "");
+    let stages = [], courses = [], course = null, reading = false;
+
+    // ---- the index
+    const place = (now) => {                                           // the white pill sits behind the course that is showing
+      const b = $('[aria-pressed="true"]', menu), pill = $(".lib__pill", menu);
+      if (!b || !pill) return;
+      if (now) pill.style.transition = "none";
+      pill.style.setProperty("--x", b.offsetLeft + "px"); pill.style.setProperty("--y", b.offsetTop + "px");
+      pill.style.setProperty("--w", b.offsetWidth + "px"); pill.style.setProperty("--h", b.offsetHeight + "px");
+      if (now) requestAnimationFrame(() => requestAnimationFrame(() => (pill.style.transition = "")));
+      if (menu.scrollWidth > menu.clientWidth + 2) menu.scrollTo({ left: b.offsetLeft - (menu.clientWidth - b.offsetWidth) / 2, behavior: now || reduce ? "auto" : "smooth" });   // (on a phone the courses are a strip: the one showing is brought to its middle)
     };
-    chips.forEach((b) => b.addEventListener("click", () => { chips.forEach((c) => c.setAttribute("aria-pressed", c === b)); slide(); show(b.dataset.band, true); }));
-    show("all", false);
-    addDrums($$(".row", notes)); measure();
+    const draw = (animate) => {
+      const all = chaptersOf(course), cols = all.length > 20 ? 3 : all.length > 9 ? 2 : 1;
+      notes.className = "rows rows--grid rows--c" + cols;
+      notes.style.setProperty("--per", Math.ceil(all.length / cols));
+      notes.innerHTML = all.map((ch) => {
+        const own = ch.kind === "real";
+        return `<a class="row${own ? " row--own" : ""}" href="#${course.id}/${ch.n}" data-n="${ch.n}"><span class="row__n">${two(ch.n)}</span><span class="row__t">${esc(ch.t)}</span>`
+          + `<span class="row__d">${own ? `Kavish’s class notes${ch.f.length > 1 ? " · " + ch.f.length : ""}` : esc(ch.s.join(" · "))}</span><span class="row__go">→</span></a>`;
+      }).join("");
+      if (total) total.textContent = all.length;
+      if (named) { named.textContent = course.name; named.closest("h2")?.setAttribute("aria-label", `${all.length} chapters in ${course.name}.`); }
+      for (let i = drums.length - 1; i >= 0; i--) if (!drums[i].el.isConnected) drums.splice(i, 1);   // (the rows of the course before are gone)
+      addDrums($$(".row", notes)); measure();
+      if (animate || notes._in) popRows();
+      if (!raf) render(stepper && deck() ? x : scrollY);
+    };
+    const pick = (c, animate = true) => {
+      if (!c || c === course) return;
+      course = c;
+      try { sessionStorage.setItem("pure-course", c.id); } catch {}
+      $$("button", menu).forEach((b) => b.setAttribute("aria-pressed", b.dataset.co === c.id));
+      place(); draw(animate);
+    };
+    menu?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-co]");
+      if (!b) return;
+      pick(courses.find((c) => c.id === b.dataset.co));
+    });
+    addEventListener("resize", () => place(true));
+    document.fonts?.ready.then(() => place(true));
+
+    // ---- the reader
+    const rd = document.createElement("div");
+    rd.className = "rd"; rd.hidden = true;
+    rd.setAttribute("role", "dialog"); rd.setAttribute("aria-modal", "true"); rd.setAttribute("aria-labelledby", "rdT");
+    rd.innerHTML = `<div class="rd__dim" data-close></div><div class="rd__sheet">`
+      + `<header class="rd__top"><div class="rd__id"><small id="rdS"></small><h2 id="rdT"></h2></div><div class="chips rd__tabs" role="group" aria-label="What to read" hidden></div>`
+      + `<div class="rd__acts"><button type="button" class="rd__b" data-zoom="-1" aria-label="Smaller pages" hidden>−</button><button type="button" class="rd__b" data-zoom="1" aria-label="Larger pages" hidden>+</button>`
+      + `<a class="rd__b rd__b--w" data-dl hidden>PDF <i>↓</i></a><button type="button" class="rd__b" data-close aria-label="Close the notes">✕</button></div></header>`
+      + `<div class="rd__body" tabindex="0"></div><span class="rd__pg" aria-hidden="true"></span></div>`;
+    document.body.append(rd);
+    const sheetEl = $(".rd__sheet", rd), dim = $(".rd__dim", rd), body = $(".rd__body", rd), tabs = $(".rd__tabs", rd), pg = $(".rd__pg", rd), dl = $("[data-dl]", rd), zooms = $$("[data-zoom]", rd);
+    const slide = segment(tabs);
+    const texts = {};                                                  // the written notes, a course at a time, fetched when first wanted
+    const textOf = (c) => (texts[c.id] ||= fetch(`${UP}assets/data/notes/${c.id}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { delete texts[c.id]; throw e; }));
+    let chap = null, items = [], job = 0, pdf = null, io = null, zoom = 1, ratios = [], lib = null, backTo = null;
+    const MAXPX = 12e6;                                               // (phones refuse very large canvases)
+    const loadLib = () => (lib ||= new Promise((ok, no) => {
+      if (window.pdfjsLib) return ok(window.pdfjsLib);
+      const s = document.createElement("script");
+      s.src = UP + "assets/vendor/pdf/pdf.min.js";
+      s.onload = () => { const L = window.pdfjsLib; if (!L) return no(); L.GlobalWorkerOptions.workerSrc = UP + "assets/vendor/pdf/pdf.worker.min.js"; ok(L); };
+      s.onerror = () => { lib = null; s.remove(); no(); };
+      document.head.append(s);
+    }));
+    const stopPdf = () => { io?.disconnect(); io = null; pdf?.destroy(); pdf = null; pg.textContent = ""; };
+
+    // the foot of every chapter: the one before, a question for Kavish, the one after
+    const around = () => {
+      const all = chaptersOf(course), i = all.indexOf(chap), to = (ch, cls, lab) => (ch ? `<a class="rd__to${cls}" href="#${course.id}/${ch.n}" data-go="${ch.n}"><small>${lab}</small><b>${esc(ch.t)}</b></a>` : "<span></span>");
+      return `<nav class="rd__nav" aria-label="More chapters">${to(all[i - 1], "", `← Chapter ${two(chap.n - 1)}`)}`
+        + `<a class="btn btn--line" target="_blank" rel="noopener" href="${wa(`Hello, I have a question about ${course.name}${coded(course) ? " " + coded(course) : ""}, chapter ${chap.n}: ${chap.t}.`)}">Ask Kavish <i>↗</i></a>`
+        + `${to(all[i + 1], " rd__to--next", `Chapter ${two(chap.n + 1)} →`)}</nav>`;
+    };
+    // written notes, set as a sheet of paper
+    const paper = (n) => {
+      let k = 0;
+      const sec = (h, inner) => `<section class="paper__sec"><h4><b>${two(++k)}</b><span>${h}</span></h4>${inner}</section>`;
+      return `<article class="paper"><header class="paper__top"><small>Kavish Maths · ${esc(course.board)}${coded(course) ? ` (${coded(course)})` : ""}</small><span class="paper__tag">Sample notes</span>`
+        + `<p class="paper__n">Chapter ${two(chap.n)}</p><h3>${esc(chap.t)}</h3>${n.summary ? `<p class="paper__sum">${md(n.summary)}</p>` : ""}</header>`
+        + (n.sections || []).map((s) => sec(md(s.h), `<ul>${(s.body || []).map((b) => `<li>${md(b)}</li>`).join("")}</ul>${s.formulas?.length ? `<div class="paper__f">${s.formulas.map((f) => `<div>${md(f)}</div>`).join("")}</div>` : ""}`)).join("")
+        + (n.examples?.length ? sec("Worked examples", n.examples.map((e, i) => `<div class="paper__ex"><p class="paper__q"><b>Example ${i + 1}</b>${md(e.q)}</p><ol>${(e.steps || []).map((s) => `<li>${md(s)}</li>`).join("")}</ol><p class="paper__a"><b>Answer</b>${md(e.answer)}</p></div>`).join("")) : "")
+        + (n.practice?.length ? sec("Practice", `<ol class="paper__pr">${n.practice.map((p) => `<li>${md(p.q)}</li>`).join("")}</ol><details class="paper__ans"><summary>Answers</summary><ol>${n.practice.map((p) => `<li>${md(p.a)}</li>`).join("")}</ol></details>`) : "")
+        + (n.tip ? `<p class="paper__tip"><b>Exam tip</b>${md(n.tip)}</p>` : "")
+        + `<footer class="paper__end">Sample notes, written for this website. Kavish’s own notes for this chapter will take their place.</footer></article>`;
+    };
+    // a PDF, drawn page by page as each page comes near
+    const lay = () => {
+      const pad = parseFloat(getComputedStyle(body).paddingLeft) || 0, rem = parseFloat(getComputedStyle(root).fontSize) || 10;
+      const w = Math.round(Math.max(160, Math.min(body.clientWidth - 2 * pad, 92 * rem)) * zoom);
+      $$(".pg", body).forEach((el, i) => { el.style.width = w + "px"; el.style.height = Math.round(w * ratios[i]) + "px"; el.dataset.w = w; if (io) { io.unobserve(el); io.observe(el); } });
+    };
+    const drawPg = (el) => {
+      const w = +el.dataset.w, my = job;
+      if (+el.dataset.r === w || !pdf) return;
+      el.dataset.r = w;
+      pdf.getPage(+el.dataset.n + 1).then((page) => {
+        if (my !== job) return;
+        const v1 = page.getViewport({ scale: 1 });
+        let s = (w / v1.width) * Math.min(devicePixelRatio || 1, 2);
+        if (v1.width * v1.height * s * s > MAXPX) s = Math.sqrt(MAXPX / (v1.width * v1.height));
+        const vp = page.getViewport({ scale: s }), c = document.createElement("canvas");
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(() => {
+          if (my !== job || +el.dataset.r !== w) return;
+          const old = $("canvas", el);
+          if (old) old.replaceWith(c); else el.append(c);
+        });
+      }).catch(() => { el.dataset.r = ""; });
+    };
+    const countPg = () => {
+      if (!pdf) return;
+      const ps = $$(".pg", body), mid = body.scrollTop + body.clientHeight / 3;
+      let i = 0;
+      while (i < ps.length - 1 && ps[i + 1].offsetTop <= mid) i++;
+      pg.textContent = `${i + 1} / ${ps.length}`;
+    };
+    const setZoom = (v) => {
+      v = clamp(v, 0.6, 3);
+      if (!pdf || v === zoom) return;
+      const y = body.scrollTop / Math.max(1, body.scrollHeight), xr = body.scrollLeft / Math.max(1, body.scrollWidth);
+      zoom = v; lay();
+      body.scrollTop = y * body.scrollHeight; body.scrollLeft = xr * body.scrollWidth;
+    };
+    const lost = (it) => {                                             // (the notes could not be fetched, or the PDF reader could not start)
+      body.innerHTML = `<div class="rd__msg"><p>These notes couldn’t open here.</p>${it.u ? `<a class="btn btn--white" href="${esc(it.u)}" target="_blank" rel="noopener">Open the PDF <i>↗</i></a>` : `<a class="btn btn--white" target="_blank" rel="noopener" href="${wa(`Hello, could I get the notes for ${course.name}: ${chap.t}?`)}">Ask for them on WhatsApp <i>↗</i></a>`}</div>`;
+    };
+    const show = (i) => {
+      const it = items[i], my = ++job, isPdf = it.kind === "pdf";
+      stopPdf(); zoom = 1;
+      $$("button", tabs).forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      slide();
+      zooms.forEach((b) => (b.hidden = !isPdf)); dl.hidden = !isPdf;
+      if (isPdf) { dl.href = it.u; dl.setAttribute("download", `${chap.t}${it.t ? " - " + it.t : ""}`.replace(/[\\/:*?"<>|]/g, "") + ".pdf"); }
+      body.scrollTop = body.scrollLeft = 0;
+      body.innerHTML = `<div class="rd__msg"><i class="rd__spin"></i><p>Opening the notes…</p></div>`;
+      if (!isPdf) return void textOf(course).then((t) => { if (my !== job) return; if (!t[chap.n]) throw 0; body.innerHTML = paper(t[chap.n]) + around(); }).catch(() => { if (my === job) lost(it); });
+      const file = fetch(it.u).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); });
+      Promise.all([loadLib(), file]).then(([L, buf]) => {
+        if (my !== job) return;
+        return L.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise.then((doc) => {
+          if (my !== job) return void doc.destroy();
+          pdf = doc;
+          return Promise.all(Array.from({ length: doc.numPages }, (_, k) => doc.getPage(k + 1).then((p) => { const v = p.getViewport({ scale: 1 }); return v.height / v.width; }))).then((r) => {
+            if (my !== job) return;
+            ratios = r;
+            body.innerHTML = `<div class="rd__pages">${r.map((_, k) => `<div class="pg" data-n="${k}" role="img" aria-label="Page ${k + 1} of ${r.length}"></div>`).join("")}</div>` + around();
+            io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && drawPg(en.target)), { root: body, rootMargin: "900px 0px" });
+            lay(); countPg();
+          });
+        });
+      }).catch(() => { if (my === job) lost(it); });
+    };
+    const still = () => [main, nav, $(".dots")].filter(Boolean);       // (what lies under the reader and is not to be reached while it is open)
+    const openCh = (ch, push) => {
+      chap = ch;
+      // Kavish's own notes come first; written notes follow (or stand alone); failing both, the chapter's sample PDF
+      items = [...(ch.kind === "real" || !ch.w ? ch.f.map((f) => ({ kind: "pdf", u: UP + f.u, t: f.t })) : []), ...(ch.w ? [{ kind: "text" }] : [])];
+      $("#rdS", rd).textContent = `(${two(ch.n)}) — ${course.name}${coded(course) ? " " + coded(course) : ""}`;
+      $("#rdT", rd).textContent = ch.t;
+      $$("button", tabs).forEach((b) => b.remove());
+      tabs.hidden = items.length < 2;
+      rd.classList.toggle("rd--mixed", ch.kind === "real" && !!ch.w);
+      if (items.length > 1) tabs.insertAdjacentHTML("beforeend", items.map((it, i) => `<button type="button" aria-pressed="false" data-it="${i}" title="${esc(it.t || "")}">${esc(it.kind === "text" ? "Summary sheet" : (it.t || `Notes ${i + 1}`).split(":")[0])}</button>`).join(""));
+      if (push) history.pushState({ rd: 1 }, "", `#${course.id}/${ch.n}`);
+      if (!reading) {                                                 // (also when it is still on its way down from the last chapter: it turns round)
+        backTo = document.activeElement;
+        rd.getAnimations({ subtree: true }).forEach((an) => an.cancel());
+        rd.hidden = false; reading = true; root.classList.add("reading");
+        still().forEach((el) => (el.inert = true));
+        if (!reduce) {
+          sheetEl.animate([{ transform: "translate3d(0,100%,0)" }, { transform: "none" }], { duration: 760, easing: EASE });
+          dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: "ease-out" });
+          if (main) { main.getAnimations().forEach((an) => an.cancel()); main.style.transformOrigin = viewOrigin(); main.animate([{ transform: "none" }, { transform: "scale(0.95)" }], { duration: 760, easing: EASE, fill: "forwards" }); }
+        }
+        body.focus({ preventScroll: true });
+      }
+      show(0);
+      slide(true);
+    };
+    const shut = (popped) => {
+      if (rd.hidden || !reading) return;
+      job++; stopPdf();
+      reading = false; root.classList.remove("reading");
+      still().forEach((el) => (el.inert = false));
+      const gone = () => { if (reading) return; rd.hidden = true; body.innerHTML = ""; };
+      if (reduce) gone();
+      else {
+        sheetEl.animate([{ transform: "none" }, { transform: "translate3d(0,100%,0)" }], { duration: 520, easing: "cubic-bezier(0.5, 0, 0.2, 1)", fill: "forwards" }).finished.then(gone).catch(() => {});
+        dim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: "ease-in", fill: "forwards" });
+        if (main) { main.getAnimations().forEach((an) => an.cancel()); main.animate([{ transform: "scale(0.95)" }, { transform: "none" }], { duration: 640, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {}); }
+      }
+      backTo?.focus?.({ preventScroll: true });
+      if (!popped) { if (history.state?.rd) history.back(); else history.replaceState(history.state, "", location.pathname + location.search); }
+    };
+    const fromHash = () => {
+      const m = /^#([\w-]+)\/(\d+)$/.exec(location.hash), c = m && courses.find((v) => v.id === m[1]), ch = c && chaptersOf(c).find((v) => v.n === +m[2]);
+      return ch ? [c, ch] : null;
+    };
+    notes.addEventListener("click", (e) => {
+      const a = e.target.closest("a.row");
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const ch = chaptersOf(course).find((v) => v.n === +a.dataset.n);
+      if (ch) openCh(ch, true);
+    });
+    rd.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) return shut();
+      const zb = e.target.closest("[data-zoom]"), tab = e.target.closest("[data-it]"), go = e.target.closest("[data-go]");
+      if (zb) return setZoom(zoom * (+zb.dataset.zoom > 0 ? 1.25 : 0.8));
+      if (tab) return show(+tab.dataset.it);
+      if (go && !(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {   // the chapter before or after: the reader stays up, and Back still closes it
+        e.preventDefault();
+        const ch = chaptersOf(course).find((v) => v.n === +go.dataset.go);
+        if (ch) { history.replaceState(history.state, "", `#${course.id}/${ch.n}`); openCh(ch, false); }
+      }
+    });
+    body.addEventListener("scroll", countPg, { passive: true });
+    addEventListener("resize", () => { if (reading && pdf) lay(); });
+    addEventListener("popstate", () => { const to = fromHash(); if (to) { pick(to[0], false); openCh(to[1], false); } else shut(true); });
+    // While the reader is up the page underneath stays where it is: the wheel only moves the reader (and never carries on
+    // into the page when the reader reaches its end), and the keys that step through the sections are the reader's.
+    addEventListener("wheel", (e) => {
+      if (!reading) return;
+      e.stopPropagation();
+      if (e.ctrlKey) return;
+      const b = e.target.closest?.(".rd__body"), dy = e.deltaY, across = Math.abs(e.deltaX) > Math.abs(dy);
+      if (!b || (!across && (dy < 0 ? b.scrollTop <= 0 : b.scrollTop + b.clientHeight >= b.scrollHeight - 1))) e.preventDefault();
+    }, { passive: false, capture: true });
+    addEventListener("keydown", (e) => {
+      if (!reading) return;
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); shut(); }
+    }, true);
+
+    // ---- the list itself
+    const lead = (fn) => (root.classList.contains("veiled") ? setTimeout(() => lead(fn), 150) : fn());   // (a chapter asked for in the address opens once the page has arrived)
+    fetch(UP + "assets/data/chapters.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((data) => {
+      stages = data; courses = stages.flatMap((s) => s.courses);
+      let saved = null;
+      try { saved = sessionStorage.getItem("pure-course"); } catch {}
+      const asked = fromHash();
+      course = (asked && asked[0]) || courses.find((c) => c.id === saved) || courses.find((c) => c.id === "add-maths") || courses[0];
+      if (menu) menu.innerHTML = `<i class="lib__pill" aria-hidden="true"></i>` + stages.map((st) => `<small>${esc(st.label)} · ${esc(st.exam.split(" / ")[0])}</small>` + st.courses.map((c) =>
+        `<button type="button" aria-pressed="${c === course}" data-co="${c.id}"><span>${esc(c.name)}${coded(c) ? ` <em>${esc(coded(c))}</em>` : ""}</span><i>${chaptersOf(c).length}</i></button>`).join("")).join("");
+      place(true);
+      draw(false);
+      const all = $("#noteAll"), nc = $("#noteCourseCount");
+      if (all) all.textContent = courses.reduce((n, c) => n + chaptersOf(c).length, 0);
+      if (nc) nc.textContent = courses.length;
+      if (asked) lead(() => openCh(asked[1], false));
+    }).catch(() => {
+      notes.className = "rows";
+      notes.innerHTML = `<a class="row" target="_blank" rel="noopener" href="${wa("Hello, could I get the chapter notes?")}"><span class="row__n">—</span><span class="row__t">The chapters couldn’t load.</span><span class="row__d">Ask for the notes on WhatsApp instead.</span><span class="row__go">↗</span></a>`;
+    });
   }
 
   /* ---- contact: the form writes the WhatsApp message ---- */

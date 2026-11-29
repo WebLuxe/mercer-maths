@@ -31,8 +31,16 @@ The Resources page lists every chapter for Grades 7–13: Grade 7, Grade 8, Grad
 
 - **Chapters** are listed in `tools/syllabus.cjs`.
 - **Kavish's notes:** put the PDF in `assets/notes/<course>/` named like the chapter (e.g. `assets/notes/o-maths/16-variation.pdf`), or list any file name in that chapter's `files`. Then run `npm run build`, which prints which chapters have notes.
-- **Demo notes** are written in `tools/notes-demo/<course>.json`. Run `npm run notes` to turn them into PDFs (needs Edge or Chrome).
-- **Every other chapter** gets a labelled two-page sample PDF, made by the build.
+- **Written notes** for every chapter are in `tools/notes-demo/<course>.json` (sample notes for now, to be replaced by Kavish's own). The build puts them out as text in `assets/data/notes/<course>.json`, which the Pure edition sets as pages on the screen. Run `npm run notes` to turn them into PDFs for this site as well (needs Edge or Chrome).
+- **Every chapter without a PDF** gets a labelled two-page sample PDF, made by the build.
+
+## The Pure edition
+
+A second, monochrome site lives in `pure/`: five pages, one stylesheet and one script, no libraries. **Live:** https://webluxe.github.io/mercer-maths/pure/
+
+- **Title card.** A first visit opens on the name. KAVISH is drawn as outlines over the lines it is set on, filled by a bar of light, and then flown through: the camera goes in through the stem of the I and the page comes forward behind it. It is drawn on a canvas. A key, a click or a tap hurries it along, and with reduced motion there is no card at all.
+- **Notes.** `pure/notes.html` lists the same chapters as the Resources page (it reads `assets/data/chapters.json`), by course. A chapter opens in a reader on the page: Kavish's own PDFs are drawn page by page (PDF.js, fetched only when one is opened) and written notes are set as a sheet of text. `pure/notes.html#add-maths/10` links straight to a chapter.
+- **Adding Kavish's notes** works as above: put the PDF in `assets/notes/<course>/`, run `npm run build`, and both sites show it.
 
 ## Adding videos
 
@@ -102,6 +110,7 @@ assets/             What the site loads (built, don't edit by hand)
   img/              tutor.webp, tutor.jpg
   data/resources.json   the notes + videos list (edit this)
   notes/            note PDFs
+pure/               The Pure edition: index, classes, results, notes, contact, with site.css and site.js (written by hand, no build)
 src/                Source code
   js/               00-core.js … 27-setpieces.js, joined in filename order at build time (they share one scope)
                     00-core.js        set-up, and the event bus that lets features react to each other
