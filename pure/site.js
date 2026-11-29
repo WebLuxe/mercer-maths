@@ -128,7 +128,17 @@
   const edge = (k) => { const c = document.createElement("i"); c.className = "veil__cap veil__cap--" + k; sheet.append(c); return c; };
   const capA = veil && edge("a"), capB = veil && edge("b");            // the bulging edges: A leads the sheet up, B trails it away
   let cloaked = !!veil && root.classList.contains("veiled");          // the sheet is behind the tabs (they are dark, and so is a phone's browser bar)
-  let down = cloaked, leaving = false, turn = 0, uncloak = () => {}, intro = () => {};   // (turn: counts the sheet's moves, so a timer left over from one never acts on the next)
+  let down = cloaked, leaving = false, parting = false, turn = 0, uncloak = () => {}, intro = () => {};   // (turn: counts the sheet's moves, so a timer left over from one never acts on the next)
+  const setHalf = () => {                                            // where the screen's middle is, in whole pixels (the loading screen is cut there)
+    const full = veil.clientHeight || innerHeight, half = Math.round(full / 2);
+    veil.style.setProperty("--full", full + "px"); veil.style.setProperty("--half", half + "px");
+    return half;
+  };
+  const unsplit = () => {                                            // puts the veil back in one piece
+    $$(".vsplit, .vcut", veil).forEach((el) => el.remove());
+    sheet.style.visibility = veilIn.style.visibility = "";
+    parting = false;
+  };
   const arriving = cloaked && root.classList.contains("arriving");
   if (!cloaked) root.classList.remove("veiled", "cloak", "arriving", "loading");
   const viewOrigin = () => `50% ${Math.round(scrollY + innerHeight / 2 - (main?.offsetTop || 0))}px`;
@@ -161,6 +171,39 @@
     }).catch(() => {});
   };
 
+  // The loading screen opens instead of lifting: it parts along the line drawn across its middle. The top half goes up and
+  // the bottom half goes down, each a sheet with its own bulging edge, and each carries its half of what was on the
+  // screen (the counter is copied into two windows, one showing its upper half and one its lower).
+  const part = () => {
+    const live = veilIn.firstElementChild;
+    if (!down || !live) return lift();
+    down = false; parting = true;
+    const D = 980, wide = deckMQ.matches, mine = ++turn, half = setHalf();
+    const far = Math.round((half + innerHeight * 0.06) * 1.56);       // far enough to carry a half, its overshoot and its edge off the screen
+    const make = (cls, to = veil) => { const el = document.createElement("i"); el.className = cls; to.append(el); return el; };
+    const top = make("vsplit vsplit--a"), bottom = make("vsplit vsplit--b");
+    const caps = [make("veil__cap veil__cap--b", top), make("veil__cap veil__cap--a", bottom)];
+    const cuts = ["a", "b"].map((k) => { const cut = make("vcut vcut--" + k); make("vcut__in", cut).append(live.cloneNode(true)); return cut; });
+    sheet.style.visibility = veilIn.style.visibility = "hidden";      // (the same frame: the two halves take the single sheet's place)
+    const go = (el, y) => el.animate([{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(0,${y}px,0)` }], { duration: D, easing: INOUT, fill: "forwards" });
+    caps.forEach((c) => c.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: 0.5 }, { transform: "scaleY(0.8)" }], { duration: D, easing: "ease-in-out", fill: "forwards" }));
+    go(cuts[0], -far); go(cuts[1], far); go(bottom, far);
+    const away = go(top, -far);
+    if (main) {
+      main.getAnimations().forEach((a) => a.cancel());
+      main.style.transformOrigin = viewOrigin();
+      main.animate([{ transform: pose(0, 0.82, 0) }, { transform: pose(0, 1, 0) }], { duration: 1500, easing: EASE }).finished.then(() => (main.style.transformOrigin = "")).catch(() => {});
+    }
+    setTimeout(() => { if (mine === turn) uncloak(); }, D * 0.36);
+    away.finished.then(() => {
+      if (mine !== turn) return;
+      root.classList.remove("veiled", "cloak", "arriving", "loading");
+      veil.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      unsplit();
+      veilIn.textContent = "";
+    }).catch(() => {});
+  };
+
   // leaving for another page: the sheet rises, its leading edge bulging and then lying flat as it lands
   const warm = (url) => {                                            // (browsers that cannot get a page ready in advance at least fetch it while the sheet rises)
     if (HTMLScriptElement.supports?.("speculationrules") || navigator.connection?.saveData) return;
@@ -174,6 +217,7 @@
     if (down) return go();                                            // (the sheet is already down: straight on)
     warm(url);
     const wide = deckMQ.matches, mine = ++turn;
+    if (parting) { veil.getAnimations({ subtree: true }).forEach((a) => a.cancel()); unsplit(); root.classList.remove("veiled", "cloak", "arriving", "loading"); }   // (a tab pressed while the loading screen is still parting: the halves are simply gone)
     // (a tab pressed while the sheet is still lifting: the sheet turns round from wherever it has got to)
     const back = root.classList.contains("veiled") ? new DOMMatrix(getComputedStyle(sheet).transform).m42 : null;
     const D = back === null ? 580 : 420;
@@ -210,6 +254,7 @@
       if (!e.persisted) return;
       leaving = down = false;
       [...veil.getAnimations({ subtree: true }), ...(main ? main.getAnimations() : [])].forEach((a) => a.cancel());
+      unsplit();
       if (main) main.style.transformOrigin = "";
       root.classList.remove("veiled", "cloak", "arriving", "loading");
       veilIn.textContent = "";
@@ -237,26 +282,36 @@
 
   // a first visit: the counter runs to 100 as the typeface, the first picture and the rest of the page arrive
   const loader = async () => {
-    let goal = 12;
-    const more = (by) => (goal = Math.min(100, goal + by));
-    (document.fonts?.ready ?? Promise.resolve()).then(() => more(30));
+    let goal = 12, tags = [];
+    const here = [false, false, false];                               // what has arrived: the typeface, the first picture, the whole page
+    const got = (k, by) => { here[k] = true; goal = Math.min(100, goal + by); tags[k]?.classList.add("is-ok"); };
+    (document.fonts?.ready ?? Promise.resolve()).then(() => got(0, 30));
     const pic = $(".hero__photo, .phero__img");
-    (pic?.decode ? pic.decode().catch(() => {}) : Promise.resolve()).then(() => more(30));
-    if (document.readyState === "complete") more(28); else addEventListener("load", () => more(28), { once: true });
+    (pic?.decode ? pic.decode().catch(() => {}) : Promise.resolve()).then(() => got(1, 30));
+    if (document.readyState === "complete") got(2, 28); else addEventListener("load", () => got(2, 28), { once: true });
     setTimeout(() => (goal = 100), 4200);                             // (whatever is still on its way, the page opens)
     await Promise.race([document.fonts?.load?.('640 20px "Archivo"') ?? null, wait(700)]).catch(() => {});
+    setHalf();
     const box = document.createElement("div");
     box.className = "vload";
     const faces = Array.from({ length: 10 }, (_, d) => `<i style="--n:${d}">${d}</i>`).join("");
-    box.innerHTML = `<div class="vload__n">${`<span class="odo">${faces}</span>`.repeat(3)}</div><div class="vload__f"><span>(Loading)</span><i><i></i></i><span>Pure Maths</span></div>`;
+    box.innerHTML = `<i class="vload__line"><i></i></i><div class="vload__n"><div class="vload__reel">${`<span class="odo">${faces}</span>`.repeat(3)}</div></div>`
+      + `<span class="vload__tag vload__tag--tl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 12 3l4.2 7.6L10.4 21z"/><path d="M13.6 21l3.9-7 3.9 7z" opacity=".6"/></svg>Kavish Maths</span>`
+      + `<span class="vload__tag vload__tag--tr">Pure (’27)<br>Grades 7–13</span>`
+      + `<ol class="vload__tag vload__tag--bl"><li>Typeface</li><li>${pic?.matches(".hero__photo") ? "Portrait" : "Pictures"}</li><li>Page</li></ol>`
+      + `<span class="vload__tag vload__tag--br">(Loading)</span>`;
     veilIn.replaceChildren(box);
-    const reels = $$(".odo", box).reverse(), line = $(".vload__f i i", box);   // reels[0] counts the units
-    box.animate([{ opacity: 0, transform: "translateY(2.4rem)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: EASE, fill: "backwards" });
+    const reel = $(".vload__reel", box), reels = $$(".odo", box).reverse(), line = $(".vload__line i", box), status = $(".vload__tag--br", box);   // reels[0] counts the units
+    tags = $$(".vload__tag--bl li", box);
+    here.forEach((ok, k) => ok && tags[k].classList.add("is-ok"));
+    box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out", fill: "backwards" });
     // Each drum turns a tenth of a turn per digit. The tens turn the way an odometer's do: only while the count passes
     // from one ten to the next. The units would have to spin too fast to follow, so while the count runs they simply
     // roll at a steady pace (and settle on the true digit if the count has to wait for something). The last stretch,
     // from the eighties on, is played out in full: from there every drum is read off the units drum itself, which rolls
     // on through the nineties and slows to a stop on 0, the tens and the hundreds rolling over with it: ...098, 099, 100.
+    // All the while the counter is seen from further round to one side and further off the less of the page has
+    // arrived: it swings to face the screen and comes up close as the count runs out.
     const carry = (xv, w) => { const b = Math.floor(xv), u = clamp((xv - b - (1 - w)) / w); return b + u * u * (3 - 2 * u); };
     await new Promise((done) => {
       let val = 0, units = 0, last = 0, end = -1;                     // end: the angle at which the units will stop
@@ -279,12 +334,19 @@
         reels[1].style.transform = `translateZ(-1.54em) rotateX(${(tens * 36).toFixed(2)}deg)`;
         reels[2].style.transform = `translateZ(-1.54em) rotateX(${(hundreds * 36).toFixed(2)}deg)`;
         line.style.transform = `scaleX(${(val / 100).toFixed(4)})`;
+        const near = 1 - Math.pow(1 - val / 100, 2.2);                 // how far the counter has come round, and come up
+        reel.style.transform = flat ? `scale(${(0.8 + 0.2 * near).toFixed(4)})` : `rotateY(${(-30 * (1 - near)).toFixed(2)}deg) rotateX(${(7 * (1 - near)).toFixed(2)}deg) scale(${(0.66 + 0.34 * near).toFixed(4)})`;
         if (end >= 0 && end - units < 0.3) return done();
         requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     });
-    await wait(240);
+    // 100: the counter kicks forward and settles, the line across the screen flares, and the screen is ready to part
+    status.textContent = "(Ready)";
+    reel.style.transform = "";
+    $(".vload__n", box).animate([{ transform: "scale(1)" }, { transform: "scale(1.085)", offset: 0.3 }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
+    $(".vload__line", box).animate([{ transform: "scaleY(1)", opacity: 1 }, { transform: "scaleY(5)", opacity: 1, offset: 0.35 }, { transform: "scaleY(1)", opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });   // (it burns out: the two halves' own edges take over from it)
+    await wait(250);
   };
 
   /* ---- load: the title's letters stand up into their lines, the photo comes forward out of the depth, and everything else follows ---- */
@@ -322,7 +384,7 @@
     try { await (arriving ? namePass() : loader()); } catch {}
     clearTimeout(guard);
     if (!down) return;
-    lift();
+    if (arriving) lift(); else part();
     intro(320);
   });
 
