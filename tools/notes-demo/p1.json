@@ -1,0 +1,501 @@
+{
+  "course": "p1",
+  "chapters": {
+    "Quadratics": {
+      "summary": "Quadratics appear all through Paper 1. Completing the square gives the vertex and range, the discriminant tells you how many roots there are or whether a line meets a curve, and inequalities need a sketch.",
+      "sections": [
+        {
+          "h": "Completing the square",
+          "body": [
+            "Write ax² + bx + c as a(x + p)² + q. Take out a first if a ≠ 1.",
+            "The vertex is (−p, q). If a > 0 it is a minimum point; if a < 0 it is a maximum point.",
+            "Disguised quadratics: x⁴ − 5x² + 4 = 0 is a quadratic in x², and x − 6√x + 8 = 0 is a quadratic in √x."
+          ],
+          "formulas": ["x² + bx = (x + b/2)² − (b/2)²"]
+        },
+        {
+          "h": "The discriminant",
+          "body": [
+            "b² − 4ac > 0: two distinct real roots. b² − 4ac = 0: two equal roots. b² − 4ac < 0: no real roots.",
+            "Line and curve: substitute to get one quadratic = 0. Then > 0 means two points, = 0 means the line is a tangent, < 0 means they do not meet.",
+            "'Real roots' (distinct or equal) means b² − 4ac ≥ 0."
+          ],
+          "formulas": ["x = (−b ± √(b² − 4ac))/(2a)"]
+        },
+        {
+          "h": "Quadratic inequalities",
+          "body": [
+            "Rearrange to one side, find the critical values, then sketch the parabola.",
+            "For a U-shape, > 0 is outside the roots and < 0 is between them.",
+            "Give a 'set of values' as inequalities: k < −2, k > 6, or −6 < k < 2."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Express 5 + 6x − 3x² in the form a − b(x − c)². Hence state the coordinates of the maximum point of y = 5 + 6x − 3x².",
+          "steps": [
+            "Take out −3 from the x terms: 5 − 3(x² − 2x).",
+            "x² − 2x = (x − 1)² − 1, so 5 − 3[(x − 1)² − 1] = 8 − 3(x − 1)².",
+            "Check: 8 − 3(x² − 2x + 1) = 5 + 6x − 3x² ✓.",
+            "(x − 1)² ≥ 0, so the greatest value is 8, when x = 1."
+          ],
+          "answer": "8 − 3(x − 1)²; maximum point (1, 8)"
+        },
+        {
+          "q": "Find the set of values of k for which the line y = kx − 3 does not meet the curve y = x² − 2x + 1.",
+          "steps": [
+            "x² − 2x + 1 = kx − 3, so x² − (2 + k)x + 4 = 0.",
+            "No intersection: (2 + k)² − 16 < 0.",
+            "(2 + k)² < 16, so −4 < 2 + k < 4.",
+            "Check k = 0: x² − 2x + 4 = 0 has 4 − 16 < 0 ✓. At k = 2 it is (x − 2)² = 0, a tangent, so 2 is excluded ✓."
+          ],
+          "answer": "−6 < k < 2"
+        }
+      ],
+      "practice": [
+        { "q": "Solve 3x² − 5x − 2 > 0.", "a": "(3x + 1)(x − 2) > 0, so x < −1/3 or x > 2" },
+        { "q": "Solve x⁴ − 5x² + 4 = 0.", "a": "(x² − 1)(x² − 4) = 0, so x = ±1 or x = ±2" },
+        { "q": "Find the set of values of k for which x² + kx + k + 3 = 0 has two distinct real roots.", "a": "k² − 4k − 12 > 0, so k < −2 or k > 6" },
+        { "q": "f(x) = x² − 6x + 11 for x ≥ 4. Express f(x) in the form (x − a)² + b and hence find the range of f.", "a": "(x − 3)² + 2; f is increasing for x ≥ 4, so f(x) ≥ 3" }
+      ],
+      "tip": "When the question asks for a set of values, the answer is an inequality, not just the critical values. A quick sketch of the parabola tells you whether you want inside or outside."
+    },
+    "Functions": {
+      "summary": "A function maps each input to exactly one output. You work with domains and ranges, combine and invert functions, and describe how changes to the equation move, stretch or reflect a graph.",
+      "sections": [
+        {
+          "h": "Domain and range",
+          "body": [
+            "**Domain**: the inputs allowed. **Range**: the outputs produced. Write the range using f(x), e.g. f(x) ≥ 3.",
+            "For a quadratic, complete the square to find the vertex, then check the domain to see which part of the curve is used.",
+            "A function is **one-one** if no two inputs give the same output. Only one-one functions have inverses."
+          ]
+        },
+        {
+          "h": "Composite and inverse functions",
+          "body": [
+            "fg(x) = f(g(x)): apply g first. fg exists only if the range of g lies in the domain of f.",
+            "For f^{−1}: write y = f(x), make x the subject, swap x and y. Its domain is the range of f.",
+            "y = f^{−1}(x) is the reflection of y = f(x) in the line y = x."
+          ],
+          "formulas": ["ff^{−1}(x) = f^{−1}f(x) = x"]
+        },
+        {
+          "h": "Transformations of graphs",
+          "body": [
+            "Describe each one fully: a translation with its column vector, e.g. (3, 0); a stretch with its direction and factor; a reflection with its mirror line.",
+            "Changes inside the bracket act on x and work 'backwards': f(x + a) moves left by a, and f(ax) stretches by factor 1/a.",
+            "Order can matter: y = 2f(x) − 3 is a stretch first, then a translation."
+          ],
+          "formulas": [
+            "y = f(x) + a: translation by (0, a); y = f(x + a): translation by (−a, 0)",
+            "y = af(x): stretch parallel to the y-axis, factor a",
+            "y = f(ax): stretch parallel to the x-axis, factor 1/a",
+            "y = −f(x): reflection in the x-axis; y = f(−x): reflection in the y-axis"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "f(x) = x² − 4x + 7 for x ≥ 2. Find the range of f and an expression for f^{−1}(x), stating its domain.",
+          "steps": [
+            "Complete the square: f(x) = (x − 2)² + 3. For x ≥ 2, f(x) ≥ 3.",
+            "Let y = (x − 2)² + 3, so (x − 2)² = y − 3.",
+            "x − 2 = √(y − 3). Take the positive root because x ≥ 2.",
+            "f^{−1}(x) = 2 + √(x − 3), with domain x ≥ 3.",
+            "Check: f(3) = 1 + 3 = 4 and f^{−1}(4) = 2 + 1 = 3 ✓."
+          ],
+          "answer": "Range f(x) ≥ 3; f^{−1}(x) = 2 + √(x − 3), x ≥ 3"
+        },
+        {
+          "q": "Describe fully a sequence of two transformations that maps the graph of y = f(x) onto the graph of y = 2f(x) − 3.",
+          "steps": [
+            "2f(x) multiplies every y-value by 2: a stretch parallel to the y-axis, factor 2.",
+            "Then subtract 3: a translation by the column vector (0, −3).",
+            "The order matters: translating first gives 2(f(x) − 3) = 2f(x) − 6, which is wrong.",
+            "Test with f(x) = x: (1, 1) goes to (1, 2), then to (1, −1), and 2(1) − 3 = −1 ✓."
+          ],
+          "answer": "Stretch parallel to the y-axis, factor 2, then translation by (0, −3)"
+        }
+      ],
+      "practice": [
+        { "q": "f(x) = 3x − 1 and g(x) = x² + 2. Find fg(x) and gf(2).", "a": "fg(x) = 3x² + 5; gf(2) = g(5) = 27" },
+        { "q": "f(x) = (2x + 3)/(x − 1), x ≠ 1. Find f^{−1}(x).", "a": "f^{−1}(x) = (x + 3)/(x − 2), x ≠ 2" },
+        { "q": "The graph of y = x² + 1 is translated by (3, 0) and then stretched parallel to the y-axis with factor 2. Find the new equation.", "a": "y = 2(x − 3)² + 2" },
+        { "q": "f(x) = x² − 4x for x ≥ k. Find the smallest value of k for which f has an inverse.", "a": "f(x) = (x − 2)² − 4 turns at x = 2, so k = 2" }
+      ],
+      "tip": "Describe transformations in full words with their details. 'Shift' or 'move' does not earn the mark: write 'translation by (0, −3)' or 'stretch parallel to the x-axis, factor ½'."
+    },
+    "Coordinate geometry": {
+      "summary": "Coordinate geometry turns geometry into algebra. You find equations of straight lines and circles, and use substitution and the discriminant to find where they meet.",
+      "sections": [
+        {
+          "h": "Straight lines",
+          "body": [
+            "Use y − y_{1} = m(x − x_{1}) for a line with gradient m through (x_{1}, y_{1}).",
+            "Parallel lines have equal gradients. Perpendicular lines have m_{1}m_{2} = −1.",
+            "The **perpendicular bisector** of AB passes through the midpoint of AB, perpendicular to AB."
+          ],
+          "formulas": [
+            "Midpoint = ((x_{1} + x_{2})/2, (y_{1} + y_{2})/2)",
+            "Length = √((x_{2} − x_{1})² + (y_{2} − y_{1})²)",
+            "Gradient = (y_{2} − y_{1})/(x_{2} − x_{1})"
+          ]
+        },
+        {
+          "h": "Equation of a circle",
+          "body": [
+            "Centre (a, b) and radius r give the equation below.",
+            "From the expanded form, complete the square in x and in y to find the centre and radius.",
+            "The centre lies on the perpendicular bisector of any chord. The tangent at P is perpendicular to the radius CP."
+          ],
+          "formulas": ["(x − a)² + (y − b)² = r²"]
+        },
+        {
+          "h": "Intersections",
+          "body": [
+            "Substitute the line into the curve or circle and solve the quadratic. Find each partner coordinate from the line.",
+            "b² − 4ac > 0: two points. = 0: the line is a tangent. < 0: no intersection."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A is (−2, 1) and B is (4, 9). Find the equation of the circle with diameter AB, and the equation of the tangent to the circle at B.",
+          "steps": [
+            "Centre = midpoint = (1, 5). Radius² = (4 − 1)² + (9 − 5)² = 25.",
+            "Circle: (x − 1)² + (y − 5)² = 25.",
+            "Gradient of radius to B = 4/3, so the tangent gradient is −3/4.",
+            "y − 9 = −3/4 (x − 4), so 4y − 36 = −3x + 12, i.e. 3x + 4y = 48.",
+            "Check: distance from (1, 5) to the line is |3 + 20 − 48|/5 = 5 = r ✓."
+          ],
+          "answer": "(x − 1)² + (y − 5)² = 25; tangent 3x + 4y = 48"
+        },
+        {
+          "q": "Find the values of c for which the line y = 2x + c is a tangent to the circle x² + y² = 20, and the point of contact for the positive value of c.",
+          "steps": [
+            "x² + (2x + c)² = 20, so 5x² + 4cx + c² − 20 = 0.",
+            "Tangent: 16c² − 20(c² − 20) = 0, so 400 − 4c² = 0 and c = ±10.",
+            "c = 10: 5x² + 40x + 80 = 0, so (x + 4)² = 0, x = −4, y = 2.",
+            "Check: (−4)² + 2² = 20 ✓."
+          ],
+          "answer": "c = 10 or c = −10; for c = 10 the point of contact is (−4, 2)"
+        }
+      ],
+      "practice": [
+        { "q": "Find the equation of the line through (3, −2) perpendicular to y = 3x + 1.", "a": "x + 3y + 3 = 0" },
+        { "q": "Find the centre and radius of the circle x² + y² − 4x + 10y + 13 = 0.", "a": "Centre (2, −5), radius 4" },
+        { "q": "Find where the line y = x meets the circle (x − 3)² + (y − 1)² = 10.", "a": "(0, 0) and (4, 4)" },
+        { "q": "A circle passes through A(1, 3) and B(5, −1), and its centre is on the y-axis. Find the equation of the circle.", "a": "Perpendicular bisector y = x − 2 gives centre (0, −2): x² + (y + 2)² = 26" }
+      ],
+      "tip": "To find a centre from two points on a circle, use the perpendicular bisector of the chord. For tangents, use the radius and −1/m rather than heavy algebra."
+    },
+    "Circular measure": {
+      "summary": "In radians, arc length and sector area have simple formulas. Paper 1 questions combine them with triangles, right angles and tangents, often asking for exact answers in terms of π and surds.",
+      "sections": [
+        {
+          "h": "Radians",
+          "body": [
+            "π radians = 180°. Multiply by π/180 to change degrees to radians.",
+            "Learn π/6, π/4, π/3, π/2 and 2π/3 with their exact sin, cos and tan values.",
+            "Set your calculator to radians for any sin, cos or tan of an angle in radians."
+          ],
+          "formulas": ["π rad = 180°"]
+        },
+        {
+          "h": "Arc length and sector area",
+          "body": [
+            "For radius r and angle θ in radians, use the formulas below.",
+            "Segment = sector − triangle. Other regions: plan it as 'triangle − sector' or 'sector − triangle' before you calculate.",
+            "Use trigonometry in right-angled triangles, the cosine rule, or the fact that a tangent meets a radius at a right angle."
+          ],
+          "formulas": ["s = rθ", "A = ½r²θ", "Area of triangle OAB = ½r² sin θ"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A and B lie on a circle with centre O and radius 5 cm, with angle AOB = 2π/3. The tangents at A and B meet at T. Find the exact perimeter and area of the region bounded by AT, TB and arc AB.",
+          "steps": [
+            "Angle OAT = π/2 and angle AOT = π/3, so AT = 5 tan(π/3) = 5√3. Likewise TB = 5√3.",
+            "Arc AB = 5 × 2π/3 = 10π/3. Perimeter = 10√3 + 10π/3.",
+            "Area OATB = 2 × ½ × 5 × 5√3 = 25√3. Sector OAB = ½ × 25 × 2π/3 = 25π/3.",
+            "Region = 25√3 − 25π/3 = 43.30 − 26.18 = 17.1."
+          ],
+          "answer": "Perimeter 10√3 + 10π/3 ≈ 27.8 cm; area 25√3 − 25π/3 ≈ 17.1 cm²"
+        },
+        {
+          "q": "A chord AB of length 10 cm is in a circle with centre O and radius 6 cm. Find angle AOB in radians and the area of the minor segment cut off by AB.",
+          "steps": [
+            "Cosine rule: cos AOB = (36 + 36 − 100)/72 = −7/18, so angle AOB = 1.9702… rad.",
+            "Check another way: sin(½ AOB) = 5/6 gives ½ AOB = 0.98511, so AOB = 1.9702 ✓.",
+            "Sector = ½ × 36 × 1.9702 = 35.464. Triangle = ½ × 36 × sin 1.9702 = 16.583.",
+            "Segment = 35.464 − 16.583 = 18.88."
+          ],
+          "answer": "Angle AOB = 1.97 rad; segment area 18.9 cm²"
+        }
+      ],
+      "practice": [
+        { "q": "Convert 150° to radians exactly, and 0.6 radians to degrees.", "a": "5π/6; 34.4°" },
+        { "q": "A sector has radius 9 cm and angle 2π/9. Find its exact arc length and area.", "a": "Arc 2π cm; area 9π cm²" },
+        { "q": "A sector has angle 2 radians and area 25 cm². Find its radius and perimeter.", "a": "r² = 25, so r = 5 cm; perimeter 10 + 10 = 20 cm" },
+        { "q": "OAB is a sector of radius 10 cm with angle AOB = π/6. C is on OA with BC perpendicular to OA. Find the exact area of the region bounded by AC, CB and arc AB.", "a": "25π/3 − 25√3/2 ≈ 4.53 cm²" }
+      ],
+      "tip": "When the question says 'exact', keep π and surds to the end and do not round. Write down the plan (for example 'region = sector − triangle') so the method marks are clear."
+    },
+    "Trigonometry": {
+      "summary": "You need the exact values of the special angles, the shapes of the sine, cosine and tangent graphs, the inverse functions and their ranges, and two identities to prove results and solve equations.",
+      "sections": [
+        {
+          "h": "Exact values",
+          "body": [
+            "These come from the half-square (45°) and the half-equilateral triangle (30°, 60°).",
+            "For other angles, use the quadrant and symmetry: cos(5π/6) = −cos(π/6) = −√3/2."
+          ],
+          "formulas": [
+            "sin(π/6) = ½, cos(π/6) = √3/2, tan(π/6) = 1/√3",
+            "sin(π/4) = cos(π/4) = 1/√2, tan(π/4) = 1",
+            "sin(π/3) = √3/2, cos(π/3) = ½, tan(π/3) = √3"
+          ]
+        },
+        {
+          "h": "Graphs and inverse functions",
+          "body": [
+            "y = a + b sin x has range a − |b| ≤ y ≤ a + |b|. y = sin kx has period 2π/k; y = tan kx has period π/k.",
+            "sin^{−1} x gives values from −π/2 to π/2, cos^{−1} x from 0 to π, tan^{−1} x between −π/2 and π/2.",
+            "Your calculator gives only this principal value. Use the graph to find the others."
+          ]
+        },
+        {
+          "h": "Identities and equations",
+          "body": [
+            "Use sin² θ = 1 − cos² θ to turn an equation into a quadratic in one function.",
+            "For sin 2x with 0 ≤ x ≤ π, solve for 2x in 0 to 2π, then halve.",
+            "Never divide by sin θ or cos θ; factorise, so that you keep the solutions where it is 0."
+          ],
+          "formulas": ["tan θ ≡ sin θ/cos θ", "sin² θ + cos² θ ≡ 1"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Prove the identity tan θ + 1/tan θ ≡ 1/(sin θ cos θ).",
+          "steps": [
+            "Left side = sin θ/cos θ + cos θ/sin θ.",
+            "Common denominator: (sin² θ + cos² θ)/(sin θ cos θ).",
+            "sin² θ + cos² θ = 1, so this is 1/(sin θ cos θ), the right side."
+          ],
+          "answer": "Shown: both sides equal 1/(sin θ cos θ)"
+        },
+        {
+          "q": "Solve 3 sin² θ = 4 cos θ − 1 for 0° ≤ θ ≤ 360°.",
+          "steps": [
+            "3(1 − cos² θ) = 4 cos θ − 1, so 3 cos² θ + 4 cos θ − 4 = 0.",
+            "(3 cos θ − 2)(cos θ + 2) = 0. cos θ = −2 is impossible.",
+            "cos θ = 2/3, so θ = 48.2° or 360° − 48.2° = 311.8°.",
+            "Check θ = 48.2°: 3 × 5/9 = 5/3 and 4 × 2/3 − 1 = 5/3 ✓."
+          ],
+          "answer": "θ = 48.2° or 311.8°"
+        }
+      ],
+      "practice": [
+        { "q": "Find the exact values of cos(7π/6) and tan^{−1}(−1).", "a": "−√3/2; −π/4" },
+        { "q": "f(x) = a + b sin x, with f(0) = 3 and f(π/2) = 7. Find a and b, and the range of f.", "a": "a = 3, b = 4; −1 ≤ f(x) ≤ 7" },
+        { "q": "Solve tan 2x = −1 for 0 ≤ x ≤ π, giving exact answers.", "a": "2x = 3π/4 or 7π/4, so x = 3π/8 or 7π/8" },
+        { "q": "Solve 2 cos² x + 3 sin x = 3 for 0 ≤ x ≤ 2π, giving exact answers.", "a": "2 sin² x − 3 sin x + 1 = 0, sin x = ½ or 1, x = π/6, π/2, 5π/6" }
+      ],
+      "tip": "Check the range and the units: if the range is 0 ≤ x ≤ π, answers must be in radians. Find every solution in the range, not just the one your calculator gives."
+    },
+    "Series": {
+      "summary": "The binomial theorem expands (a + b)^{n} for a positive whole number n. Arithmetic and geometric progressions have formulas for any term and for sums, and a convergent GP has a sum to infinity.",
+      "sections": [
+        {
+          "h": "The binomial expansion",
+          "body": [
+            "The coefficients are ^{n}C_{r}, also written as n choose r.",
+            "For a particular power of x, write the general term, collect the powers of x, then choose r.",
+            "Keep each term in brackets with its sign: (−1/x)⁴ = 1/x^{4}."
+          ],
+          "formulas": [
+            "(a + b)^{n} = a^{n} + ^{n}C_{1}a^{n−1}b + ^{n}C_{2}a^{n−2}b² + … + b^{n}",
+            "General term: ^{n}C_{r} a^{n−r} b^{r}"
+          ]
+        },
+        {
+          "h": "Arithmetic and geometric progressions",
+          "body": [
+            "AP: add the common difference d each time. GP: multiply by the common ratio r each time.",
+            "Three terms x, y, z are in AP if y − x = z − y, and in GP if y/x = z/y."
+          ],
+          "formulas": [
+            "AP: u_{n} = a + (n − 1)d, S_{n} = ½n[2a + (n − 1)d]",
+            "GP: u_{n} = ar^{n−1}, S_{n} = a(1 − r^{n})/(1 − r)"
+          ]
+        },
+        {
+          "h": "Sum to infinity",
+          "body": [
+            "A GP **converges** only if −1 < r < 1. Then r^{n} → 0 as n → ∞.",
+            "A recurring decimal is a GP: 0.272727… = 0.27 + 0.0027 + … = 0.27/(1 − 0.01) = 3/11."
+          ],
+          "formulas": ["S_{∞} = a/(1 − r), for |r| < 1"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the term independent of x in the expansion of (2x² − 1/x)^{6}.",
+          "steps": [
+            "General term: ^{6}C_{r} (2x²)^{6−r} (−1/x)^{r}.",
+            "Powers of x: 2(6 − r) − r = 12 − 3r. Independent of x when r = 4.",
+            "r = 4: ^{6}C_{4} × (2x²)² × (−1/x)⁴ = 15 × 4x^{4} × 1/x^{4}.",
+            "= 60."
+          ],
+          "answer": "60"
+        },
+        {
+          "q": "An AP has first term 6 and common difference d ≠ 0. Its 1st, 4th and 10th terms are the first three terms of a GP. Find d, the common ratio, and the sum of the first 20 terms of the AP.",
+          "steps": [
+            "Terms: 6, 6 + 3d, 6 + 9d. GP: (6 + 3d)² = 6(6 + 9d).",
+            "36 + 36d + 9d² = 36 + 54d, so 9d² = 18d and d = 2 (since d ≠ 0).",
+            "Terms 6, 12, 24, so the common ratio is 2.",
+            "S_{20} = 10[12 + 19 × 2] = 10 × 50 = 500."
+          ],
+          "answer": "d = 2, ratio 2, sum of 20 terms = 500"
+        }
+      ],
+      "practice": [
+        { "q": "Expand (1 + 2x)^{5} in ascending powers of x up to the term in x³.", "a": "1 + 10x + 40x² + 80x³" },
+        { "q": "An AP has first term 3 and 12th term 47. Find the common difference and the sum of the first 12 terms.", "a": "d = 4; S_{12} = 6(3 + 47) = 300" },
+        { "q": "A GP has first term 20 and sum to infinity 80. Find the common ratio and the fourth term.", "a": "r = ¾; fourth term 20 × 27/64 = 135/16" },
+        { "q": "The coefficient of x² in the expansion of (1 + ax)(1 − 2x)^{6} is 0. Find a.", "a": "(1 − 2x)^{6} = 1 − 12x + 60x² + …, so 60 − 12a = 0 and a = 5" }
+      ],
+      "tip": "Before using S_{∞} = a/(1 − r), state that |r| < 1. In binomial questions, write the general term first; most errors come from losing a minus sign inside a power."
+    },
+    "Differentiation": {
+      "summary": "Differentiation gives the gradient of a curve. In Paper 1 you differentiate powers and use the chain rule, then find tangents and normals, stationary points, increasing and decreasing functions, and connected rates of change.",
+      "sections": [
+        {
+          "h": "The chain rule",
+          "body": [
+            "Write roots and fractions as powers first: √(2x + 3) = (2x + 3)^{1/2}, 6/(3x − 1)² = 6(3x − 1)^{−2}.",
+            "For (ax + b)^{n}: bring down the power, reduce it by 1, and multiply by a."
+          ],
+          "formulas": ["d/dx (x^{n}) = nx^{n−1}", "dy/dx = dy/du × du/dx", "d/dx (ax + b)^{n} = an(ax + b)^{n−1}"]
+        },
+        {
+          "h": "Tangents and normals",
+          "body": [
+            "Find the point, then the gradient m from dy/dx at that point.",
+            "Tangent: gradient m. Normal: gradient −1/m. Then use y − y_{1} = m(x − x_{1})."
+          ]
+        },
+        {
+          "h": "Stationary points",
+          "body": [
+            "Stationary points are where dy/dx = 0.",
+            "d²y/dx² > 0: minimum. d²y/dx² < 0: maximum.",
+            "f is **increasing** where f′(x) > 0 and **decreasing** where f′(x) < 0."
+          ]
+        },
+        {
+          "h": "Connected rates of change",
+          "body": [
+            "Link the rates with the chain rule, e.g. dr/dt = dr/dV × dV/dt.",
+            "Find the derivative from the formula, then substitute the given value at the end. Include units."
+          ],
+          "formulas": ["dV/dt = dV/dr × dr/dt"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the equation of the normal to the curve y = 8/(2x − 1) at the point where x = 1.",
+          "steps": [
+            "At x = 1: y = 8/1 = 8.",
+            "y = 8(2x − 1)^{−1}, so dy/dx = −8 × 2(2x − 1)^{−2} = −16/(2x − 1)².",
+            "At x = 1, dy/dx = −16. The normal gradient is 1/16.",
+            "y − 8 = (1/16)(x − 1), so 16y − 128 = x − 1, i.e. x − 16y + 127 = 0.",
+            "Check (1, 8): 1 − 128 + 127 = 0 ✓."
+          ],
+          "answer": "x − 16y + 127 = 0"
+        },
+        {
+          "q": "Find the coordinates of the stationary points of y = x + 9/x and determine their nature.",
+          "steps": [
+            "dy/dx = 1 − 9x^{−2} = 1 − 9/x².",
+            "dy/dx = 0: x² = 9, so x = 3 or x = −3. Then y = 6 or y = −6.",
+            "d²y/dx² = 18/x³. At x = 3 it is 2/3 > 0, so a minimum.",
+            "At x = −3 it is −2/3 < 0, so a maximum."
+          ],
+          "answer": "Minimum at (3, 6), maximum at (−3, −6)"
+        }
+      ],
+      "practice": [
+        { "q": "Differentiate (3x² − 5)^{4}.", "a": "24x(3x² − 5)³" },
+        { "q": "Find dy/dx when y = √(2x + 3), and when y = 6/(3x − 1)².", "a": "1/√(2x + 3); −36/(3x − 1)³" },
+        { "q": "Find the set of values of x for which f(x) = x³ − 3x² − 9x + 2 is decreasing.", "a": "f′(x) = 3(x − 3)(x + 1) < 0, so −1 < x < 3" },
+        { "q": "The volume of a sphere, V = (4/3)πr³, increases at 20 cm³ s^{−1}. Find the rate of increase of the radius when r = 5 cm.", "a": "dr/dt = 20/(4π × 25) = 1/(5π) ≈ 0.0637 cm s^{−1}" }
+      ],
+      "tip": "With the chain rule, do not forget to multiply by the derivative of the inside. For (2x − 1)^{−1}, the factor 2 is where most marks are lost."
+    },
+    "Integration": {
+      "summary": "Integration reverses differentiation. You use it to find a curve from its gradient, evaluate definite integrals, find areas, and find the volume when a region is rotated about the x-axis or the y-axis.",
+      "sections": [
+        {
+          "h": "Integration as the reverse of differentiation",
+          "body": [
+            "Add 1 to the power and divide by the new power. Always add + c to an indefinite integral.",
+            "Given dy/dx and a point on the curve, integrate, then substitute the point to find c."
+          ],
+          "formulas": [
+            "∫ x^{n} dx = x^{n+1}/(n + 1) + c, n ≠ −1",
+            "∫ (ax + b)^{n} dx = (ax + b)^{n+1}/(a(n + 1)) + c, n ≠ −1"
+          ]
+        },
+        {
+          "h": "Definite integrals",
+          "body": [
+            "∫_{a}^{b} f(x) dx = F(b) − F(a), where F is the integral of f.",
+            "Write the integrated function in square brackets and show both substitutions."
+          ]
+        },
+        {
+          "h": "Areas and volumes of revolution",
+          "body": [
+            "Area between a curve and the x-axis: ∫ y dx. A region below the axis gives a negative value.",
+            "Area between two graphs: ∫ (upper − lower) dx between the x-coordinates where they meet.",
+            "Volumes: rotate through 360°. About the x-axis use π∫ y² dx; about the y-axis use π∫ x² dy."
+          ],
+          "formulas": ["V = π∫_{a}^{b} y² dx  (about the x-axis)", "V = π∫_{c}^{d} x² dy  (about the y-axis)"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A curve has gradient dy/dx = 3/√(2x + 1) and passes through (4, 10). Find the equation of the curve.",
+          "steps": [
+            "dy/dx = 3(2x + 1)^{−1/2}.",
+            "y = 3(2x + 1)^{1/2}/(2 × ½) + c = 3√(2x + 1) + c.",
+            "At (4, 10): 10 = 3√9 + c = 9 + c, so c = 1.",
+            "Check: d/dx [3(2x + 1)^{1/2}] = 3 × ½ × 2(2x + 1)^{−1/2} = 3/√(2x + 1) ✓."
+          ],
+          "answer": "y = 3√(2x + 1) + 1"
+        },
+        {
+          "q": "The region R is bounded by y = √(3x + 1), the x-axis, x = 0 and x = 5. Find the area of R and the volume when R is rotated 360° about the x-axis.",
+          "steps": [
+            "Area = ∫_{0}^{5} (3x + 1)^{1/2} dx = [(2/9)(3x + 1)^{3/2}] from 0 to 5.",
+            "= (2/9)(64 − 1) = 14.",
+            "Volume = π∫_{0}^{5} (3x + 1) dx = π[3x²/2 + x] from 0 to 5.",
+            "= π(37.5 + 5) = 85π/2."
+          ],
+          "answer": "Area 14; volume 85π/2 ≈ 134"
+        }
+      ],
+      "practice": [
+        { "q": "Find ∫ (4x³ + 3/x²) dx.", "a": "x^{4} − 3/x + c" },
+        { "q": "Evaluate ∫_{1}^{4} (2√x − 1) dx.", "a": "[(4/3)x^{3/2} − x] from 1 to 4 = 19/3" },
+        { "q": "Find the area enclosed by the curve y = 4 − x² and the line y = x + 2.", "a": "They meet at x = −2 and 1; area = ∫ (2 − x − x²) dx = 9/2" },
+        { "q": "The region bounded by y = x² (x ≥ 0), the y-axis and the lines y = 1 and y = 4 is rotated 360° about the y-axis. Find the exact volume.", "a": "π∫_{1}^{4} y dy = π(8 − ½) = 15π/2" }
+      ],
+      "tip": "For volumes, square y (or x) before integrating, and use dy with limits on the y-axis when rotating about the y-axis. Leave π in until the end for an exact answer."
+    }
+  }
+}

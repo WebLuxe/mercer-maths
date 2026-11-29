@@ -1,0 +1,893 @@
+{
+  "course": "g8-maths",
+  "chapters": {
+    "Directed numbers": {
+      "summary": "Directed numbers are positive and negative numbers. This chapter adds the rules for multiplying and dividing them, and uses them for temperatures and money.",
+      "sections": [
+        {
+          "h": "Multiplying and dividing negatives",
+          "body": [
+            "Same signs give a positive answer. Different signs give a negative answer.",
+            "(−7) × (−3) = 21, (−5) × 4 = −20, 24 ÷ (−4) = −6, (−18) ÷ (−3) = 6.",
+            "With more than two numbers, count the negatives. An even number of negatives gives a positive answer."
+          ],
+          "formulas": ["(+) × (+) = +, (−) × (−) = +", "(+) × (−) = −, (−) × (+) = −"]
+        },
+        {
+          "h": "Problems with temperature and money",
+          "body": [
+            "A fall in temperature or money owed is negative. A rise or a payment in is positive.",
+            "Write the calculation as a number sentence first, then work it out step by step.",
+            "A bank balance of −Rs 300 means you owe Rs 300 (an overdraft)."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Work out (a) (−7) × (−3), (b) 24 ÷ (−4), (c) (−5) × 4.",
+          "steps": [
+            "(a) Both signs are negative, so the answer is positive: 7 × 3 = 21.",
+            "(b) Different signs, so negative: 24 ÷ 4 = 6, so the answer is −6.",
+            "(c) Different signs, so negative: 5 × 4 = 20, so the answer is −20."
+          ],
+          "answer": "(a) 21   (b) −6   (c) −20"
+        },
+        {
+          "q": "At 6 pm the temperature is 2 °C. It falls by 3 degrees every hour for 4 hours. What is the temperature then?",
+          "steps": [
+            "The total change is 4 × (−3) = −12 degrees.",
+            "New temperature = 2 + (−12).",
+            "= 2 − 12 = −10."
+          ],
+          "answer": "−10 °C"
+        }
+      ],
+      "practice": [
+        { "q": "Work out (−3) × 5.", "a": "−15" },
+        { "q": "Work out (−20) ÷ (−4).", "a": "5" },
+        { "q": "Work out (−2) × (−3) × (−4).", "a": "−24" },
+        { "q": "A bank balance is −Rs 300. Three bills of Rs 150 are paid from it, then Rs 1 000 is paid in. What is the balance?", "a": "Rs 250" }
+      ],
+      "tip": "Students mix up the rules for adding and multiplying. −3 + (−5) = −8, but (−3) × (−5) = +15. Decide which operation it is before you pick the sign."
+    },
+    "Fractions and decimals": {
+      "summary": "You will calculate with mixed numbers, find a fraction of an amount, and change fractions to decimals, including ones that repeat for ever.",
+      "sections": [
+        {
+          "h": "Mixed numbers",
+          "body": [
+            "A mixed number has a whole part and a fraction: 2 and 1/3.",
+            "Change to an improper fraction to calculate: 2 and 1/3 = (2 × 3 + 1)/3 = 7/3.",
+            "Change back by dividing: 49/12 = 4 remainder 1, so 4 and 1/12."
+          ]
+        },
+        {
+          "h": "Fraction of an amount",
+          "body": [
+            "Divide by the denominator, then multiply by the numerator.",
+            "3/5 of Rs 450: 450 ÷ 5 = 90, then 90 × 3 = Rs 270.",
+            "\"Of\" means multiply."
+          ],
+          "formulas": ["a/b of N = (N ÷ b) × a"]
+        },
+        {
+          "h": "Recurring decimals",
+          "body": [
+            "Some fractions give decimals that never end. 1/3 = 0.333… and 2/9 = 0.222…",
+            "The repeating digits are called a **recurring** decimal. 7/11 = 0.636363…, where 63 repeats.",
+            "Fractions whose denominators have only the prime factors 2 and 5 give decimals that end. Others recur."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Work out 2 and 1/3 + 1 and 3/4.",
+          "steps": [
+            "Change to improper fractions: 7/3 + 7/4.",
+            "Common denominator 12: 28/12 + 21/12 = 49/12.",
+            "49 ÷ 12 = 4 remainder 1, so 49/12 = 4 and 1/12.",
+            "Check: 2.33… + 1.75 ≈ 4.08, and 4 and 1/12 ≈ 4.08."
+          ],
+          "answer": "4 and 1/12"
+        },
+        {
+          "q": "Find 3/5 of Rs 450 and write 2/9 as a decimal.",
+          "steps": [
+            "450 ÷ 5 = 90. Then 90 × 3 = 270.",
+            "Divide 2 by 9: 2 ÷ 9 = 0.2222…",
+            "The 2 repeats for ever."
+          ],
+          "answer": "Rs 270; 0.222… (2 recurring)"
+        }
+      ],
+      "practice": [
+        { "q": "Write 3 and 1/2 as an improper fraction.", "a": "7/2" },
+        { "q": "Find 3/4 of Rs 280.", "a": "Rs 210" },
+        { "q": "Write 7/11 as a recurring decimal.", "a": "0.6363… (63 repeats)" },
+        { "q": "Sunil has Rs 750. He spends 2/5 on food, then 1/3 of what is left on transport. How much is spent on transport?", "a": "Rs 150" }
+      ],
+      "tip": "When you add mixed numbers, do not add the whole parts and the fractions separately unless you are sure of the carry. Improper fractions are safer."
+    },
+    "Ratio and proportion": {
+      "summary": "A ratio compares quantities. You will simplify ratios, share amounts in a ratio, and use the unitary method to scale amounts up and down.",
+      "sections": [
+        {
+          "h": "Simplifying ratios",
+          "body": [
+            "Divide every part by the same number, as with a fraction. 24 : 36 = 2 : 3 (divide by 12).",
+            "Use the same unit for both parts before you simplify. 2 m : 50 cm = 200 cm : 50 cm = 4 : 1.",
+            "A simplified ratio has whole numbers and no common factor."
+          ]
+        },
+        {
+          "h": "Sharing in a ratio",
+          "body": [
+            "Add the parts to find the total number of parts.",
+            "Divide the amount by the total parts to get one part. Multiply to get each share.",
+            "Check that the shares add up to the original amount."
+          ]
+        },
+        {
+          "h": "The unitary method",
+          "body": [
+            "Find the value of 1 first, then multiply for the number you want.",
+            "5 pens cost Rs 85, so 1 pen costs 85 ÷ 5 = Rs 17."
+          ],
+          "formulas": ["Value of 1 = total ÷ number, then × number needed"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Share Rs 350 between Anil and Bina in the ratio 2 : 5.",
+          "steps": [
+            "Total parts = 2 + 5 = 7.",
+            "One part = 350 ÷ 7 = 50.",
+            "Anil gets 2 × 50 = 100. Bina gets 5 × 50 = 250.",
+            "Check: 100 + 250 = 350."
+          ],
+          "answer": "Anil Rs 100, Bina Rs 250"
+        },
+        {
+          "q": "5 pens cost Rs 85. Find the cost of 8 pens.",
+          "steps": [
+            "Cost of 1 pen = 85 ÷ 5 = Rs 17.",
+            "Cost of 8 pens = 8 × 17 = Rs 136."
+          ],
+          "answer": "Rs 136"
+        }
+      ],
+      "practice": [
+        { "q": "Write 2 m : 50 cm in its simplest form.", "a": "4 : 1" },
+        { "q": "Share Rs 120 in the ratio 3 : 5.", "a": "Rs 45 and Rs 75" },
+        { "q": "3 kg of rice cost Rs 120. Find the cost of 5 kg.", "a": "Rs 200" },
+        { "q": "In a class of 36 pupils, boys : girls = 4 : 5. How many girls are there?", "a": "20" }
+      ],
+      "tip": "Students divide the amount by one of the ratio numbers instead of the total of the parts. Always add the parts first, then check the shares sum to the total."
+    },
+    "Percentages": {
+      "summary": "Percentages describe change and compare amounts. You will increase and decrease by a percentage and write one quantity as a percentage of another.",
+      "sections": [
+        {
+          "h": "Percentage increase and decrease",
+          "body": [
+            "Increase by 15%: multiply by 1.15. Decrease by 12%: multiply by 0.88.",
+            "Or find the percentage of the amount, then add it or subtract it.",
+            "Percentage change = change ÷ original × 100. The change is always compared with the **original** value."
+          ],
+          "formulas": ["New = original × (100 ± p)/100", "% change = (change ÷ original) × 100"]
+        },
+        {
+          "h": "Expressing one quantity as a percentage of another",
+          "body": [
+            "Write the first quantity as a fraction of the second, then multiply by 100.",
+            "Use the same units for both quantities.",
+            "36 out of 48 = 36/48 = 3/4 = 75%."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A phone costs Rs 8 000. The price falls by 12%. Find the new price.",
+          "steps": [
+            "12% of 8 000 = 0.12 × 8 000 = 960.",
+            "New price = 8 000 − 960 = 7 040.",
+            "Check: 0.88 × 8 000 = 7 040."
+          ],
+          "answer": "Rs 7 040"
+        },
+        {
+          "q": "Aisha scores 36 out of 48 in a test. Write her score as a percentage.",
+          "steps": [
+            "Fraction = 36/48.",
+            "Divide by 12: 3/4.",
+            "3/4 × 100 = 75."
+          ],
+          "answer": "75%"
+        }
+      ],
+      "practice": [
+        { "q": "Increase Rs 200 by 10%.", "a": "Rs 220" },
+        { "q": "Write 27 out of 60 as a percentage.", "a": "45%" },
+        { "q": "A price goes from Rs 250 to Rs 300. Find the percentage increase.", "a": "20%" },
+        { "q": "A bag costs Rs 500. The price goes up by 10%, then the new price goes down by 10%. Find the final price.", "a": "Rs 495" }
+      ],
+      "tip": "A rise of 10% followed by a fall of 10% does not take you back to the start, because the second 10% is of a bigger number. Always use the original for percentage change."
+    },
+    "Powers and roots": {
+      "summary": "Squares, cubes and their roots appear in area, volume and algebra. Index notation is a short way to write repeated multiplication.",
+      "sections": [
+        {
+          "h": "Squares and square roots",
+          "body": [
+            "A square number is a number multiplied by itself: 7^{2} = 7 × 7 = 49.",
+            "The square root undoes squaring: √169 = 13 because 13 × 13 = 169.",
+            "Learn the squares up to 15^{2} = 225. √ means the positive root."
+          ]
+        },
+        {
+          "h": "Cubes and cube roots",
+          "body": [
+            "A cube number is a number multiplied by itself twice: 4^{3} = 4 × 4 × 4 = 64.",
+            "The cube root undoes cubing: ∛125 = 5 because 5 × 5 × 5 = 125.",
+            "Learn the cubes of 1 to 5 and 10: 1, 8, 27, 64, 125, 1 000."
+          ]
+        },
+        {
+          "h": "Index notation",
+          "body": [
+            "a^{n} means a multiplied by itself n times. a is the base and n is the index (or power).",
+            "2 × 2 × 2 × 3 × 3 = 2^{3} × 3^{2} = 8 × 9 = 72."
+          ],
+          "formulas": ["a^{n} = a × a × … × a (n times)"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find √169 and ∛125.",
+          "steps": [
+            "13 × 13 = 169, so √169 = 13.",
+            "5 × 5 × 5 = 125, so ∛125 = 5."
+          ],
+          "answer": "13 and 5"
+        },
+        {
+          "q": "Write 2 × 2 × 2 × 3 × 3 in index form and find its value.",
+          "steps": [
+            "Three 2s: 2^{3}. Two 3s: 3^{2}.",
+            "2^{3} = 8 and 3^{2} = 9.",
+            "8 × 9 = 72."
+          ],
+          "answer": "2^{3} × 3^{2} = 72"
+        }
+      ],
+      "practice": [
+        { "q": "Work out 7^{2}.", "a": "49" },
+        { "q": "Work out 4^{3}.", "a": "64" },
+        { "q": "Work out √(36 + 64).", "a": "10" },
+        { "q": "Between which two whole numbers does √50 lie?", "a": "7 and 8" }
+      ],
+      "tip": "4^{3} means 4 × 4 × 4 = 64, not 4 × 3 = 12. And √(36 + 64) is √100 = 10, not 6 + 8. Do the sum under the root first."
+    },
+    "Algebraic expressions": {
+      "summary": "You will expand brackets, factorise, and collect like terms. These skills keep algebra neat and are needed for solving equations.",
+      "sections": [
+        {
+          "h": "Expanding single brackets",
+          "body": [
+            "Multiply every term inside the bracket by the term outside.",
+            "3(2x − 5) = 6x − 15. Take care with negatives: −2(x + 4) = −2x − 8.",
+            "A minus sign outside changes every sign inside: −(x − 3) = −x + 3."
+          ],
+          "formulas": ["a(b + c) = ab + ac"]
+        },
+        {
+          "h": "Factorising",
+          "body": [
+            "**Factorising** is the reverse of expanding. Find the highest common factor of the terms and take it outside a bracket.",
+            "12a + 18 = 6(2a + 3), because 6 is the HCF of 12 and 18.",
+            "Check by expanding your answer."
+          ]
+        },
+        {
+          "h": "Collecting like terms",
+          "body": [
+            "Add or subtract terms with exactly the same letters. 2x² and 3x² are like terms, but 2x² and 3x are not.",
+            "Expand any brackets first, then collect like terms."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "(a) Expand 3(2x − 5). (b) Factorise 12a + 18.",
+          "steps": [
+            "(a) 3 × 2x = 6x and 3 × (−5) = −15.",
+            "(b) The HCF of 12 and 18 is 6.",
+            "12a ÷ 6 = 2a and 18 ÷ 6 = 3, so 6(2a + 3).",
+            "Check: 6 × 2a + 6 × 3 = 12a + 18."
+          ],
+          "answer": "(a) 6x − 15   (b) 6(2a + 3)"
+        },
+        {
+          "q": "Expand and simplify 4(x + 2) + 3(x − 1).",
+          "steps": [
+            "4(x + 2) = 4x + 8.",
+            "3(x − 1) = 3x − 3.",
+            "Collect: 4x + 3x = 7x and 8 − 3 = 5."
+          ],
+          "answer": "7x + 5"
+        }
+      ],
+      "practice": [
+        { "q": "Expand 5(x + 3).", "a": "5x + 15" },
+        { "q": "Factorise 8x − 12.", "a": "4(2x − 3)" },
+        { "q": "Simplify 2a + 3b − 5a + b.", "a": "−3a + 4b" },
+        { "q": "Expand and simplify 3(x + 4) − 2(x − 5).", "a": "x + 22" }
+      ],
+      "tip": "In 3(x + 4) − 2(x − 5), the −2 multiplies −5 to give +10. Students forget this and write −10. Put each expanded bracket on its own line."
+    },
+    "Linear equations": {
+      "summary": "Linear equations have the unknown to the power 1. You will solve ones with brackets and with the unknown on both sides, then form your own equations from word problems.",
+      "sections": [
+        {
+          "h": "Equations with brackets",
+          "body": [
+            "Expand the bracket first, or divide both sides by the number outside if it divides exactly.",
+            "3(x − 2) = 15 gives x − 2 = 5, so x = 7."
+          ]
+        },
+        {
+          "h": "Unknowns on both sides",
+          "body": [
+            "Collect the x terms on one side and the numbers on the other. Do the same to both sides.",
+            "Move the smaller x term so that you keep a positive coefficient where possible.",
+            "Always check by substituting back into both sides."
+          ],
+          "formulas": ["5x − 3 = 2x + 12 → 3x = 15 → x = 5"]
+        },
+        {
+          "h": "Forming equations",
+          "body": [
+            "Let a letter stand for the unknown. Write what the question says as an equation, then solve it.",
+            "Perimeter and age problems are common. Finish by answering the question that was asked."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Solve 5x − 3 = 2x + 12.",
+          "steps": [
+            "Subtract 2x from both sides: 3x − 3 = 12.",
+            "Add 3 to both sides: 3x = 15.",
+            "x = 5.",
+            "Check: left = 25 − 3 = 22, right = 10 + 12 = 22."
+          ],
+          "answer": "x = 5"
+        },
+        {
+          "q": "A triangle has sides x cm, (x + 3) cm and (2x − 1) cm. Its perimeter is 30 cm. Find x.",
+          "steps": [
+            "Add the sides: x + (x + 3) + (2x − 1) = 30.",
+            "Collect: 4x + 2 = 30, so 4x = 28.",
+            "x = 7. The sides are 7, 10 and 13 cm, and 7 + 10 + 13 = 30."
+          ],
+          "answer": "x = 7"
+        }
+      ],
+      "practice": [
+        { "q": "Solve 2(x + 3) = 14.", "a": "x = 4" },
+        { "q": "Solve 7x − 4 = 3x + 8.", "a": "x = 3" },
+        { "q": "Solve 3(x − 1) = 2(x + 4).", "a": "x = 11" },
+        { "q": "A rectangle has length (x + 5) cm and width x cm. Its perimeter is 38 cm. Find x.", "a": "x = 7" }
+      ],
+      "tip": "Expand brackets completely before moving terms. In 3(x − 1) = 2(x + 4), the −3 on the left must not be forgotten. Check in the original equation."
+    },
+    "Coordinates and graphs": {
+      "summary": "Coordinates fix the position of a point. You will plot points and draw straight-line graphs from a table of values.",
+      "sections": [
+        {
+          "h": "Plotting points",
+          "body": [
+            "A point is written (x, y). Go along the x-axis first, then up or down the y-axis.",
+            "(3, −2) is 3 to the right of the origin and 2 below it.",
+            "The axes divide the plane into four quadrants. Negative x is to the left, negative y is below."
+          ]
+        },
+        {
+          "h": "Straight-line graphs from a table",
+          "body": [
+            "Choose values of x, work out y for each, and write the pairs as coordinates.",
+            "Plot the points and join them with a ruler. For a straight-line equation they all lie on one line.",
+            "Where x = 0 is the y-intercept. Where y = 0 is the x-intercept."
+          ],
+          "formulas": ["y = 2x + 1 → (0, 1), (1, 3), (2, 5)"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Complete a table of values for y = 2x + 1 with x = −1, 0, 1, 2, 3.",
+          "steps": [
+            "x = −1: y = 2 × (−1) + 1 = −1.",
+            "x = 0: y = 1. x = 1: y = 3.",
+            "x = 2: y = 5. x = 3: y = 7."
+          ],
+          "answer": "y = −1, 1, 3, 5, 7"
+        },
+        {
+          "q": "A(1, 2), B(1, 6) and C(5, 6) are three corners of a square ABCD. Find D.",
+          "steps": [
+            "AB is vertical with length 6 − 2 = 4. BC is horizontal with length 5 − 1 = 4.",
+            "D is directly below C and directly to the right of A.",
+            "So D has x = 5 and y = 2."
+          ],
+          "answer": "D = (5, 2)"
+        }
+      ],
+      "practice": [
+        { "q": "Write the coordinates of the point 3 right and 2 down from the origin.", "a": "(3, −2)" },
+        { "q": "Does the point (2, 7) lie on the line y = 3x + 1?", "a": "Yes: 3 × 2 + 1 = 7" },
+        { "q": "Complete y = 3x − 2 for x = −1, 0 and 2.", "a": "y = −5, −2, 4" },
+        { "q": "Where does the line y = 2x − 4 cross the y-axis and the x-axis?", "a": "(0, −4) and (2, 0)" }
+      ],
+      "tip": "Write coordinates as (x, y), with x first: along the corridor, then up the stairs. Take care with negative x, since 2 × (−1) is −2."
+    },
+    "Sequences": {
+      "summary": "A sequence is a list of numbers that follows a rule. You will use the term-to-term rule to continue it and find the nth term to jump straight to any term.",
+      "sections": [
+        {
+          "h": "Term-to-term rules",
+          "body": [
+            "The rule tells you how to get from one term to the next. 4, 11, 18, 25, … is \"add 7\".",
+            "A rule can use more than one step, such as \"multiply by 2, then subtract 1\".",
+            "The common difference is the amount added each time."
+          ]
+        },
+        {
+          "h": "Finding the nth term",
+          "body": [
+            "For a sequence with common difference d, the nth term starts with dn.",
+            "Then adjust: compare dn with the first term to find what to add or subtract.",
+            "5, 8, 11, 14: d = 3, so start with 3n (3, 6, 9, 12). Add 2 to each: the nth term is 3n + 2."
+          ],
+          "formulas": ["nth term = dn + c", "c = first term − d"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the nth term of 5, 8, 11, 14, … and use it to find the 20th term.",
+          "steps": [
+            "The difference is 3, so start with 3n.",
+            "For n = 1: 3n = 3, and the term is 5, so add 2.",
+            "The nth term is 3n + 2. Check n = 4: 12 + 2 = 14.",
+            "20th term = 3 × 20 + 2 = 62."
+          ],
+          "answer": "3n + 2, so the 20th term is 62"
+        },
+        {
+          "q": "The first term of a sequence is 3 and the rule is \"multiply by 2, then subtract 1\". Write the first four terms.",
+          "steps": [
+            "Term 2: 3 × 2 − 1 = 5.",
+            "Term 3: 5 × 2 − 1 = 9.",
+            "Term 4: 9 × 2 − 1 = 17."
+          ],
+          "answer": "3, 5, 9, 17"
+        }
+      ],
+      "practice": [
+        { "q": "Write the next two terms of 100, 90, 80, …", "a": "70, 60" },
+        { "q": "The nth term of a sequence is 4n − 1. Find the 10th term.", "a": "39" },
+        { "q": "Find the nth term of 7, 11, 15, 19, …", "a": "4n + 3" },
+        { "q": "For the sequence 7, 11, 15, 19, …, is 99 a term? Explain.", "a": "Yes. 4n + 3 = 99 gives n = 24." }
+      ],
+      "tip": "After you find the nth term, test it on the first two terms. Students often write n + 3 for a sequence that goes up by 4 each time."
+    },
+    "Angles and parallel lines": {
+      "summary": "When a line crosses parallel lines it makes pairs of equal angles. You use these facts, with angle sums in triangles and quadrilaterals, to find missing angles.",
+      "sections": [
+        {
+          "h": "Alternate and corresponding angles",
+          "body": [
+            "A **transversal** crosses two parallel lines. **Alternate** angles are equal (Z shape). **Corresponding** angles are equal (F shape).",
+            "**Co-interior** (allied) angles add up to 180° (C shape).",
+            "Always give the reason: \"alternate angles\", \"corresponding angles\" or \"co-interior angles\"."
+          ],
+          "formulas": ["Alternate = equal, corresponding = equal", "Co-interior angles add up to 180°"]
+        },
+        {
+          "h": "Angles in triangles and quadrilaterals",
+          "body": [
+            "Angles in a triangle add up to 180°. Angles in a quadrilateral add up to 360°.",
+            "An exterior angle of a triangle equals the sum of the two interior opposite angles."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A line crosses two parallel lines. Angle a is 65°. Angle b is alternate to a and angle c is co-interior to a. Find b and c.",
+          "steps": [
+            "Alternate angles are equal, so b = 65°.",
+            "Co-interior angles add up to 180°, so c = 180° − 65°.",
+            "c = 115°."
+          ],
+          "answer": "b = 65°, c = 115°"
+        },
+        {
+          "q": "Four angles of a quadrilateral are 100°, 80°, x and 2x. Find x.",
+          "steps": [
+            "Angles in a quadrilateral add up to 360°.",
+            "100 + 80 + x + 2x = 360, so 3x + 180 = 360.",
+            "3x = 180, so x = 60. The angles are 100°, 80°, 60° and 120°."
+          ],
+          "answer": "x = 60°"
+        }
+      ],
+      "practice": [
+        { "q": "A line crosses two parallel lines. One angle is 70°. What is the corresponding angle?", "a": "70°" },
+        { "q": "Two co-interior angles are on parallel lines. One is 110°. What is the other?", "a": "70°" },
+        { "q": "Two angles of a triangle are 45° and 75°. Find the exterior angle at the third vertex.", "a": "120°" },
+        { "q": "A line crosses two parallel lines. Two alternate angles are 3x and (x + 40)°. Find x and the angle.", "a": "x = 20, angle 60°" }
+      ],
+      "tip": "Examiners want the reason for each step. Write \"alternate angles are equal\" next to the angle. Co-interior angles add to 180°; they are not equal."
+    },
+    "Polygons": {
+      "summary": "A polygon is a closed shape with straight sides. You will use formulas for the sum of interior angles and for the exterior angles to solve problems on regular polygons.",
+      "sections": [
+        {
+          "h": "Interior and exterior angles",
+          "body": [
+            "Sum of interior angles of an n-sided polygon = (n − 2) × 180°.",
+            "A hexagon has 6 sides, so (6 − 2) × 180° = 720°.",
+            "The exterior angles of any polygon add up to 360°.",
+            "An interior angle and its exterior angle add up to 180°."
+          ],
+          "formulas": ["Interior sum = (n − 2) × 180°", "Exterior angles add up to 360°"]
+        },
+        {
+          "h": "Regular polygons",
+          "body": [
+            "A **regular** polygon has equal sides and equal angles.",
+            "Each exterior angle = 360° ÷ n. Each interior angle = 180° − exterior angle.",
+            "If you know the exterior angle, the number of sides is 360° ÷ exterior angle."
+          ],
+          "formulas": ["Exterior angle = 360°/n", "Interior angle = 180° − exterior angle"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the sum of the interior angles of a hexagon.",
+          "steps": [
+            "A hexagon has n = 6 sides.",
+            "(6 − 2) × 180° = 4 × 180°.",
+            "= 720°."
+          ],
+          "answer": "720°"
+        },
+        {
+          "q": "Each exterior angle of a regular polygon is 36°. How many sides has it, and what is each interior angle?",
+          "steps": [
+            "Number of sides = 360 ÷ 36 = 10.",
+            "Interior angle = 180° − 36° = 144°.",
+            "Check: sum = 8 × 180° = 1 440°, and 1 440° ÷ 10 = 144°."
+          ],
+          "answer": "10 sides; interior angle 144°"
+        }
+      ],
+      "practice": [
+        { "q": "Find the sum of the interior angles of a pentagon.", "a": "540°" },
+        { "q": "Find each exterior angle of a regular octagon.", "a": "45°" },
+        { "q": "Find each interior angle of a regular hexagon.", "a": "120°" },
+        { "q": "Each interior angle of a regular polygon is 150°. How many sides does it have?", "a": "12" }
+      ],
+      "tip": "For a regular polygon, find the exterior angle first. It is the easiest one: 360° ÷ n. Then subtract from 180° for the interior angle."
+    },
+    "Circles": {
+      "summary": "Circles are everywhere, from wheels to coins. You will name the parts of a circle and use the formulas for circumference and area.",
+      "sections": [
+        {
+          "h": "Parts of a circle",
+          "body": [
+            "The **radius** goes from the centre to the edge. The **diameter** goes across through the centre, so d = 2r.",
+            "The **circumference** is the distance round the circle. A **chord** joins two points on the circle. An **arc** is part of the circumference.",
+            "Use π = 22/7 or 3.14, as the question tells you."
+          ]
+        },
+        {
+          "h": "Circumference",
+          "body": [
+            "Circumference is a little more than 3 times the diameter. That number is π.",
+            "Radius 7 cm, π = 22/7: C = 2 × 22/7 × 7 = 44 cm."
+          ],
+          "formulas": ["C = πd = 2πr"]
+        },
+        {
+          "h": "Area of a circle",
+          "body": [
+            "Square the radius first, then multiply by π.",
+            "Area is measured in square units, such as cm²."
+          ],
+          "formulas": ["A = πr^{2}"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A circle has radius 7 cm. Use π = 22/7 to find its circumference.",
+          "steps": [
+            "C = 2πr.",
+            "C = 2 × 22/7 × 7.",
+            "The 7s cancel: 2 × 22 = 44."
+          ],
+          "answer": "44 cm"
+        },
+        {
+          "q": "A circle has radius 10 cm. Use π = 3.14 to find its area.",
+          "steps": [
+            "A = πr².",
+            "r² = 10 × 10 = 100.",
+            "A = 3.14 × 100 = 314."
+          ],
+          "answer": "314 cm²"
+        }
+      ],
+      "practice": [
+        { "q": "A circle has diameter 12 cm. What is its radius?", "a": "6 cm" },
+        { "q": "Find the circumference of a circle of diameter 10 cm. Use π = 3.14.", "a": "31.4 cm" },
+        { "q": "Find the area of a circle of radius 7 cm. Use π = 22/7.", "a": "154 cm²" },
+        { "q": "A circle has circumference 66 cm. Use π = 22/7 to find its diameter and radius.", "a": "d = 21 cm, r = 10.5 cm" }
+      ],
+      "tip": "For the area, square only the radius, not π × r. Students also use the diameter in A = πr². Halve it first."
+    },
+    "Area and volume": {
+      "summary": "You will find the area of parallelograms and trapezia, and the volume of cuboids. Both link to formulas you already know for rectangles and boxes.",
+      "sections": [
+        {
+          "h": "Area of parallelograms and trapezia",
+          "body": [
+            "For a parallelogram use the **perpendicular** height, not the slanting side.",
+            "A trapezium has one pair of parallel sides. Add them, halve the sum, then multiply by the height."
+          ],
+          "formulas": ["Parallelogram: A = base × height", "Trapezium: A = ½ × (a + b) × h"]
+        },
+        {
+          "h": "Volume of cuboids",
+          "body": [
+            "Volume is the space inside a solid. It is measured in cubic units: cm³, m³.",
+            "1 000 cm³ = 1 litre.",
+            "To find a missing side, divide the volume by the other two sides."
+          ],
+          "formulas": ["Cuboid: V = l × w × h"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A trapezium has parallel sides of 6 cm and 10 cm and a height of 4 cm. Find its area.",
+          "steps": [
+            "A = ½ × (6 + 10) × 4.",
+            "= ½ × 16 × 4.",
+            "= 8 × 4 = 32."
+          ],
+          "answer": "32 cm²"
+        },
+        {
+          "q": "A tank is 50 cm long, 40 cm wide and 30 cm high. How many litres of water can it hold?",
+          "steps": [
+            "V = 50 × 40 × 30 = 60 000 cm³.",
+            "1 000 cm³ = 1 litre.",
+            "60 000 ÷ 1 000 = 60."
+          ],
+          "answer": "60 litres"
+        }
+      ],
+      "practice": [
+        { "q": "A parallelogram has base 12 cm and perpendicular height 5 cm. Find its area.", "a": "60 cm²" },
+        { "q": "A trapezium has parallel sides 5 cm and 9 cm and height 6 cm. Find its area.", "a": "42 cm²" },
+        { "q": "Find the volume of a cuboid 8 cm by 5 cm by 2 cm.", "a": "80 cm³" },
+        { "q": "A cuboid has volume 120 cm³, length 6 cm and width 4 cm. Find its height.", "a": "5 cm" }
+      ],
+      "tip": "Do not forget the ½ in the trapezium formula. Also use the perpendicular height, and check that all lengths are in the same unit."
+    },
+    "Constructions": {
+      "summary": "Constructions use only a ruler and compasses, so they are exact. You will build triangles from their sides and bisect lines and angles. Learn the steps in order.",
+      "sections": [
+        {
+          "h": "Constructing triangles",
+          "body": [
+            "Draw the longest side first, as the base.",
+            "Set the compasses to the length of the second side. Draw an arc from one end of the base. Then set them to the third side and draw an arc from the other end.",
+            "Join the point where the arcs cross to both ends. Keep all construction arcs.",
+            "A triangle can only be built if the two shorter sides add up to more than the longest."
+          ]
+        },
+        {
+          "h": "Bisecting lines and angles",
+          "body": [
+            "To bisect an angle: with the centre at the vertex, draw an arc across both arms. From each crossing point, draw arcs of equal radius that meet. Join the vertex to the meeting point.",
+            "To bisect a line AB: draw arcs of equal radius above and below from A and from B. Join the two crossing points.",
+            "The line made is the **perpendicular bisector**: it cuts AB in half at 90°."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Describe how to construct a triangle ABC with AB = 7 cm, AC = 5 cm and BC = 6 cm.",
+          "steps": [
+            "Draw AB = 7 cm with a ruler.",
+            "Set the compasses to 5 cm. From A draw an arc above AB.",
+            "Set the compasses to 6 cm. From B draw an arc that crosses the first one. Label the crossing C.",
+            "Join AC and BC."
+          ],
+          "answer": "Triangle with sides 7, 5 and 6 cm"
+        },
+        {
+          "q": "An angle PQR is 70°. Describe how to bisect it. What size is each part?",
+          "steps": [
+            "With centre Q, draw an arc crossing QP at S and QR at T.",
+            "With centre S and then centre T (same radius), draw arcs that cross at U.",
+            "Join Q to U. The line QU is the bisector.",
+            "Each part is 70° ÷ 2 = 35°."
+          ],
+          "answer": "Bisector QU; each angle is 35°"
+        }
+      ],
+      "practice": [
+        { "q": "Can you construct a triangle with sides 3 cm, 4 cm and 8 cm? Explain.", "a": "No: 3 + 4 = 7, which is less than 8." },
+        { "q": "A line AB is bisected by its perpendicular bisector. At what angle does it cross AB?", "a": "90°" },
+        { "q": "An angle of 80° is bisected. What size are the two new angles?", "a": "40° each" },
+        { "q": "You construct a triangle with sides 6 cm, 6 cm and 6 cm. What size should each angle be?", "a": "60°" }
+      ],
+      "tip": "Do not rub out construction arcs. They show the examiner your method. Keep the compasses at the same setting while drawing a pair of arcs."
+    },
+    "Transformations": {
+      "summary": "A transformation moves a shape. You will reflect, rotate and translate points using coordinates, where the shape's size and angles stay the same.",
+      "sections": [
+        {
+          "h": "Reflection",
+          "body": [
+            "Each point and its image are the same distance from the mirror line, on opposite sides.",
+            "Reflect in the x-axis: (x, y) → (x, −y). Reflect in the y-axis: (x, y) → (−x, y)."
+          ],
+          "formulas": ["x-axis: (x, y) → (x, −y)", "y-axis: (x, y) → (−x, y)"]
+        },
+        {
+          "h": "Rotation",
+          "body": [
+            "A rotation needs a centre, an angle and a direction (clockwise or anticlockwise).",
+            "About the origin, 90° clockwise: (x, y) → (y, −x). 180°: (x, y) → (−x, −y).",
+            "Distance from the centre does not change."
+          ],
+          "formulas": ["90° clockwise: (x, y) → (y, −x)", "180°: (x, y) → (−x, −y)"]
+        },
+        {
+          "h": "Translation",
+          "body": [
+            "A translation slides every point the same distance in the same direction, with no turning.",
+            "It is given by a column vector (3, −2): 3 to the right, 2 down. Add the numbers to x and y."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Reflect the point (3, 2) (a) in the x-axis and (b) in the y-axis.",
+          "steps": [
+            "(a) The x-axis changes the sign of y: (3, −2).",
+            "(b) The y-axis changes the sign of x: (−3, 2)."
+          ],
+          "answer": "(a) (3, −2)   (b) (−3, 2)"
+        },
+        {
+          "q": "Rotate P(2, 1) through 90° clockwise about the origin.",
+          "steps": [
+            "Use the rule (x, y) → (y, −x).",
+            "x = 2 and y = 1, so the image is (1, −2).",
+            "Check: P is 2 right and 1 up. Turn it clockwise and it is 1 right and 2 down, which is (1, −2)."
+          ],
+          "answer": "(1, −2)"
+        }
+      ],
+      "practice": [
+        { "q": "Translate (2, 5) by the column vector (−3, 1).", "a": "(−1, 6)" },
+        { "q": "Reflect (−4, 1) in the x-axis.", "a": "(−4, −1)" },
+        { "q": "Rotate (3, 0) through 180° about the origin.", "a": "(−3, 0)" },
+        { "q": "A(1, 1) is translated to A'(4, −1). Write the translation as a column vector and find the image of B(2, 3).", "a": "(3, −2); B' = (5, 1)" }
+      ],
+      "tip": "For a rotation, always state the centre, angle and direction. Students leave out the direction. For a translation, check the signs on the vector."
+    },
+    "Averages and charts": {
+      "summary": "An average gives one value that represents a whole set of data. You will find the mean, median, mode and range and draw pie charts.",
+      "sections": [
+        {
+          "h": "Mean, median, mode and range",
+          "body": [
+            "**Mean** = total ÷ number of values. **Mode** = most common value. **Range** = largest − smallest.",
+            "**Median** = the middle value when the data is in order. If there are two middle values, find the number halfway between them.",
+            "Always put the data in order before finding the median."
+          ],
+          "formulas": ["Mean = sum of values ÷ number of values", "Range = largest − smallest"]
+        },
+        {
+          "h": "Pie charts",
+          "body": [
+            "A pie chart shows how a total is shared. The angles add up to 360°.",
+            "Angle = (frequency ÷ total) × 360°.",
+            "To find the frequency from an angle, divide the angle by 360° and multiply by the total."
+          ],
+          "formulas": ["Angle = frequency/total × 360°"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the mean, median, mode and range of 5, 8, 3, 8, 6, 8, 4.",
+          "steps": [
+            "In order: 3, 4, 5, 6, 8, 8, 8. The sum is 42.",
+            "Mean = 42 ÷ 7 = 6. Median = middle (4th) value = 6.",
+            "Mode = 8 (it appears 3 times). Range = 8 − 3 = 5."
+          ],
+          "answer": "Mean 6, median 6, mode 8, range 5"
+        },
+        {
+          "q": "36 pupils travel to school: 18 by bus, 6 by car and 12 on foot. Find the angles for a pie chart.",
+          "steps": [
+            "360° ÷ 36 = 10° for each pupil.",
+            "Bus: 18 × 10 = 180°. Car: 6 × 10 = 60°. Foot: 12 × 10 = 120°.",
+            "Check: 180 + 60 + 120 = 360."
+          ],
+          "answer": "Bus 180°, car 60°, foot 120°"
+        }
+      ],
+      "practice": [
+        { "q": "Find the mode and the range of 4, 7, 4, 9, 2.", "a": "Mode 4, range 7" },
+        { "q": "Find the median of 2, 4, 6, 10.", "a": "5" },
+        { "q": "In a survey of 60 people, 15 choose tea. What angle is tea on a pie chart?", "a": "90°" },
+        { "q": "The mean of five numbers is 8. Four of them are 6, 7, 9 and 10. Find the fifth.", "a": "8" }
+      ],
+      "tip": "Write the data in order before finding the median. For an even number of values, the median is halfway between the two middle ones. In the median question that is 5, not 4 or 6."
+    },
+    "Introduction to probability": {
+      "summary": "Probability measures how likely something is, from 0 to 1. For equally likely outcomes it is a simple fraction, and you can use it to predict results.",
+      "sections": [
+        {
+          "h": "The probability scale",
+          "body": [
+            "Probability goes from 0 (impossible) to 1 (certain). It can be written as a fraction, decimal or percentage.",
+            "Something that is as likely as not has probability 1/2.",
+            "Probabilities are never negative and never more than 1."
+          ]
+        },
+        {
+          "h": "Equally likely outcomes",
+          "body": [
+            "If all outcomes are equally likely, P(event) = number of favourable outcomes ÷ total number of outcomes.",
+            "The probability that an event does **not** happen is 1 minus the probability that it does.",
+            "The probabilities of all the outcomes add up to 1."
+          ],
+          "formulas": ["P = favourable outcomes/total outcomes", "P(not A) = 1 − P(A)"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A bag has 3 red, 5 blue and 2 green counters. One is taken without looking. Find P(blue) and P(not red).",
+          "steps": [
+            "Total counters = 3 + 5 + 2 = 10.",
+            "P(blue) = 5/10 = 1/2.",
+            "P(not red) = 1 − 3/10 = 7/10."
+          ],
+          "answer": "P(blue) = 1/2, P(not red) = 7/10"
+        },
+        {
+          "q": "A fair six-sided dice is rolled. Find P(a number greater than 4) and P(not a 6).",
+          "steps": [
+            "Numbers greater than 4: 5 and 6, so 2 outcomes out of 6.",
+            "P(greater than 4) = 2/6 = 1/3.",
+            "P(not a 6) = 1 − 1/6 = 5/6."
+          ],
+          "answer": "1/3 and 5/6"
+        }
+      ],
+      "practice": [
+        { "q": "What is the probability of an impossible event?", "a": "0" },
+        { "q": "A fair dice is rolled. Find the probability of a 3.", "a": "1/6" },
+        { "q": "A spinner has 8 equal sections numbered 1 to 8. Find P(a prime number).", "a": "1/2" },
+        { "q": "A box has 20 counters: 5 red, 8 yellow and the rest green. Find P(green) and P(not green).", "a": "7/20 and 13/20" }
+      ],
+      "tip": "A probability must be between 0 and 1. If you get 3/2 you have put the total on top. Count all the outcomes, not just the ones you want."
+    }
+  }
+}

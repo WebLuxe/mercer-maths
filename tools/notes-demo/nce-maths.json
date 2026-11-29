@@ -1,0 +1,1116 @@
+{
+  "course": "nce-maths",
+  "chapters": {
+    "Integers and real numbers": {
+      "summary": "Numbers can be positive or negative, rational or irrational. This chapter covers working with directed numbers and the BIDMAS order of operations, which every later topic depends on.",
+      "sections": [
+        {
+          "h": "Directed numbers",
+          "body": [
+            "A **directed number** has a sign. Negative numbers lie to the left of zero on the number line.",
+            "Adding a negative is the same as subtracting: 5 + (−3) = 2. Subtracting a negative is the same as adding: 5 − (−3) = 8.",
+            "Multiplying or dividing: same signs give a positive answer, different signs give a negative answer."
+          ],
+          "formulas": ["(−) × (−) = (+)", "(−) × (+) = (−)", "a − (−b) = a + b"]
+        },
+        {
+          "h": "Rational and irrational numbers",
+          "body": [
+            "A **rational number** can be written as a fraction of two integers, e.g. 3/4, 0.5, −7. Its decimal ends or repeats.",
+            "An **irrational number** cannot. Its decimal never ends and never repeats, e.g. π and √2.",
+            "√n is rational only when n is a perfect square: √16 = 4 is rational, √15 is irrational. Together they make the real numbers."
+          ]
+        },
+        {
+          "h": "Order of operations",
+          "body": [
+            "Work in the order BIDMAS: Brackets, Indices, Division and Multiplication, then Addition and Subtraction.",
+            "Division and multiplication have equal rank: work left to right. Do the same for addition and subtraction.",
+            "Write each step on a new line and change only one operation at a time."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Calculate −3 − (−7) + 2 × (−4).",
+          "steps": [
+            "Do the multiplication first: 2 × (−4) = −8.",
+            "Remove the double negative: −3 − (−7) = −3 + 7.",
+            "So the sum is −3 + 7 − 8.",
+            "−3 + 7 = 4, then 4 − 8 = −4."
+          ],
+          "answer": "−4"
+        },
+        {
+          "q": "Calculate 2 + 3 × (8 − 4)² ÷ 6.",
+          "steps": [
+            "Brackets: 8 − 4 = 4.",
+            "Indices: 4² = 16.",
+            "Multiply and divide left to right: 3 × 16 = 48, then 48 ÷ 6 = 8.",
+            "Add: 2 + 8 = 10."
+          ],
+          "answer": "10"
+        }
+      ],
+      "practice": [
+        { "q": "Calculate −5 + 8.", "a": "3" },
+        { "q": "Calculate (−6) × (−3).", "a": "18" },
+        { "q": "Which of √9, √10, 0.5 and π are irrational?", "a": "√10 and π" },
+        { "q": "Calculate 20 − 4 × (7 − 5)² ÷ 8 + (−3).", "a": "15" }
+      ],
+      "tip": "Students write 5 − (−3) = 2. A minus in front of a negative becomes plus, so the answer is 8. Show the sign change as its own line of working."
+    },
+    "Fractions, decimals and percentages": {
+      "summary": "Fractions, decimals and percentages are three ways to write the same number. You need to move between them quickly and use percentages to describe a change in price or quantity.",
+      "sections": [
+        {
+          "h": "Converting between forms",
+          "body": [
+            "Fraction to decimal: divide the top by the bottom. 3/8 = 3 ÷ 8 = 0.375.",
+            "Decimal to percentage: multiply by 100. 0.375 = 37.5%. Percentage to fraction: put over 100 and simplify, so 45% = 45/100 = 9/20."
+          ]
+        },
+        {
+          "h": "Recurring decimals",
+          "body": [
+            "A recurring decimal has a digit or block of digits that repeats for ever, e.g. 0.3333… or 0.4545…",
+            "To change one to a fraction, let x equal the decimal. Multiply by 10, 100, … so the repeating part lines up, then subtract.",
+            "One repeating digit: multiply by 10. Two repeating digits: multiply by 100."
+          ],
+          "formulas": ["0.333… = 1/3", "0.666… = 2/3"]
+        },
+        {
+          "h": "Percentage change",
+          "body": [
+            "Percentage change = (change ÷ original) × 100. Always divide by the **original** value.",
+            "To increase by 20%, multiply by 1.2. To decrease by 15%, multiply by 0.85.",
+            "To find the original after a percentage change, divide by the multiplier."
+          ],
+          "formulas": ["% change = (change/original) × 100"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Write 0.3636… as a fraction in its simplest form.",
+          "steps": [
+            "Let x = 0.3636…",
+            "Two digits repeat, so 100x = 36.3636…",
+            "Subtract: 100x − x = 36, so 99x = 36.",
+            "x = 36/99. Divide top and bottom by 9: 4/11."
+          ],
+          "answer": "4/11"
+        },
+        {
+          "q": "The price of a bag rises from Rs 800 to Rs 920. Find the percentage increase.",
+          "steps": [
+            "Change = 920 − 800 = Rs 120.",
+            "Divide by the original: 120/800 = 0.15.",
+            "Multiply by 100: 0.15 × 100 = 15%."
+          ],
+          "answer": "15% increase"
+        }
+      ],
+      "practice": [
+        { "q": "Write 3/8 as a decimal.", "a": "0.375" },
+        { "q": "Write 45% as a fraction in its simplest form.", "a": "9/20" },
+        { "q": "Write 0.4545… as a fraction in its simplest form.", "a": "5/11" },
+        { "q": "After a 20% increase, a price is Rs 600. What was the original price?", "a": "Rs 500" }
+      ],
+      "tip": "For a percentage change, divide by the original value, not the new one. Rs 800 to Rs 920 is 15%, not 120/920."
+    },
+    "Ratio, rate and proportion": {
+      "summary": "Ratio compares quantities, rate compares different units such as distance and time, and proportion links two quantities that change together. You meet all three in shopping, travel and sharing problems.",
+      "sections": [
+        {
+          "h": "Sharing in a ratio",
+          "body": [
+            "Add the parts to get the total number of parts. Divide the amount by that total to find the value of one part.",
+            "Multiply one part by each share. Check that the shares add back to the amount.",
+            "Simplify a ratio by dividing both sides by the same number: 18 : 24 = 3 : 4."
+          ]
+        },
+        {
+          "h": "Speed and other rates",
+          "body": [
+            "Speed = distance ÷ time. Keep units consistent: km with hours gives km/h.",
+            "Convert minutes to hours by dividing by 60: 45 minutes = 0.75 h. At 72 km/h for 45 minutes you travel 54 km.",
+            "Average speed = total distance ÷ total time, not the average of two speeds."
+          ],
+          "formulas": ["speed = distance/time", "distance = speed × time", "time = distance/speed"]
+        },
+        {
+          "h": "Direct proportion",
+          "body": [
+            "Two quantities are in **direct proportion** if one doubles when the other doubles.",
+            "Use the unitary method: find the value of one item, then multiply.",
+            "5 pens cost Rs 60, so 1 pen costs Rs 12 and 8 pens cost Rs 96."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Share Rs 840 between Anil, Bina and Chen in the ratio 2 : 3 : 2.",
+          "steps": [
+            "Total parts: 2 + 3 + 2 = 7.",
+            "One part: 840 ÷ 7 = Rs 120.",
+            "Anil: 2 × 120 = 240. Bina: 3 × 120 = 360. Chen: 2 × 120 = 240.",
+            "Check: 240 + 360 + 240 = 840."
+          ],
+          "answer": "Rs 240, Rs 360 and Rs 240"
+        },
+        {
+          "q": "A car travels 150 km in 2 hours 30 minutes. Find its average speed.",
+          "steps": [
+            "Change the time to hours: 2 h 30 min = 2.5 h.",
+            "Speed = distance ÷ time = 150 ÷ 2.5.",
+            "150 ÷ 2.5 = 60."
+          ],
+          "answer": "60 km/h"
+        }
+      ],
+      "practice": [
+        { "q": "Simplify the ratio 18 : 24.", "a": "3 : 4" },
+        { "q": "5 pens cost Rs 60. Find the cost of 8 pens.", "a": "Rs 96" },
+        { "q": "Share Rs 500 in the ratio 2 : 3.", "a": "Rs 200 and Rs 300" },
+        { "q": "A cyclist rides 1 hour at 60 km/h, then 2 hours at 90 km/h. Find the average speed.", "a": "80 km/h" }
+      ],
+      "tip": "Average speed is total distance divided by total time. Averaging 60 and 90 to get 75 loses the marks."
+    },
+    "Indices and standard form": {
+      "summary": "Indices are a short way to write repeated multiplication. Standard form uses them to write very large or very small numbers neatly. Both are used in science and in later algebra.",
+      "sections": [
+        {
+          "h": "Laws of indices",
+          "body": [
+            "Multiply with the same base: add the powers. Divide: subtract the powers.",
+            "Power of a power: multiply the powers. A power applies to every factor inside the bracket.",
+            "These laws only work when the bases are the same."
+          ],
+          "formulas": ["a^{m} × a^{n} = a^{m+n}", "a^{m} ÷ a^{n} = a^{m−n}", "(a^{m})^{n} = a^{mn}"]
+        },
+        {
+          "h": "Zero and negative indices",
+          "body": [
+            "Any non-zero number to the power 0 is 1: 7^{0} = 1.",
+            "A negative power means a reciprocal: 2^{−3} = 1/2^{3} = 1/8.",
+            "A negative index does not make the answer negative."
+          ],
+          "formulas": ["a^{0} = 1", "a^{−n} = 1/a^{n}"]
+        },
+        {
+          "h": "Standard form",
+          "body": [
+            "**Standard form** is A × 10^{n} where 1 ≤ A < 10 and n is an integer.",
+            "Large numbers have positive n: 45 000 000 = 4.5 × 10^{7}. Small numbers have negative n: 0.00072 = 7.2 × 10^{−4}.",
+            "To multiply, multiply the numbers and add the powers. Then put the answer back in standard form."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Simplify (2x³)² × x^{−4}.",
+          "steps": [
+            "Square both factors in the bracket: (2x³)² = 4x⁶.",
+            "Now multiply by x^{−4}: 4x⁶ × x^{−4}.",
+            "Add the powers of x: 6 + (−4) = 2."
+          ],
+          "answer": "4x²"
+        },
+        {
+          "q": "Calculate (6 × 10⁵) × (4 × 10³). Give your answer in standard form.",
+          "steps": [
+            "Multiply the numbers: 6 × 4 = 24.",
+            "Add the powers of 10: 10⁵ × 10³ = 10⁸.",
+            "That gives 24 × 10⁸, but 24 is not between 1 and 10.",
+            "24 × 10⁸ = 2.4 × 10 × 10⁸ = 2.4 × 10⁹."
+          ],
+          "answer": "2.4 × 10⁹"
+        }
+      ],
+      "practice": [
+        { "q": "Work out 5⁴ ÷ 5².", "a": "25" },
+        { "q": "Work out 3⁰ + 2^{−2}.", "a": "5/4" },
+        { "q": "Write 0.00072 in standard form.", "a": "7.2 × 10^{−4}" },
+        { "q": "Calculate (3 × 10⁸) ÷ (6 × 10³) in standard form.", "a": "5 × 10⁴" }
+      ],
+      "tip": "A standard form answer such as 24 × 10⁸ loses a mark. The number part must be at least 1 and less than 10, so adjust the power."
+    },
+    "Approximation and estimation": {
+      "summary": "Rounding gives a number that is close enough and easier to use. Estimating lets you check that a calculator answer is sensible. Both skills are tested in almost every paper.",
+      "sections": [
+        {
+          "h": "Decimal places and significant figures",
+          "body": [
+            "For decimal places, count digits after the decimal point. Look at the next digit: 5 or more rounds up, 4 or less leaves it.",
+            "For **significant figures**, start counting at the first non-zero digit. 0.0682 to 2 s.f. is 0.068.",
+            "Zeros at the start do not count. Keep placeholder zeros in large numbers: 4 862 to 2 s.f. is 4 900."
+          ]
+        },
+        {
+          "h": "Estimating calculations",
+          "body": [
+            "Round each number to 1 significant figure, then calculate.",
+            "Choose rounded values that make the working easy: 19.8 → 20 and 4.1 → 4.",
+            "State that your answer is an estimate and use ≈, not =."
+          ],
+          "formulas": ["19.8 × 4.1 ≈ 20 × 4 = 80"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Write 3.0472 (a) to 3 decimal places, (b) to 3 significant figures.",
+          "steps": [
+            "(a) Third decimal place is 7. The next digit is 2, so it stays: 3.047.",
+            "(b) The first significant figure is 3. Count three digits: 3, 0, 4.",
+            "The next digit is 7, so round the 4 up to 5: 3.05."
+          ],
+          "answer": "(a) 3.047  (b) 3.05"
+        },
+        {
+          "q": "Estimate (4.9 × 61) ÷ 0.21 by rounding each number to 1 significant figure.",
+          "steps": [
+            "4.9 → 5, 61 → 60, 0.21 → 0.2.",
+            "Numerator: 5 × 60 = 300.",
+            "300 ÷ 0.2 = 1500.",
+            "Check: the exact value is about 1423, so 1500 is sensible."
+          ],
+          "answer": "≈ 1500"
+        }
+      ],
+      "practice": [
+        { "q": "Write 2.678 to 1 decimal place.", "a": "2.7" },
+        { "q": "Write 0.0682 to 2 significant figures.", "a": "0.068" },
+        { "q": "Estimate 19.8 × 4.1.", "a": "≈ 80" },
+        { "q": "Estimate (7.8 × 29.6) ÷ 0.52 by rounding to 1 s.f.", "a": "≈ 480" }
+      ],
+      "tip": "Students count decimal places when asked for significant figures. In 0.0682 the leading zeros do not count, so 2 s.f. is 0.068."
+    },
+    "Consumer arithmetic": {
+      "summary": "Everyday money questions: profit and loss, interest on savings and loans, VAT, discounts and paying by instalments. Percentage multipliers make each one quick and accurate.",
+      "sections": [
+        {
+          "h": "Profit and loss",
+          "body": [
+            "Profit = selling price − cost price. If this is negative, it is a loss.",
+            "Percentage profit = (profit ÷ cost price) × 100. Divide by the **cost price**.",
+            "Bought for Rs 600 and sold for Rs 450: loss Rs 150, so the loss is 150/600 × 100 = 25%."
+          ],
+          "formulas": ["% profit = (profit/cost price) × 100"]
+        },
+        {
+          "h": "Simple and compound interest",
+          "body": [
+            "**Simple interest** is the same every year: I = PRT/100 where P is the money, R the yearly rate (%) and T the years.",
+            "**Compound interest**: each year's interest is added, so the next year earns interest on more.",
+            "Compound amount = P × (1 + R/100)^{T}. Interest = amount − P."
+          ],
+          "formulas": ["I = PRT/100", "A = P(1 + R/100)^{T}"]
+        },
+        {
+          "h": "VAT, discount and hire purchase",
+          "body": [
+            "VAT in Mauritius is 15%. Add VAT by multiplying by 1.15. A 10% discount means multiply by 0.9.",
+            "When there are two steps, apply them in the order given and use the new amount each time.",
+            "Hire purchase total = deposit + all instalments. Compare it with the cash price to find the extra cost."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Rs 5 000 is invested at 10% compound interest for 2 years. Find the interest earned.",
+          "steps": [
+            "Multiplier for 10% growth: 1.1.",
+            "Amount = 5000 × 1.1² = 5000 × 1.21 = 6050.",
+            "Interest = 6050 − 5000 = Rs 1050.",
+            "Check: simple interest would be Rs 1000, so compound is a little more."
+          ],
+          "answer": "Rs 1050"
+        },
+        {
+          "q": "A phone costs Rs 12 000. It is reduced by 10%, then 15% VAT is added. Find the final price.",
+          "steps": [
+            "After the discount: 12 000 × 0.9 = Rs 10 800.",
+            "Add VAT: 10 800 × 1.15.",
+            "10 800 × 1.15 = 10 800 + 1 620 = 12 420."
+          ],
+          "answer": "Rs 12 420"
+        }
+      ],
+      "practice": [
+        { "q": "Find the simple interest on Rs 4 000 at 5% a year for 3 years.", "a": "Rs 600" },
+        { "q": "Add 15% VAT to a price of Rs 800.", "a": "Rs 920" },
+        { "q": "A shirt bought for Rs 600 is sold for Rs 450. Find the percentage loss.", "a": "25%" },
+        { "q": "A fridge has a cash price of Rs 8 000. Hire purchase: Rs 3 000 deposit and 12 payments of Rs 500. How much extra?", "a": "Rs 1 000" }
+      ],
+      "tip": "Percentage profit or loss is worked out on the cost price. Dividing by the selling price is the usual lost mark."
+    },
+    "Algebraic expressions": {
+      "summary": "Algebra uses letters for numbers. You must expand brackets, factorise, and substitute values without sign errors. These skills are used in every later algebra chapter.",
+      "sections": [
+        {
+          "h": "Expanding brackets",
+          "body": [
+            "Multiply every term inside the bracket by the term outside: 3(x + 4) = 3x + 12.",
+            "A minus sign outside changes the sign of every term inside: −2(x − 5) = −2x + 10.",
+            "For two brackets, multiply each term in the first by each term in the second, then collect like terms."
+          ],
+          "formulas": ["a(b + c) = ab + ac", "(x + a)(x + b) = x² + (a + b)x + ab"]
+        },
+        {
+          "h": "Factorising common terms",
+          "body": [
+            "Factorising is the reverse of expanding. Find the largest number and the highest powers of letters that divide every term.",
+            "Take them outside a bracket and write what is left inside: 5x + 15 = 5(x + 3).",
+            "Check by expanding your answer. You should get the original expression."
+          ]
+        },
+        {
+          "h": "Substitution",
+          "body": [
+            "Replace each letter by its value, putting negative values in brackets.",
+            "Follow BIDMAS. Square the number first, then multiply.",
+            "If x = −2, then 3x² − x = 3(−2)² − (−2) = 12 + 2 = 14."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Expand and simplify 3(x + 4) − 2(x − 5).",
+          "steps": [
+            "Expand the first bracket: 3x + 12.",
+            "Expand the second: −2 × x = −2x and −2 × (−5) = +10.",
+            "Collect like terms: 3x − 2x = x and 12 + 10 = 22."
+          ],
+          "answer": "x + 22"
+        },
+        {
+          "q": "Factorise fully 12x²y − 18xy².",
+          "steps": [
+            "Largest number dividing 12 and 18 is 6.",
+            "Both terms contain x and y, so 6xy comes out.",
+            "12x²y ÷ 6xy = 2x and 18xy² ÷ 6xy = 3y.",
+            "Check: 6xy × 2x = 12x²y and 6xy × 3y = 18xy²."
+          ],
+          "answer": "6xy(2x − 3y)"
+        }
+      ],
+      "practice": [
+        { "q": "Expand (x + 3)(x + 2).", "a": "x² + 5x + 6" },
+        { "q": "Factorise 5x + 15.", "a": "5(x + 3)" },
+        { "q": "Find 3x² − x when x = −2.", "a": "14" },
+        { "q": "Factorise fully 8a²b − 12ab.", "a": "4ab(2a − 3)" }
+      ],
+      "tip": "Factorise fully means no common factor is left inside the bracket. 12x²y − 18xy² = 2(6x²y − 9xy²) is only half done."
+    },
+    "Linear equations and inequalities": {
+      "summary": "An equation has one unknown that you find by doing the same to both sides. An inequality is solved the same way, with one special rule for negatives. Word problems turn into equations.",
+      "sections": [
+        {
+          "h": "Solving linear equations",
+          "body": [
+            "Do the same operation to both sides. Undo addition and subtraction first, then multiplication and division.",
+            "With brackets, expand first. With the letter on both sides, collect the x terms on one side.",
+            "Always check by substituting your answer into the original equation."
+          ]
+        },
+        {
+          "h": "Forming equations",
+          "body": [
+            "Let a letter stand for the unknown. Write each fact in the question as an equation.",
+            "Example: a rectangle has length (x + 3) cm and width x cm. Perimeter 26 cm gives 2(x + 3) + 2x = 26.",
+            "Solve, then answer the question asked. Do not stop at x if it asks for an area."
+          ]
+        },
+        {
+          "h": "Inequalities on a number line",
+          "body": [
+            "Solve like an equation, but **reverse the inequality sign** when you multiply or divide by a negative number.",
+            "On a number line, a filled circle means the number is included (≤ or ≥). An open circle means it is not (< or >).",
+            "Draw an arrow in the direction of the values that work."
+          ],
+          "formulas": ["−2x < 6  ⇒  x > −3"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Solve 3(2x − 1) = 2x + 9.",
+          "steps": [
+            "Expand: 6x − 3 = 2x + 9.",
+            "Subtract 2x from both sides: 4x − 3 = 9.",
+            "Add 3: 4x = 12, so x = 3.",
+            "Check: left side 3 × 5 = 15, right side 6 + 9 = 15."
+          ],
+          "answer": "x = 3"
+        },
+        {
+          "q": "Solve 5 − 2x < 11 and describe the answer on a number line.",
+          "steps": [
+            "Subtract 5 from both sides: −2x < 6.",
+            "Divide by −2 and reverse the sign: x > −3.",
+            "Check with x = 0: 5 − 0 = 5, and 5 < 11 is true.",
+            "Open circle at −3, arrow pointing right."
+          ],
+          "answer": "x > −3"
+        }
+      ],
+      "practice": [
+        { "q": "Solve 4x − 5 = 11.", "a": "x = 4" },
+        { "q": "I think of a number, double it and add 7. The result is 25. Find the number.", "a": "9" },
+        { "q": "A rectangle has width x cm and length (x + 3) cm. Its perimeter is 26 cm. Find x.", "a": "x = 5" },
+        { "q": "Solve 2x + 3 ≤ 3x − 4.", "a": "x ≥ 7" }
+      ],
+      "tip": "When you divide or multiply an inequality by a negative number, the sign flips. Test one value from your answer to be sure."
+    },
+    "Simultaneous equations": {
+      "summary": "Two unknowns need two equations. You solve them by removing one unknown with elimination or substitution, then find the other. Many word problems are solved this way.",
+      "sections": [
+        {
+          "h": "Elimination",
+          "body": [
+            "Make the coefficients of one letter equal in size. Multiply an equation if you need to.",
+            "If the signs are the same, subtract the equations. If the signs are different, add them.",
+            "Solve for the first letter, substitute into an equation to find the second, then check in the other equation."
+          ]
+        },
+        {
+          "h": "Substitution",
+          "body": [
+            "Use this when one equation already has a letter as the subject, e.g. y = 2x.",
+            "Replace that letter in the other equation. You now have an equation with one unknown.",
+            "Solve it, then substitute back to find the second unknown."
+          ]
+        },
+        {
+          "h": "Word problems",
+          "body": [
+            "Choose a letter for each unknown, e.g. p for the price of a pen and r for a ruler.",
+            "Write one equation for each fact in the question.",
+            "Solve, then give the answer with units, such as rupees."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Solve 2x + y = 11 and x − y = 1.",
+          "steps": [
+            "The y terms are +y and −y, so add the equations.",
+            "3x = 12, so x = 4.",
+            "Substitute into x − y = 1: 4 − y = 1, so y = 3.",
+            "Check in 2x + y: 8 + 3 = 11."
+          ],
+          "answer": "x = 4, y = 3"
+        },
+        {
+          "q": "3 pens and 2 rulers cost Rs 70. 1 pen and 1 ruler cost Rs 30. Find the price of a pen.",
+          "steps": [
+            "Let p = pen, r = ruler. Then 3p + 2r = 70 and p + r = 30.",
+            "From the second: r = 30 − p.",
+            "Substitute: 3p + 2(30 − p) = 70, so p + 60 = 70.",
+            "p = 10, then r = 20. Check: 30 + 40 = 70."
+          ],
+          "answer": "A pen costs Rs 10"
+        }
+      ],
+      "practice": [
+        { "q": "Solve x + y = 10 and x − y = 4.", "a": "x = 7, y = 3" },
+        { "q": "Solve y = 2x and x + y = 12.", "a": "x = 4, y = 8" },
+        { "q": "Solve 3x + 2y = 16 and x + 2y = 8.", "a": "x = 4, y = 2" },
+        { "q": "Solve 2x + 3y = 12 and 3x − 2y = 5.", "a": "x = 3, y = 2" }
+      ],
+      "tip": "After finding both values, substitute them into the equation you did not use. It takes ten seconds and catches most slips."
+    },
+    "Sequences and patterns": {
+      "summary": "A sequence is a list of numbers that follows a rule. You describe it term by term, or with a formula for the nth term that lets you jump to any position.",
+      "sections": [
+        {
+          "h": "Term-to-term rules",
+          "body": [
+            "A **term-to-term rule** tells you how to get the next term from the one before.",
+            "Add the same number each time: arithmetic sequence, e.g. 5, 8, 11, 14 (add 3). Multiply each time: e.g. 2, 6, 18, 54 (× 3).",
+            "State the rule and use it to continue the sequence."
+          ]
+        },
+        {
+          "h": "The nth term",
+          "body": [
+            "For a sequence with a common difference d, the nth term is dn + c.",
+            "Find d, then work out c by comparing dn with the first term.",
+            "For 5, 8, 11, 14: d = 3, so 3n gives 3, 6, 9, 12. Add 2 to get the terms, so nth term = 3n + 2."
+          ],
+          "formulas": ["nth term = dn + c"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the nth term of 5, 8, 11, 14, … and the 20th term.",
+          "steps": [
+            "Common difference d = 3, so start with 3n.",
+            "3n gives 3, 6, 9, 12. The sequence is 2 more each time.",
+            "nth term = 3n + 2. Check n = 1: 3 + 2 = 5.",
+            "20th term: 3 × 20 + 2 = 62."
+          ],
+          "answer": "3n + 2; 20th term is 62"
+        },
+        {
+          "q": "The nth term of a sequence is 5n + 2. Which term equals 87?",
+          "steps": [
+            "Set 5n + 2 = 87.",
+            "Subtract 2: 5n = 85.",
+            "Divide by 5: n = 17.",
+            "Check: 5 × 17 + 2 = 87."
+          ],
+          "answer": "The 17th term"
+        }
+      ],
+      "practice": [
+        { "q": "Write the next two terms of 2, 6, 18, 54.", "a": "162, 486" },
+        { "q": "Write the first three terms of the sequence with nth term 6n − 1.", "a": "5, 11, 17" },
+        { "q": "Find the nth term of 9, 13, 17, 21.", "a": "4n + 5" },
+        { "q": "Is 50 a term of the sequence with nth term 3n + 1? Explain.", "a": "No. 3n = 49 gives n = 16.33, not whole" }
+      ],
+      "tip": "Test your nth term formula with n = 1 and n = 2. If both match the sequence, it is almost certainly right."
+    },
+    "Sets": {
+      "summary": "A set is a collection of items. You use set notation and Venn diagrams to sort numbers or people into groups and to count how many belong to each group.",
+      "sections": [
+        {
+          "h": "Set notation",
+          "body": [
+            "Use curly brackets: A = {2, 4, 6}. The symbol ∈ means is a member of, so 4 ∈ A. n(A) is the number of elements, so n(A) = 3.",
+            "The **universal set** ξ contains everything being considered. The **empty set** ∅ has no elements.",
+            "A′ (the **complement** of A) is everything in ξ that is not in A."
+          ]
+        },
+        {
+          "h": "Venn diagrams",
+          "body": [
+            "A rectangle shows ξ and overlapping circles show the sets.",
+            "Fill in the overlap (both sets) first, then the rest of each circle, then outside the circles.",
+            "Check that all the numbers add up to the total."
+          ]
+        },
+        {
+          "h": "Union, intersection and complement",
+          "body": [
+            "**Union** A ∪ B: in A or B or both. **Intersection** A ∩ B: in both A and B.",
+            "Counting rule: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Subtracting stops the overlap being counted twice.",
+            "Elements outside both circles are in (A ∪ B)′."
+          ],
+          "formulas": ["n(A ∪ B) = n(A) + n(B) − n(A ∩ B)"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8}. List A ∩ B and A ∪ B, and find n(A ∪ B).",
+          "steps": [
+            "A ∩ B: numbers in both lists, which is {2, 4, 6}.",
+            "A ∪ B: every number in either list, listed once: {1, 2, 3, 4, 5, 6, 8}.",
+            "Count: n(A ∪ B) = 7.",
+            "Check: 6 + 4 − 3 = 7."
+          ],
+          "answer": "A ∩ B = {2, 4, 6}; A ∪ B = {1, 2, 3, 4, 5, 6, 8}; 7"
+        },
+        {
+          "q": "Of 30 students, 18 play football, 12 play basketball and 5 play both. How many play neither?",
+          "steps": [
+            "Play at least one: 18 + 12 − 5 = 25.",
+            "Neither: 30 − 25 = 5.",
+            "Check with a Venn diagram: only football 13, both 5, only basketball 7, which makes 25."
+          ],
+          "answer": "5 students"
+        }
+      ],
+      "practice": [
+        { "q": "A = {2, 4, 6}. Write n(A).", "a": "3" },
+        { "q": "ξ = {1, 2, …, 8}, A = {1, 2, 3}, B = {3, 4, 5}. List (A ∪ B)′.", "a": "{6, 7, 8}" },
+        { "q": "ξ = {1, 2, …, 10} and A is the set of even numbers. List A′.", "a": "{1, 3, 5, 7, 9}" },
+        { "q": "In a class of 40, 25 like tea and 20 like coffee. Everyone likes at least one. How many like both?", "a": "5" }
+      ],
+      "tip": "Fill in a Venn diagram from the middle outwards. Students who start with the totals of each circle count the overlap twice."
+    },
+    "Linear graphs": {
+      "summary": "A linear graph is a straight line. You plot it from a table of values or read its gradient and intercept from y = mx + c. These ideas link algebra and geometry.",
+      "sections": [
+        {
+          "h": "Tables of values",
+          "body": [
+            "Choose at least three x-values, substitute each into the equation, and write the y-value.",
+            "For y = 2x − 1: x = −1, 0, 1, 2 gives y = −3, −1, 1, 3.",
+            "Plot the points and join them with a ruler. If one point is off the line, recheck it."
+          ]
+        },
+        {
+          "h": "Gradient and intercept",
+          "body": [
+            "The **gradient** measures steepness: change in y divided by change in x. Uphill left to right is positive, downhill is negative.",
+            "The **y-intercept** is where the line crosses the y-axis (x = 0). The x-intercept is where it crosses the x-axis (y = 0).",
+            "Parallel lines have the same gradient."
+          ],
+          "formulas": ["gradient = (y₂ − y₁)/(x₂ − x₁)"]
+        },
+        {
+          "h": "y = mx + c",
+          "body": [
+            "In y = mx + c, **m** is the gradient and **c** is the y-intercept.",
+            "To find the equation from a gradient and a point, put in the point to find c.",
+            "Rearrange first if needed: y = 4 − x is y = −x + 4, so m = −1 and c = 4."
+          ],
+          "formulas": ["y = mx + c"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A straight line passes through (1, 5) and (3, 11). Find its equation.",
+          "steps": [
+            "Gradient = (11 − 5)/(3 − 1) = 6/2 = 3.",
+            "So y = 3x + c. Substitute (1, 5): 5 = 3 + c, so c = 2.",
+            "Equation: y = 3x + 2.",
+            "Check (3, 11): 3 × 3 + 2 = 11."
+          ],
+          "answer": "y = 3x + 2"
+        },
+        {
+          "q": "For the line y = −2x + 6, find the gradient, the y-intercept and the x-intercept.",
+          "steps": [
+            "Compare with y = mx + c: gradient m = −2, y-intercept c = 6.",
+            "For the x-intercept, put y = 0: 0 = −2x + 6.",
+            "2x = 6, so x = 3."
+          ],
+          "answer": "Gradient −2; y-intercept 6; x-intercept 3"
+        }
+      ],
+      "practice": [
+        { "q": "Find y when x = 3 on the line y = 2x − 1.", "a": "5" },
+        { "q": "State the gradient and y-intercept of y = 4 − x.", "a": "Gradient −1; y-intercept 4" },
+        { "q": "Where does y = 2x − 6 cross the x-axis?", "a": "(3, 0)" },
+        { "q": "Find the equation of the line parallel to y = 2x + 1 that passes through (0, 5).", "a": "y = 2x + 5" }
+      ],
+      "tip": "Gradient is change in y over change in x, in that order. Subtract the coordinates in the same order on top and bottom."
+    },
+    "Angles and polygons": {
+      "summary": "Angle facts let you find unknown angles without measuring. They cover angles on parallel lines and the interior and exterior angles of polygons. Give a reason for every step.",
+      "sections": [
+        {
+          "h": "Angles on parallel lines",
+          "body": [
+            "Angles on a straight line add up to 180°. Angles round a point add up to 360°.",
+            "Corresponding angles are equal. Alternate angles are equal. Co-interior angles add up to 180°.",
+            "Example: if one angle between a transversal and a line is 65°, the co-interior angle on the other parallel line is 180° − 65° = 115°."
+          ]
+        },
+        {
+          "h": "Interior and exterior angles",
+          "body": [
+            "The interior angles of an n-sided polygon add up to (n − 2) × 180°. A pentagon gives 3 × 180° = 540°.",
+            "The exterior angles of any polygon add up to 360°.",
+            "In a regular polygon all sides and angles are equal, so each exterior angle = 360° ÷ n. Interior + exterior = 180°."
+          ],
+          "formulas": ["sum of interior angles = (n − 2) × 180°", "exterior angle = 360°/n"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Two parallel lines are cut by a transversal. An angle of 65° is made with the upper line. Find the co-interior angle on the lower line.",
+          "steps": [
+            "Co-interior angles lie between the parallel lines on the same side of the transversal.",
+            "They add up to 180°.",
+            "180° − 65° = 115°."
+          ],
+          "answer": "115°"
+        },
+        {
+          "q": "A regular polygon has 10 sides. Find each exterior angle, each interior angle and the sum of the interior angles.",
+          "steps": [
+            "Exterior angle = 360° ÷ 10 = 36°.",
+            "Interior angle = 180° − 36° = 144°.",
+            "Sum of interior angles = (10 − 2) × 180° = 1440°.",
+            "Check: 10 × 144° = 1440°."
+          ],
+          "answer": "Exterior 36°; interior 144°; sum 1440°"
+        }
+      ],
+      "practice": [
+        { "q": "Angles on a straight line are 110° and x. Find x.", "a": "70°" },
+        { "q": "Find the sum of the interior angles of a pentagon.", "a": "540°" },
+        { "q": "A regular polygon has exterior angle 40°. How many sides does it have?", "a": "9" },
+        { "q": "Each interior angle of a regular polygon is 150°. How many sides does it have?", "a": "12" }
+      ],
+      "tip": "For a regular polygon, find the exterior angle first. It is 360° ÷ n, and the interior angle is 180° minus it."
+    },
+    "Constructions and loci": {
+      "summary": "Constructions use a ruler and compasses to draw exact bisectors and triangles. A locus is the path of a point that follows a rule. Scale drawings turn real distances into lengths on paper.",
+      "sections": [
+        {
+          "h": "Bisectors",
+          "body": [
+            "To bisect an angle, draw an arc across both arms from the vertex. Draw two more arcs of equal radius from those points, and join the vertex to where they cross.",
+            "To bisect a line AB, use arcs of the same radius (more than half of AB) from A and B. Join the two crossing points.",
+            "The perpendicular bisector of AB is the locus of points equidistant from A and B. Bisecting an 80° angle gives two 40° angles."
+          ]
+        },
+        {
+          "h": "Constructing triangles",
+          "body": [
+            "Given three sides, draw one side, then arcs from each end with the other two lengths. Where the arcs cross is the third vertex.",
+            "A triangle exists only if the two shorter sides together are longer than the longest side.",
+            "Leave all construction arcs visible."
+          ]
+        },
+        {
+          "h": "Scale drawings",
+          "body": [
+            "A scale 1 : 50 000 means 1 cm on the map is 50 000 cm in real life.",
+            "To find the real length, multiply the map length by the scale number, then change units: 100 000 cm = 1 km.",
+            "To find a drawing length, divide the real length by the scale number."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "On a map with scale 1 : 50 000, two towns are 4 cm apart. Find the real distance in km.",
+          "steps": [
+            "Real distance = 4 × 50 000 = 200 000 cm.",
+            "Change to metres: 200 000 ÷ 100 = 2000 m.",
+            "Change to kilometres: 2000 ÷ 1000 = 2 km."
+          ],
+          "answer": "2 km"
+        },
+        {
+          "q": "Can a triangle with sides 3 cm, 4 cm and 8 cm be constructed? Explain.",
+          "steps": [
+            "Add the two shorter sides: 3 + 4 = 7 cm.",
+            "7 cm is less than the longest side, 8 cm.",
+            "The two arcs from the ends of the 8 cm side would not meet."
+          ],
+          "answer": "No. 3 + 4 < 8"
+        }
+      ],
+      "practice": [
+        { "q": "A map scale is 1 cm : 5 km. Two towns are 35 km apart. How far apart are they on the map?", "a": "7 cm" },
+        { "q": "A bisector is drawn through an angle of 80°. How big is each part?", "a": "40°" },
+        { "q": "Describe the locus of points equidistant from two fixed points A and B.", "a": "The perpendicular bisector of AB" },
+        { "q": "On a 1 : 25 000 map a path is 8 cm long. Find its real length in km.", "a": "2 km" }
+      ],
+      "tip": "Never rub out construction arcs. Examiners give the marks for them, and the exact answer depends on them."
+    },
+    "Pythagoras’ theorem": {
+      "summary": "In a right-angled triangle, the squares on the two shorter sides add up to the square on the longest side. This lets you find a missing length and solve real problems with right angles.",
+      "sections": [
+        {
+          "h": "Finding a side",
+          "body": [
+            "The **hypotenuse** is the longest side, opposite the right angle. Call it c.",
+            "To find the hypotenuse, add the squares of the other two sides and take the square root.",
+            "To find a shorter side, subtract: a² = c² − b². Subtract, do not add.",
+            "If a² + b² = c² for three sides, the triangle has a right angle."
+          ],
+          "formulas": ["a² + b² = c²"]
+        },
+        {
+          "h": "Problems in context",
+          "body": [
+            "Draw a right-angled triangle from the information. Ladders, diagonals and journeys north then east all make one.",
+            "Label the hypotenuse first, then decide whether to add or subtract.",
+            "Check the answer: the hypotenuse must be the longest side. Give units."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A right-angled triangle has shorter sides 6 cm and 8 cm. Find the hypotenuse.",
+          "steps": [
+            "c² = 6² + 8² = 36 + 64 = 100.",
+            "c = √100 = 10."
+          ],
+          "answer": "10 cm"
+        },
+        {
+          "q": "A 13 m ladder leans against a vertical wall. Its foot is 5 m from the wall. How high up the wall does it reach?",
+          "steps": [
+            "The ladder is the hypotenuse, so 13² = h² + 5².",
+            "h² = 169 − 25 = 144.",
+            "h = √144 = 12.",
+            "Check: 5² + 12² = 25 + 144 = 169 = 13²."
+          ],
+          "answer": "12 m"
+        }
+      ],
+      "practice": [
+        { "q": "Find the hypotenuse of a right-angled triangle with shorter sides 5 cm and 12 cm.", "a": "13 cm" },
+        { "q": "The hypotenuse is 17 cm and one side is 8 cm. Find the other side.", "a": "15 cm" },
+        { "q": "A triangle has sides 7 cm, 24 cm and 25 cm. Is it right-angled?", "a": "Yes: 49 + 576 = 625 = 25²" },
+        { "q": "A boat sails 12 km north and then 16 km east. How far is it from its start?", "a": "20 km" }
+      ],
+      "tip": "Looking for a shorter side, you subtract. A hypotenuse that comes out shorter than another side shows that you added when you should have subtracted."
+    },
+    "Congruence and similarity": {
+      "summary": "Congruent shapes are identical in size and shape. Similar shapes have the same shape but different size, with all lengths in the same ratio. The scale factor links their lengths, areas and volumes.",
+      "sections": [
+        {
+          "h": "Congruent triangles",
+          "body": [
+            "**Congruent** triangles match exactly. The tests are SSS (three sides), SAS (two sides and the angle between them), ASA (two angles and a side) and RHS (right angle, hypotenuse, a side).",
+            "Name the test you use and list the equal parts.",
+            "Triangles with three equal angles are similar but not necessarily congruent."
+          ]
+        },
+        {
+          "h": "Similar shapes and scale factors",
+          "body": [
+            "**Similar** shapes have equal angles and matching sides in the same ratio. The ratio is the scale factor k.",
+            "Scale factor = new length ÷ old length. Lengths multiply by k, areas multiply by k², volumes multiply by k³.",
+            "Match corresponding sides carefully before dividing."
+          ],
+          "formulas": ["length scale factor = k", "area scale factor = k²", "volume scale factor = k³"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Triangle ABC has sides 3, 4 and 5 cm. A similar triangle has shortest side 9 cm. Find its longest side.",
+          "steps": [
+            "Scale factor = 9 ÷ 3 = 3.",
+            "Longest side = 5 × 3 = 15 cm.",
+            "Check: the other side is 4 × 3 = 12 cm, and 9² + 12² = 225 = 15²."
+          ],
+          "answer": "15 cm"
+        },
+        {
+          "q": "Two similar shapes have scale factor 3. The smaller has area 12 cm². Find the area of the larger.",
+          "steps": [
+            "Areas scale by k² = 3² = 9.",
+            "Area = 12 × 9 = 108 cm².",
+            "Check: the area ratio 9 : 1 is more than the length ratio 3 : 1, as expected."
+          ],
+          "answer": "108 cm²"
+        }
+      ],
+      "practice": [
+        { "q": "ABC has sides 5, 6, 7 cm. PQR has sides 5, 6, 7 cm. Are they congruent? Give the test.", "a": "Yes, SSS" },
+        { "q": "A length of 4 cm becomes 10 cm in a similar shape. Find the scale factor.", "a": "2.5" },
+        { "q": "A photo 6 cm by 4 cm is enlarged so the longer side is 15 cm. Find the shorter side.", "a": "10 cm" },
+        { "q": "Two similar solids have lengths in the ratio 2 : 3. The smaller has volume 40 cm³. Find the larger volume.", "a": "135 cm³" }
+      ],
+      "tip": "Area scales by the scale factor squared and volume by the cube. Scale factor 2 means area ×4 and volume ×8, not ×2."
+    },
+    "Transformations": {
+      "summary": "A transformation moves or resizes a shape. Reflections, rotations and translations keep its size. An enlargement changes it. Describe each with full details to earn the marks.",
+      "sections": [
+        {
+          "h": "Reflection and rotation",
+          "body": [
+            "A **reflection** needs a mirror line. In the y-axis, (x, y) → (−x, y). In the x-axis, (x, y) → (x, −y).",
+            "A **rotation** needs a centre, an angle and a direction. About the origin, 90° anticlockwise: (x, y) → (−y, x). 180°: (x, y) → (−x, −y).",
+            "Reflections and rotations keep lengths and angles the same."
+          ]
+        },
+        {
+          "h": "Translation and enlargement",
+          "body": [
+            "A **translation** slides every point by a column vector (a, b): a to the right and b up. Negative values move left or down.",
+            "An **enlargement** needs a centre and a scale factor k. Each point moves to k times its distance from the centre. From the origin, (x, y) → (kx, ky).",
+            "If 0 < k < 1 the shape gets smaller."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Triangle ABC has A(1, 1), B(3, 1) and C(3, 2). Find the image when it is reflected in the y-axis.",
+          "steps": [
+            "In the y-axis, each point (x, y) goes to (−x, y).",
+            "A(1, 1) → (−1, 1).",
+            "B(3, 1) → (−3, 1).",
+            "C(3, 2) → (−3, 2)."
+          ],
+          "answer": "A′(−1, 1), B′(−3, 1), C′(−3, 2)"
+        },
+        {
+          "q": "Enlarge the points P(2, 1) and Q(4, 3) by scale factor 3, centre the origin.",
+          "steps": [
+            "Multiply each coordinate by 3.",
+            "P(2, 1) → (6, 3).",
+            "Q(4, 3) → (12, 9).",
+            "Check: PQ is √8 and P′Q′ is √72, which is 3 times as long."
+          ],
+          "answer": "P′(6, 3), Q′(12, 9)"
+        }
+      ],
+      "practice": [
+        { "q": "Translate (2, 5) by the column vector (3, −4). Find the image.", "a": "(5, 1)" },
+        { "q": "Rotate (3, 1) through 90° anticlockwise about the origin.", "a": "(−1, 3)" },
+        { "q": "Enlarge (3, −1) by scale factor 2, centre the origin.", "a": "(6, −2)" },
+        { "q": "A translation maps (1, 2) onto (4, 6). Write it as a column vector.", "a": "(3, 4)" }
+      ],
+      "tip": "To describe a transformation, name it and give all its details. A rotation needs centre, angle and direction. An enlargement needs centre and scale factor."
+    },
+    "Mensuration": {
+      "summary": "Mensuration is measuring shapes. You use formulas for the area of plane shapes and circles, and for the volume and surface area of prisms. Always check the units.",
+      "sections": [
+        {
+          "h": "Area of plane shapes",
+          "body": [
+            "Rectangle: length × width. Triangle: ½ × base × height. Parallelogram: base × height.",
+            "Trapezium: half the sum of the parallel sides times the height.",
+            "The height is the perpendicular distance, not the slanting side."
+          ],
+          "formulas": ["triangle: A = ½bh", "trapezium: A = ½(a + b)h"]
+        },
+        {
+          "h": "Circles",
+          "body": [
+            "The diameter is twice the radius. Circumference C = 2πr = πd. Area A = πr².",
+            "Leave answers in terms of π unless told to use 3.14 or a calculator. A circle of radius 7 cm has area 49π cm².",
+            "Area is in square units and circumference in length units."
+          ],
+          "formulas": ["C = 2πr", "A = πr²"]
+        },
+        {
+          "h": "Volume and surface area of prisms",
+          "body": [
+            "A **prism** has the same cross-section all the way along. Volume = area of cross-section × length.",
+            "Surface area = the area of all the faces added together.",
+            "Cuboid 5 × 4 × 3 cm: volume 60 cm³, surface area 2(20 + 15 + 12) = 94 cm²."
+          ],
+          "formulas": ["volume of prism = cross-section area × length"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A trapezium has parallel sides 6 cm and 10 cm, and height 4 cm. Find its area.",
+          "steps": [
+            "Add the parallel sides: 6 + 10 = 16.",
+            "Area = ½ × 16 × 4.",
+            "½ × 16 = 8, and 8 × 4 = 32."
+          ],
+          "answer": "32 cm²"
+        },
+        {
+          "q": "A triangular prism is 10 cm long. Its cross-section is a right-angled triangle with sides 3, 4 and 5 cm. Find its volume and surface area.",
+          "steps": [
+            "Cross-section area = ½ × 3 × 4 = 6 cm².",
+            "Volume = 6 × 10 = 60 cm³.",
+            "Two triangular ends: 2 × 6 = 12 cm².",
+            "Rectangles: (3 + 4 + 5) × 10 = 120 cm². Total 132 cm²."
+          ],
+          "answer": "Volume 60 cm³; surface area 132 cm²"
+        }
+      ],
+      "practice": [
+        { "q": "A triangle has base 10 cm and height 6 cm. Find its area.", "a": "30 cm²" },
+        { "q": "Find the area of a circle of radius 7 cm, in terms of π.", "a": "49π cm²" },
+        { "q": "Find the circumference of a circle of diameter 10 cm, in terms of π.", "a": "10π cm" },
+        { "q": "A cuboid measures 5 cm by 4 cm by 3 cm. Find its volume and total surface area.", "a": "60 cm³; 94 cm²" }
+      ],
+      "tip": "Check radius and diameter. If a question gives the diameter, halve it before using πr². Area answers need square units."
+    },
+    "Statistics": {
+      "summary": "Statistics collects data and summarises it. You present data in charts and tables, then use averages and the range to describe what is typical and how spread out it is.",
+      "sections": [
+        {
+          "h": "Collecting and presenting data",
+          "body": [
+            "Data can be collected by questionnaire, observation or experiment. Use tally charts and frequency tables to organise it.",
+            "Bar charts compare categories. Pie charts show shares: the angle is (frequency ÷ total) × 360°.",
+            "Example: 20 out of 60 students is 20/60 × 360° = 120°."
+          ]
+        },
+        {
+          "h": "Mean, median, mode and range",
+          "body": [
+            "**Mean** = total ÷ number of values. **Median** = middle value when in order; for an even count, the mean of the middle two.",
+            "**Mode** = most common value. **Range** = largest − smallest.",
+            "From a frequency table: mean = Σ(value × frequency) ÷ Σ(frequency)."
+          ],
+          "formulas": ["mean = total/number of values", "range = largest − smallest"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Find the mean, median, mode and range of 4, 6, 6, 7, 12.",
+          "steps": [
+            "Mean: (4 + 6 + 6 + 7 + 12) ÷ 5 = 35 ÷ 5 = 7.",
+            "Median: the middle of five ordered values is the 3rd, which is 6.",
+            "Mode: 6 appears twice, so the mode is 6.",
+            "Range: 12 − 4 = 8."
+          ],
+          "answer": "Mean 7, median 6, mode 6, range 8"
+        },
+        {
+          "q": "Scores 1, 2, 3, 4 have frequencies 2, 3, 4, 1. Find the mean score.",
+          "steps": [
+            "Multiply each score by its frequency: 2, 6, 12, 4.",
+            "Total = 2 + 6 + 12 + 4 = 24.",
+            "Number of values = 2 + 3 + 4 + 1 = 10.",
+            "Mean = 24 ÷ 10 = 2.4."
+          ],
+          "answer": "2.4"
+        }
+      ],
+      "practice": [
+        { "q": "Find the range of 5, 9, 2, 12.", "a": "10" },
+        { "q": "Find the median of 2, 4, 6, 10.", "a": "5" },
+        { "q": "Find the mode of 1, 2, 2, 3, 3, 3, 4.", "a": "3" },
+        { "q": "The mean of 6 numbers is 8. A 7th number makes the mean 9. Find the 7th number.", "a": "15" }
+      ],
+      "tip": "Put the data in order before you find the median. With an even number of values, the median is halfway between the middle two."
+    },
+    "Probability": {
+      "summary": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). You list outcomes to count them and use relative frequency from experiments to estimate probabilities.",
+      "sections": [
+        {
+          "h": "The probability scale",
+          "body": [
+            "Probability = number of favourable outcomes ÷ total number of equally likely outcomes.",
+            "It is a number from 0 to 1, written as a fraction, decimal or percentage.",
+            "P(not A) = 1 − P(A). All the probabilities of the outcomes add up to 1."
+          ],
+          "formulas": ["P(A) = favourable outcomes/total outcomes", "P(not A) = 1 − P(A)"]
+        },
+        {
+          "h": "Listing outcomes",
+          "body": [
+            "List every outcome in an organised way so none is missed. Two coins: HH, HT, TH, TT.",
+            "Use a table for two dice: 6 × 6 = 36 outcomes. A sum of 7 happens 6 ways, so P = 6/36 = 1/6.",
+            "Only count the outcomes the question wants, then divide by the total."
+          ]
+        },
+        {
+          "h": "Relative frequency",
+          "body": [
+            "**Relative frequency** = number of times it happened ÷ number of trials.",
+            "More trials give a better estimate of the true probability.",
+            "Expected number = probability × number of trials."
+          ],
+          "formulas": ["relative frequency = successes/trials"]
+        }
+      ],
+      "examples": [
+        {
+          "q": "A bag has 3 red, 5 blue and 2 green counters. One is picked at random. Find P(blue) and P(not red).",
+          "steps": [
+            "Total counters = 3 + 5 + 2 = 10.",
+            "P(blue) = 5/10 = 1/2.",
+            "P(not red) = 1 − 3/10 = 7/10.",
+            "Check: 5 blue + 2 green = 7 counters that are not red."
+          ],
+          "answer": "P(blue) = 1/2; P(not red) = 7/10"
+        },
+        {
+          "q": "Two coins are tossed. List the outcomes and find P(exactly one head).",
+          "steps": [
+            "Outcomes: HH, HT, TH, TT, which is 4 in total.",
+            "Exactly one head: HT and TH, which is 2 outcomes.",
+            "P = 2/4 = 1/2."
+          ],
+          "answer": "1/2"
+        }
+      ],
+      "practice": [
+        { "q": "A fair die is rolled. Find P(6).", "a": "1/6" },
+        { "q": "The probability of rain is 0.3. What is the probability it does not rain?", "a": "0.7" },
+        { "q": "Two fair dice are rolled. Find the probability that the sum is 7.", "a": "1/6" },
+        { "q": "A drawing pin lands point up 20 times in 80 drops. Estimate how many times in 200 drops.", "a": "50" }
+      ],
+      "tip": "Probabilities cannot be more than 1. Check that the answer lies between 0 and 1, and that the total of outcomes is right."
+    }
+  }
+}
