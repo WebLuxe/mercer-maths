@@ -162,8 +162,10 @@ const state = (p) => p.evaluate(() => ({ cls: document.documentElement.className
 
   if (want(11)) console.log("\n11. every page, and every chapter's notes");
   if (want(11)) { const { ctx, p, errs } = await page({ reduce: true });
-    for (const f of ["index", "classes", "results", "notes", "contact"]) { await p.goto(B + f + ".html"); await p.waitForTimeout(500); }
+    const noCredit = [];
+    for (const f of ["index", "classes", "results", "notes", "contact"]) { await p.goto(B + f + ".html"); await p.waitForTimeout(500); if (!(await p.evaluate(() => !!document.querySelector('.foot__end a[href*="webluxe.github.io/WebLuxe"]') && /WhatsApp/.test(document.querySelector(".foot__cols").textContent)))) noCredit.push(f); }
     ok(!errs.length, "the five pages load without errors" + (errs.length ? ": " + errs.join(" | ") : ""));
+    ok(!noCredit.length, "every page has its WhatsApp link and the WebLuxe credit" + (noCredit.length ? ": missing on " + noCredit.join(", ") : ""));
     await p.goto(B + "notes.html"); await p.waitForFunction(() => document.querySelectorAll("#notes .row").length > 0);
     const res = await p.evaluate(async () => {
       const d = await (await fetch("../assets/data/chapters.json")).json(); let n = 0, text = 0, pdf = 0; const bad = [];

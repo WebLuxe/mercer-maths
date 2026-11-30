@@ -397,6 +397,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .foot__brand { font: 600 2.4rem/1 var(--disp); font-stretch: 125%; letter-spacing: 0.06em; display: flex; align-items: center; gap: 1.2rem; } .foot__brand svg { width: 2.4rem; height: 2.4rem; }
 .foot__brand + p { margin-top: 1.4rem; max-width: 30rem; color: var(--mute); font-size: 1.3rem; }
 .foot__end { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; font-size: max(1.1rem, 10.5px); color: var(--grey); }
+.foot__end a { color: var(--t2); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-color: rgba(255, 255, 255, 0.4); transition: color 0.3s var(--soft); } .foot__end a:hover { color: #fff; }   /* (who built the site: underlined, so the link is not told apart by colour alone) */
 
 /* ---------- the reader: a chapter's notes, on a sheet that rises over the page while the page sinks back. A dark desk, and
    on it either pages of a PDF (Kavish's own class notes) or one long sheet of paper set in the page's own type
