@@ -261,7 +261,10 @@
      stem of the I, which opens until it is the whole screen, while the page comes forward behind it.
      A key, a click, a tap or the wheel hurries it along (the corner says so). A machine that draws without a graphics
      card, or one that cannot keep the pace, gets the same card without the glow. ---- */
-  const WORD = "KAVISH", T_LEAD = 0.45, T_DRAFT = 2.75, T_HOLD = 1.3, T_DIVE = 1.2;   // seconds: the lines are laid, the strike falls, the name is held, the dive lasts
+  // What to change here: CARD (false: no title card, a first visit opens the way a change of page does), WORD (the name),
+  // and the four times, in seconds from the start of the card: T_LEAD, when the lines are laid and the drawing begins;
+  // T_DRAFT, when the strike falls; then T_HOLD, how long the lit name is held, and T_DIVE, how long the dive lasts.
+  const CARD = true, WORD = "KAVISH", T_LEAD = 0.45, T_DRAFT = 2.75, T_HOLD = 1.3, T_DIVE = 1.2;
   const titleCard = () => new Promise((done, fail) => {
     // what is being waited for: the typeface, the first picture, the whole page
     let goal = 12, val = 0, shown = 0, said = -1, told = "", fullAt = -1, tags = [], over = false;   // (val: what has really arrived; shown: the count on the screen, which also keeps time with the card)
@@ -599,7 +602,7 @@
   shown.then(async () => {
     if (!down) { await Promise.race([document.fonts?.ready, wait(500)]); return intro(); }
     const guard = setTimeout(() => { if (down) { endTitle(); lift(); intro(); } }, 8000);   // (whatever happens, the sheet lifts)
-    try { await (arriving ? namePass() : titleCard()); } catch {}
+    try { await (arriving || !CARD ? namePass() : titleCard()); } catch {}
     clearTimeout(guard);
     if (!down) return;                                                // (the title card has opened the page)
     endTitle(); lift(); intro(320);
@@ -1144,10 +1147,13 @@
     rd.innerHTML = `<div class="rd__dim" data-close></div><div class="rd__sheet">`
       + `<header class="rd__top"><div class="rd__id"><small id="rdS"></small><h2 id="rdT"></h2></div><div class="chips rd__tabs" role="group" aria-label="What to read" hidden></div>`
       + `<div class="rd__acts"><button type="button" class="rd__b" data-zoom="-1" aria-label="Smaller pages" hidden>−</button><button type="button" class="rd__b" data-zoom="1" aria-label="Larger pages" hidden>+</button>`
-      + `<a class="rd__b rd__b--w" data-dl hidden>PDF <i>↓</i></a><button type="button" class="rd__b" data-close aria-label="Close the notes">✕</button></div></header>`
+      + `<span class="rd__b rd__b--w" data-gap hidden aria-hidden="true">PDF <i>↓</i></span><button type="button" class="rd__b" data-close aria-label="Close the notes">✕</button></div></header>`
       + `<div class="rd__body" tabindex="0"></div><span class="rd__pg" aria-hidden="true"></span></div>`;
     document.body.append(rd);
-    const sheetEl = $(".rd__sheet", rd), dim = $(".rd__dim", rd), body = $(".rd__body", rd), tabs = $(".rd__tabs", rd), pg = $(".rd__pg", rd), dl = $("[data-dl]", rd), zooms = $$("[data-zoom]", rd);
+    const sheetEl = $(".rd__sheet", rd), dim = $(".rd__dim", rd), body = $(".rd__body", rd), tabs = $(".rd__tabs", rd), pg = $(".rd__pg", rd), gap = $("[data-gap]", rd), zooms = $$("[data-zoom]", rd);
+    // the way to keep a PDF: a link that takes its place in the bar only while a PDF is showing (until then a blank of the
+    // same size stands there, so the tabs never shift, and the page never holds a link that leads nowhere)
+    const dl = Object.assign(document.createElement("a"), { className: "rd__b rd__b--w", innerHTML: "PDF <i>↓</i>" });
     const slide = segment(tabs);
     const texts = {};                                                  // the written notes, a course at a time, fetched when first wanted
     const textOf = (c) => (texts[c.id] ||= fetch(`${UP}assets/data/notes/${c.id}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).catch((e) => { delete texts[c.id]; throw e; }));
@@ -1228,7 +1234,8 @@
       stopPdf(); zoom = 1;
       $$("button", tabs).forEach((b, k) => b.setAttribute("aria-pressed", k === i));
       slide();
-      zooms.forEach((b) => (b.hidden = !isPdf)); dl.hidden = !isPdf;
+      zooms.forEach((b) => (b.hidden = !isPdf));
+      if (isPdf ? gap.isConnected : dl.isConnected) (isPdf ? gap : dl).replaceWith(isPdf ? dl : gap);
       if (isPdf) { dl.href = it.u; dl.setAttribute("download", `${chap.t}${it.t ? " - " + it.t : ""}`.replace(/[\\/:*?"<>|]/g, "") + ".pdf"); }
       body.scrollTop = body.scrollLeft = 0;
       body.innerHTML = `<div class="rd__msg"><i class="rd__spin"></i><p>Opening the notes…</p></div>`;

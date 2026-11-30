@@ -128,8 +128,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .vt__tag--br i { font-style: normal; color: var(--grey); }
 @media (max-height: 479.98px) { .vt__tag--bl { display: none; } }   /* (a phone on its side: the name needs the room) */
 .vt.is-diving .vt__tag { opacity: 0; } .vt.is-diving .vt__tag--tl, .vt.is-diving .vt__tag--tr { transform: translateY(-1rem); } .vt.is-diving .vt__tag--bl, .vt.is-diving .vt__tag--br { transform: translateY(1rem); }
-/* the load animation's starting point, until the script has set it going (without the script nothing is hidden) */
-.js.intro .mask > span, .js.intro [data-rise], .js.intro .hero__photo, .js.intro .phero__img, .js.intro .bar .art > *, .js.intro .hdate, .js.intro .hcta { opacity: 0; }
+/* The load animation's starting point, until the script has set it going (without the script nothing is hidden). It is
+   only needed where there is no veil. Behind the veil the page is simply drawn, in full, as soon as it arrives: nothing
+   shows through the black sheet, the pictures are decoded and ready when it opens, and the browser's own measure of
+   when the page was painted is the true one. The load animation then starts each thing from nothing as the veil goes. */
+.js.intro:not(.veiled) .mask > span, .js.intro:not(.veiled) [data-rise], .js.intro:not(.veiled) .hero__photo, .js.intro:not(.veiled) .phero__img, .js.intro:not(.veiled) .bar .art > *, .js.intro:not(.veiled) .hdate, .js.intro:not(.veiled) .hcta { opacity: 0; }
 
 /* ---------- panels ---------- */
 /* every panel has a tone: the paper of a hero, or one of two blacks that alternate down the page */
@@ -270,7 +273,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .lib__menu button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.7rem; padding: 0 1.4rem; border-radius: 1.1rem; text-align: left; font-size: 1.6rem; letter-spacing: -0.02em; white-space: nowrap; color: var(--t2); transition: color 0.4s var(--soft); }
 .lib__menu button em { margin-left: 0.3rem; font-style: normal; font-size: max(1.2rem, 10.5px); letter-spacing: 0; color: var(--grey); transition: color 0.4s var(--soft); }
 .lib__menu button i { font-style: normal; font-size: max(1.15rem, 10.5px); font-variant-numeric: tabular-nums; color: var(--grey); transition: color 0.4s var(--soft); }
-.lib__menu button[aria-pressed="true"] { color: var(--ink); } .lib__menu button[aria-pressed="true"] em, .lib__menu button[aria-pressed="true"] i { color: #515154; }
+.lib__menu button[aria-pressed="true"] { color: var(--ink); background-color: #f5f5f7; transition: color 0.4s var(--soft), background-color 0.01s 0.5s; } .lib__menu button[aria-pressed="true"] em, .lib__menu button[aria-pressed="true"] i { color: #515154; }
 @media (hover: hover) { .lib__menu button[aria-pressed="false"]:hover { color: var(--text); } }
 .lib__pill { position: absolute; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); transform: translate(var(--x, 0), var(--y, 0)); background: #f5f5f7; border-radius: 1.1rem; box-shadow: 0 0.4rem 1.2rem -0.4rem rgba(0, 0, 0, 0.5); transition: transform 0.6s var(--spring), width 0.6s var(--spring), height 0.6s var(--spring); }
 .rows--grid { border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.4rem; align-content: start; }
@@ -318,7 +321,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-h
 .chips button { position: relative; z-index: 1; height: 3.8rem; padding: 0 1.7rem; border-radius: 99px; color: var(--t2); font-size: 1.3rem; transition: color 0.4s var(--soft), background-color 0.4s var(--soft); }
 .chips button:hover { color: var(--text); }
 .chips button[aria-pressed="true"] { color: var(--ink); background: #f5f5f7; }
-.chips.has-pill button[aria-pressed="true"] { background: none; }
+/* (the pill is what is seen to move. The choice itself also turns white, but only once the pill has landed on it, and
+   back at once when it is left: so the words always stand on their own white, even if the pill were never placed) */
+.chips.has-pill button { transition: color 0.4s var(--soft), background-color 0s; }
+.chips.has-pill button[aria-pressed="true"] { transition: color 0.4s var(--soft), background-color 0.01s 0.5s; }
 .chips__pill { position: absolute; top: 0.4rem; bottom: 0.4rem; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); background: #f5f5f7; border-radius: 99px; box-shadow: 0 0.4rem 1.2rem -0.4rem rgba(0, 0, 0, 0.5); transition: transform 0.6s var(--spring), width 0.6s var(--spring); }
 
 /* timetable */

@@ -44,6 +44,18 @@ A second, monochrome site lives in `pure/`: five pages, one stylesheet and one s
 - **One screen per section, where it can be read.** On a window of 1224 by 646 or more every section is exactly one screen. Anything smaller (a small laptop window, a tablet, a phone) gets a page that scrolls freely, in one or two columns, and the smallest type never drops below about 10px.
 - **Nothing is fetched from elsewhere.** The two typefaces (Archivo and Inter Tight, Open Font License) are in `pure/fonts/`, the pictures are WebP, and `pure/img/og.jpg` is the picture shown when a link is shared.
 
+### Changing things in the Pure edition
+
+Everything is plain files in `pure/`: five pages, `site.css` and `site.js`. There is nothing to build.
+
+- **Words, numbers, prices, reviews:** in the five `.html` files. The weekly timetable is the `SLOTS` list in `site.js`.
+- **The WhatsApp number:** `WHATSAPP` at the top of `site.js`, and the `wa.me/…` links in the pages.
+- **The title card:** in `site.js`, look for `const CARD`. `CARD = false` turns it off (a first visit then opens the way a change of page does). `WORD` is the name. `T_LEAD`, `T_DRAFT`, `T_HOLD` and `T_DIVE` are its times in seconds: for a shorter card, lower `T_DRAFT` and `T_HOLD`. `SUB`, a few lines further down, is the three small lines under the name. If the name changes, `img/og.jpg` (the picture shown when a link is shared) should be made again.
+- **Pictures:** in `pure/img/`. `hero.webp` is the portrait: a photo on a plain light backdrop, 1000 by 1500, works best.
+- **After changing `site.css` or `site.js`:** raise the number in `site.css?v=…` and `site.js?v=…` in the five pages, so that browsers fetch the new file.
+- **Check it still works:** `npm run test:pure` (needs Edge or Chrome) opens every page at desktop and phone sizes and tries the title card, the page changes and the notes reader.
+- **Still placeholder:** the names, results, prices, reviews and timetable, the portrait and the other photos (from Unsplash), and the written notes marked "Sample notes".
+
 ## Adding videos
 
 Videos come from **`assets/data/resources.json`**. Upload to YouTube (unlisted works), then set `"youtube"` to the video ID, the part after `watch?v=`. An empty `youtube` shows as *Coming soon*. `band` is one of `7-9`, `10-11` or `12-13`.
@@ -138,6 +150,7 @@ npm run build      # chapters + notes, then src → assets (esbuild + sass, fetc
 npm run notes      # demo notes JSON → PDFs
 npm run serve      # http://127.0.0.1:4823
 npm test           # browser tests on desktop + phone sizes (needs Edge or Chrome)
+npm run test:pure  # the same for the Pure edition (pure/)
 node tools/test.cjs laptops motion   # …or only the suites you name: desktop, desktop-small, laptops, phone, motion, touch, sound, offline, slow
 ```
 

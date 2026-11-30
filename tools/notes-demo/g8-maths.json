@@ -75,7 +75,7 @@
           "body": [
             "Some fractions give decimals that never end. 1/3 = 0.333… and 2/9 = 0.222…",
             "The repeating digits are called a **recurring** decimal. 7/11 = 0.636363…, where 63 repeats.",
-            "Fractions whose denominators have only the prime factors 2 and 5 give decimals that end. Others recur."
+            "Write the fraction in its simplest form first. If the denominator then has only the prime factors 2 and 5, the decimal ends. Otherwise it recurs."
           ]
         }
       ],

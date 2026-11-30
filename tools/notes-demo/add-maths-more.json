@@ -562,7 +562,7 @@
         {
           "h": "The binomial expansion",
           "body": [
-            "For a positive whole number n, the coefficients are ^{n}C_{r}, or the nth row of Pascal's triangle.",
+            "For a positive whole number n, the coefficients are ^{n}C_{r}: the row of Pascal's triangle that starts 1, n, …",
             "The powers of a go down from n to 0 while the powers of b go up from 0 to n.",
             "Put brackets round each term: (−x/2)² = x²/4."
           ],

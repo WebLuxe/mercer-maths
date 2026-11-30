@@ -6,7 +6,8 @@
     "build": "node build.mjs",
     "notes": "node tools/demo-notes.cjs",
     "serve": "python -m http.server 4823",
-    "test": "node tools/test.cjs"
+    "test": "node tools/test.cjs",
+    "test:pure": "node tools/test-pure.cjs"
   },
   "devDependencies": {
     "gsap": "3.12.5",
